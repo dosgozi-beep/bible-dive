@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" class="land">
+<html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -10,15 +10,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Kaisei+Opti:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 絵本の図鑑の表紙。夜空を見上げるような静けさと、わくわくする入口
-   IDEA: 宇宙に浮かぶ一本の巨木。左の根っこ（天地創造）から右へ幹が伸び、幹から生えた枝の上に時代の木の看板が立つ。1枚の絵として画面にぴったり収まる
-   PICTURE: ChatGPTで作った水彩・色鉛筆の絵（img/ の巨木・宇宙・ロゴ・看板・巻物）
+   IDEA: 宇宙に浮かぶ一本の巨木。根っこは画面の左端、幹は右へ画面の外まで続き、幹から生えた枝の上に時代の看板が一列に立つ
+   PICTURE: ChatGPTで作った水彩・色鉛筆の絵（巨木・宇宙・ロゴ・看板・巻物）と、各巻の絵から作ったサムネイル
    COLOUR and TYPE: 絵本の宇宙の紺、やさしい金とクリーム、木の茶色、時代ごとの色の帯。Kaisei Opti（見出し）＋Zen Maru Gothic（本文）
-   LAYOUT: 固定の画板（横長1600×1000／縦長800×1700）を画面に合わせて拡大縮小。スクロールなしで、ロゴ→キャッチ→巨木と看板6枚→巻物4枚が一度に見える */
+   LAYOUT: 縦スクロールなし。ロゴは上、巻物は下に固定し、巨木と看板6枚は横一列（はみ出すぶんは横スクロール） */
 :root{color-scheme:dark;--gold:#f1d48a;--cream:#fbf3dc;--ink:#3b2a1a;--sub:#6e5640}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden}
-body{color:var(--cream);font:17px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;background:#0b1240 linear-gradient(#08103a59,#08103a40) ;}
-body::before{content:"";position:fixed;inset:0;background:linear-gradient(#08103a66,#08103a33 40%,#08103a66),url(img/space.webp) center/cover no-repeat;z-index:-1}
+body{color:var(--cream);font:17px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;background:#0b1240}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(#08103a66,#08103a33 40%,#08103a66),url(img/space.webp) center/cover no-repeat}
 h1,h2,h3{font-family:"Kaisei Opti","Hiragino Mincho ProN",serif;font-weight:700;word-break:auto-phrase}
 p{word-break:auto-phrase}
 a{color:inherit}
@@ -29,29 +29,50 @@ a{color:inherit}
 <body>
 
 <style>
-/* 画板：JSで画面に合わせて縮める */
-#cv{position:absolute;left:50%;top:50%;transform-origin:0 0}
-.land #cv{width:1600px;height:1000px}
-.port #cv{width:800px;height:1700px}
-.tree{position:absolute;display:block;pointer-events:none}
-.land .tree{left:0;top:90px;width:1600px;height:1067px}
-.port .tree{left:-60px;top:240px;width:1500px;height:1000px}
-/* 上：ロゴとキャッチ */
-.hd{position:absolute;left:0;right:0;text-align:center;z-index:3}
-.hd::before{content:"";position:absolute;left:50%;top:-40px;width:900px;height:330px;translate:-50% 0;background:radial-gradient(closest-side,#08103acc,#08103a77 55%,transparent);z-index:-1;pointer-events:none}
-.land .hd{top:14px}.port .hd{top:40px}
-.logo{display:inline-flex;flex-direction:column;align-items:center;text-decoration:none}
-.logo img{display:block;height:auto;filter:drop-shadow(0 4px 12px #0008)}
-.land .logo img{width:520px}.port .logo img{width:640px}
-.logo .ja{font:500 23px/1.4 "Kaisei Opti",serif;letter-spacing:.42em;padding-left:.42em;color:var(--cream);margin-top:2px;text-shadow:0 2px 8px #000a}
-.port .logo .ja{font-size:28px}
-.catch{margin:6px 0 0;font-size:38px;line-height:1.3;color:#fff6dd;text-shadow:0 2px 14px #08103a,0 0 26px #f1d48a55}
-.port .catch{font-size:40px;margin-top:14px}
+/* 巨木と看板：横にだけスクロールする */
+#sc{position:fixed;inset:0;overflow-x:auto;overflow-y:hidden;z-index:1;scrollbar-width:thin;scrollbar-color:#f1d48a88 transparent;overscroll-behavior-x:contain}
+.stage{position:relative;height:100%}
+.tree,.tail{position:absolute;left:0;pointer-events:none;display:block}
+.tail{background:url(img/tree_tail.webp) left top/auto 100% repeat-x}
 </style>
-<div id="cv">
-<img class="tree" src="img/tree.webp" alt="" width="1536" height="1024" fetchpriority="high">
+<div id="sc" tabindex="0" aria-label="巨木と時代の看板（横にスクロールできます）">
+ <div class="stage" id="stage">
+  <img class="tree" id="tree" src="img/tree.webp" alt="" width="1536" height="1024" fetchpriority="high">
+  <div class="tail" id="tail"></div>
 
-<header class="hd">
+<style>
+/* 上段：枝の上に立つ時代の看板（設計の大きさ 280×378 を JS で拡大縮小） */
+.era{position:absolute;left:0;top:0;width:280px;height:378px;transform-origin:0 0;display:block;text-decoration:none;color:var(--ink);background:url(img/frame.webp) center/100% 100% no-repeat;filter:drop-shadow(0 10px 14px #0007);transition:filter .25s}
+a.era:hover,a.era:focus-visible{filter:drop-shadow(0 10px 14px #0007) drop-shadow(0 0 18px #f1d48add)}
+.era .ph{position:absolute;left:25.5%;right:22.5%;top:9.6%;height:104px;border-radius:50% 50% 3px 3px/38% 38% 3px 3px;background:var(--img) center/cover;box-shadow:inset 0 0 0 2px #e9c98a,inset 0 -26px 22px -14px #0007;overflow:hidden}
+.era .ph::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,#ffffff40 50%,transparent 65%) -200% 0/250% 100% no-repeat;transition:background-position .7s}
+a.era:hover .ph::after{background-position:200% 0}
+.era .bd{position:absolute;left:25.5%;right:22.5%;top:36.5%;bottom:17.5%;display:flex;flex-direction:column;align-items:center;text-align:center}
+.era .tag{align-self:stretch;margin:-10px -14px 0;background:var(--c);color:#fff;font:700 13px/1 "Zen Maru Gothic",sans-serif;padding:5px 0;letter-spacing:.06em;box-shadow:0 2px 3px #0005;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);position:relative}
+.era h2{font-size:21px;line-height:1.2;margin:6px 0 3px;color:var(--c2,var(--c))}
+.era .rg{font-size:12px;line-height:1.4;color:var(--sub);padding-bottom:4px;border-bottom:1px dashed #c9ab7c}
+.era .cp{font:700 12.5px/1.45 "Kaisei Opti",serif;margin:4px 0 0;flex:1;display:flex;align-items:center}
+.era .pill{position:absolute;left:50%;bottom:5.5%;translate:-50% 0;white-space:nowrap;font:700 13px/1 "Zen Maru Gothic",sans-serif;color:#fff;background:var(--c);border:2px solid #fff6dd;border-radius:99px;padding:5px 14px;box-shadow:0 3px 6px #0006}
+.era .pill.wip{background:#6e5640}
+.era.soon{filter:grayscale(.7) brightness(.85) drop-shadow(0 10px 14px #0007)}
+.era.soon .bd>*{opacity:.8}
+.era.soon .cp{font:600 italic 14px/1.3 "Cormorant Garamond",serif}
+.stamp{position:absolute;top:30%;left:51%;translate:-50% -50%;rotate:-8deg;white-space:nowrap;font:600 italic 20px/1 "Cormorant Garamond",serif;letter-spacing:.06em;color:#fff6dd;background:#0b1034;border:1px solid #f1d48a;padding:7px 12px;text-shadow:0 0 10px #f1d48a}
+</style>
+  <nav id="eras" aria-label="時代の流れ"></nav>
+ </div>
+</div>
+
+<style>
+/* 上：ロゴとキャッチ（画面の上に固定。幅 760 の設計を縮める） */
+.hd{position:fixed;left:50%;top:10px;width:760px;z-index:2;text-align:center;transform-origin:50% 0;pointer-events:none}
+.hd::before{content:"";position:absolute;left:50%;top:-50px;width:900px;height:340px;translate:-50% 0;background:radial-gradient(closest-side,#08103acc,#08103a77 55%,transparent);z-index:-1}
+.logo{display:inline-flex;flex-direction:column;align-items:center;text-decoration:none;pointer-events:auto}
+.logo img{display:block;width:520px;height:auto;filter:drop-shadow(0 4px 12px #0008)}
+.logo .ja{font:500 23px/1.4 "Kaisei Opti",serif;letter-spacing:.42em;padding-left:.42em;color:var(--cream);margin-top:2px;text-shadow:0 2px 8px #000a}
+.catch{margin:6px 0 0;font-size:38px;line-height:1.3;color:#fff6dd;text-shadow:0 2px 14px #08103a,0 0 26px #f1d48a55}
+</style>
+<header class="hd" id="hd">
   <a class="logo" href="./" aria-label="バイブルダイブ（BIBLE DIVE）トップページ">
     <img src="img/logo.webp" alt="BIBLE DIVE" width="1200" height="317">
     <span class="ja">バイブルダイブ</span>
@@ -60,87 +81,82 @@ a{color:inherit}
 </header>
 
 <style>
-/* 上段：枝の上に立つ時代の看板（img/frame.webp の板の内側に文字を置く） */
-.era{position:absolute;z-index:2;display:block;text-decoration:none;color:var(--ink);background:url(img/frame.webp) center/100% 100% no-repeat;aspect-ratio:74/100;filter:drop-shadow(0 10px 14px #0007);transition:filter .25s,scale .25s}
-.land .era{width:250px}.port .era{width:280px}
-a.era:hover,a.era:focus-visible{filter:drop-shadow(0 10px 14px #0007) drop-shadow(0 0 16px #f1d48acc);scale:1.04}
-.era .bd{position:absolute;left:25.5%;right:22.5%;top:16%;bottom:18%;display:flex;flex-direction:column;align-items:center;text-align:center}
-.era .tag{align-self:stretch;margin:0 -14px;background:var(--c);color:#fff;font:700 13px/1 "Zen Maru Gothic",sans-serif;padding:5px 0;letter-spacing:.06em;box-shadow:0 2px 0 #0003;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
-.era h2{font-size:21px;line-height:1.2;margin:7px 0 4px;color:var(--c2,var(--c))}
-.era .rg{font-size:12.5px;line-height:1.45;color:var(--sub);margin:0;padding-bottom:5px;border-bottom:1px dashed #c9ab7c}
-.era .cp{font:700 13px/1.5 "Kaisei Opti",serif;margin:5px 0 0;flex:1;display:flex;align-items:center}
-.era .pill{position:absolute;left:50%;bottom:5.5%;translate:-50% 0;white-space:nowrap;font:700 13px/1 "Zen Maru Gothic",sans-serif;color:#fff;background:var(--c);border:2px solid #fff6dd;border-radius:99px;padding:5px 14px;box-shadow:0 3px 6px #0006}
-.era .pill.wip{background:#6e5640}
-.port .era .bd{top:17%}
-.port .era .tag{font-size:15px;padding:6px 0}
-.port .era h2{font-size:25px;margin-top:9px}
-.port .era .rg{font-size:14.5px}
-.port .era .cp{font-size:15.5px}
-.port .era .pill{font-size:16px;padding:6px 16px}
-.era.soon{filter:grayscale(.75) brightness(.82) drop-shadow(0 10px 14px #0007)}
-.era.soon .bd>*{opacity:.75}
-.era.soon .cp{font:600 italic 15px/1.35 "Cormorant Garamond",serif}
-.port .era.soon .cp{font-size:18.5px}
-.stamp{position:absolute;top:47%;left:51%;translate:-50% -50%;rotate:-8deg;white-space:nowrap;font:600 italic 19px/1 "Cormorant Garamond",serif;letter-spacing:.06em;color:#fff6dd;background:#0b1034;border:1px solid #f1d48a;padding:7px 12px;text-shadow:0 0 10px #f1d48a}
-.port .stamp{font-size:23px}
-</style>
-<nav id="eras" aria-label="時代の流れ"></nav>
-
-<style>
-/* 下段：テーマの巻物（img/scroll.webp） */
-.th{position:absolute;z-index:2;left:0;right:0}
+/* 下：テーマの巻物（画面の下に固定） */
+.th{position:fixed;left:50%;bottom:8px;z-index:2;transform-origin:50% 100%;pointer-events:none}
 .th>h2{margin:0 auto;width:max-content;padding:5px 22px;border-radius:99px;background:#08103acc;border:1px solid #f1d48a55;font-size:21px;line-height:1.2;color:var(--gold)}
-.land .th{top:796px}.port .th{top:1150px}
-.port .th>h2{font-size:28px}
-.scrolls{display:grid;justify-content:center}
-.land .scrolls{grid-template-columns:repeat(4,372px);gap:0 14px;margin-top:8px}
-.port .scrolls{grid-template-columns:repeat(2,382px);gap:16px 14px;margin-top:14px}
-.scr{position:relative;color:var(--ink);background:url(img/scroll.webp) center/100% 100% no-repeat;filter:drop-shadow(0 8px 12px #0008)}
-.land .scr{height:154px}.port .scr{height:196px}
+.scrolls{display:grid;grid-template-columns:repeat(4,372px);gap:14px;margin-top:8px}
+.th.two .scrolls{grid-template-columns:repeat(2,372px)}
+.scr{position:relative;height:154px;color:var(--ink);background:url(img/scroll.webp) center/100% 100% no-repeat;filter:drop-shadow(0 8px 12px #0008)}
 .scr .tx{position:absolute;left:15%;right:15%;top:25%;bottom:22%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .scr h3{font-size:21px;line-height:1.25;margin:0 0 3px;color:#5a3a1e}
 .scr p{margin:0;font:500 14.5px/1.5 "Kaisei Opti",serif}
 .scr .wip{position:absolute;right:12%;top:9%;rotate:6deg;font-size:13px;font-weight:700;line-height:1;color:#fff;background:#8a6a44;border:2px solid #fff6dd;border-radius:99px;padding:4px 11px;box-shadow:0 2px 5px #0005}
-.port .scr h3{font-size:26px}.port .scr p{font-size:18px}.port .scr .wip{font-size:16px;top:6%}
+/* 横スクロールの矢印 */
+.nav{position:fixed;z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid #f1d48a;background:#08103acc;color:var(--gold);font-size:20px;cursor:pointer;display:none;translate:0 -50%;box-shadow:0 3px 10px #0008}
+.nav:hover{background:#1a2366}
+.nav.on{display:block}
+#pv{left:10px}#nx{right:10px}
 </style>
-<section class="th" aria-labelledby="t-th">
+<section class="th" id="th" aria-labelledby="t-th">
   <h2 id="t-th">テーマで見る聖書</h2>
   <div class="scrolls" id="themes"></div>
 </section>
-</div>
+<button type="button" class="nav" id="pv" aria-label="左の時代へ">←</button>
+<button type="button" class="nav" id="nx" aria-label="右の時代へ">→</button>
 
 <script>
 {
 const Z='https://galyea2.github.io/bible-zukan/';
 const ERAS=[
- {tag:'はじまり',t:'天地創造',rg:'宇宙誕生、天地創造',cp:'「光あれ」。138億年の物語は、ここから',c:'#3d4a9e',st:'制作中'},
- {tag:'Vol.1',t:'旧約聖書',rg:'アダム〜イエス・キリストまで',cp:'神様の約束は、親から子へ受けつがれた',c:'#44843f',href:Z},
- {tag:'Vol.2',t:'新約聖書',rg:'イエス・キリストの誕生からパウロの手紙まで',cp:'出会った人の人生が、変わっていく',c:'#0f6b73',href:Z+'nt/'},
- {tag:'Vol.3',t:'国教化',rg:'西暦30年ごろ〜380年、ローマ帝国の宗教になるまで',cp:'迫害の中でも、信仰は手わたされた',c:'#c8663b',c2:'#a94f2a',href:Z+'ec/'},
- {tag:'Vol.4',t:'宗教改革',rg:'380年〜1563年、中世の教会から宗教改革まで',cp:'「聖書に立ち返ろう」という声が響く',c:'#7d5ea6',href:Z+'church/'},
- {tag:'NEXT',t:'新大陸開拓',rg:'アメリカ誕生の歴史',cp:'Across the ocean, a new chapter begins.',c:'#5d6f86',soon:1}
+ {tag:'はじまり',t:'天地創造',rg:'宇宙誕生、天地創造',cp:'「光あれ」。138億年の物語は、ここから',c:'#3d4a9e',st:'制作中',im:'genesis'},
+ {tag:'Vol.1',t:'旧約聖書',rg:'アダム〜イエス・キリストまで',cp:'神様の約束は、親から子へ受けつがれた',c:'#44843f',href:Z,im:'ot'},
+ {tag:'Vol.2',t:'新約聖書',rg:'イエス・キリストの誕生からパウロの手紙まで',cp:'出会った人の人生が、変わっていく',c:'#0f6b73',href:Z+'nt/',im:'nt'},
+ {tag:'Vol.3',t:'国教化',rg:'西暦30年ごろ〜380年、ローマ帝国の宗教になるまで',cp:'迫害の中でも、信仰は手わたされた',c:'#c8663b',c2:'#a94f2a',href:Z+'ec/',im:'ec'},
+ {tag:'Vol.4',t:'宗教改革',rg:'380年〜1563年、中世の教会から宗教改革まで',cp:'「聖書に立ち返ろう」という声が響く',c:'#7d5ea6',href:Z+'church/',im:'ref'},
+ {tag:'NEXT',t:'新大陸開拓',rg:'アメリカ誕生の歴史',cp:'Across the ocean, a new chapter begins.',c:'#5d6f86',soon:1,im:'nw'}
 ];
 const THEMES=[['地理で見る聖書','物語の舞台を、地図で歩く'],['世界遺産で見る聖書','石と祈りが、いまも語りかける'],['偉人で見る聖書','聖書に心を動かされた人々'],['引用作品で見る聖書','名作の中に、聖書が息づいている']];
-/* 看板の位置：看板の下の枝が巨木の幹に重なるように置く。横長は一列、縦長は3枚ずつ2段 */
-const POS={land:ERAS.map((_,i)=>[335+i*208,305]),port:ERAS.map((_,i)=>[-6+(i%3)*268,i<3?387:747])};
 const eras=document.getElementById('eras');
 eras.innerHTML=ERAS.map(e=>{
  const tg=e.href?'a':'div',at=e.href?`href="${e.href}"`:'aria-disabled="true"';
  const pill=e.href?'<span class="pill">ひらく →</span>':e.st?`<span class="pill wip">${e.st}</span>`:'';
- return `<${tg} class="era${e.soon?' soon':''}" ${at} style="--c:${e.c};${e.c2?'--c2:'+e.c2:''}"><span class="bd"><span class="tag">${e.tag}</span><h2>${e.t}</h2><span class="rg">${e.rg}</span><span class="cp">${e.cp}</span></span>${pill}${e.soon?'<span class="stamp" aria-hidden="true">COMING SOON</span>':''}</${tg}>`;
+ return `<${tg} class="era${e.soon?' soon':''}" ${at} style="--c:${e.c};${e.c2?'--c2:'+e.c2+';':''}--img:url(img/th/${e.im}.webp)"><span class="ph" aria-hidden="true"></span><span class="bd"><span class="tag">${e.tag}</span><h2>${e.t}</h2><span class="rg">${e.rg}</span><span class="cp">${e.cp}</span></span>${pill}${e.soon?'<span class="stamp" aria-hidden="true">COMING SOON</span>':''}</${tg}>`;
 }).join('');
 document.getElementById('themes').innerHTML=THEMES.map(([t,c])=>`<div class="scr"><span class="tx"><h3>${t}</h3><p>${c}</p></span><span class="wip">準備中</span></div>`).join('');
 
-/* 画板を画面に合わせる（スクロールなしで全体が見える） */
-const cv=document.getElementById('cv'),root=document.documentElement;
+/* 画面に合わせて並べる。縦スクロールはなし、看板は横一列 */
+const $=id=>document.getElementById(id);
+const sc=$('sc'),stage=$('stage'),tree=$('tree'),tail=$('tail'),hd=$('hd'),th=$('th'),pv=$('pv'),nx=$('nx');
 const fit=()=>{
- const W=innerWidth,H=innerHeight,mode=W/H>=.95?'land':'port';
- root.className=mode;
- const cw=mode==='land'?1600:800,ch=mode==='land'?1000:1700,k=Math.min(W/cw,H/ch);
- cv.style.transform=`scale(${k}) translate(-50%,-50%)`;
- const P=POS[mode];[...eras.children].forEach((el,i)=>{el.style.left=P[i][0]+'px';el.style.top=P[i][1]+'px'});
+ const W=innerWidth,H=innerHeight,v=H/1000;
+ const kH=Math.min(1,v,(W-24)/760);
+ hd.style.transform=`translateX(-50%) scale(${kH})`;
+ const hdH=10+238*kH;
+ const two=W<1100;th.classList.toggle('two',two);
+ const tw=two?758:1530,thh=two?362:200,kT=Math.min(1,v,(W-16)/tw);
+ th.style.transform=`translateX(-50%) scale(${kT})`;
+ const thH=8+thh*kT;
+ const av=H-hdH-thH,hFit=av/425;
+ /* 看板の大きさ kb と巨木の大きさ kt は別々に決める（スマホでは巨木を小さめにして、最初の看板が見えるようにする） */
+ const kb=Math.min(hFit,1,Math.max(W<700?.92:.8,W/1800));
+ const kt=Math.min(kb,Math.max(.5,W/1700));
+ const top=hdH+Math.max(2,(av-425*kb)/2),trunkY=top+336*kb;
+ /* 巨木：根っこは画面の左端。幹の中心（設計 516）を看板の枝にそろえる */
+ const tW=1600*kt,tH=1067*kt,tT=trunkY-516*kt;
+ Object.assign(tree.style,{width:tW+'px',height:tH+'px',top:tT+'px'});
+ const x0=300*kt+10,sw=Math.max(W,x0+(5*240+300)*kb);stage.style.width=sw+'px';
+ Object.assign(tail.style,{left:(tW-2)+'px',top:tT+'px',height:tH+'px',width:Math.max(0,sw-tW+2)+'px'});
+ [...eras.children].forEach((el,i)=>{el.style.transform=`translate(${x0+i*240*kb}px,${top}px) scale(${kb})`});
+ pv.style.top=nx.style.top=(top+190*kb)+"px";
+ arrows();
 };
-fit();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fit,120)});
+const arrows=()=>{const m=sc.scrollWidth-sc.clientWidth;pv.classList.toggle('on',sc.scrollLeft>4);nx.classList.toggle('on',sc.scrollLeft<m-4)};
+const step=d=>sc.scrollBy({left:d*innerWidth*.6,behavior:'smooth'});
+pv.addEventListener('click',()=>step(-1));nx.addEventListener('click',()=>step(1));
+sc.addEventListener('scroll',arrows,{passive:true});
+sc.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){sc.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+fit();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fit,100)});
 }
 </script>
 </body>
