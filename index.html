@@ -151,6 +151,12 @@ a.bnr:hover,a.bnr:focus-visible{box-shadow:0 22px 50px #000a,inset 0 0 0 2px var
 .bnr .vis>img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;animation:kb 26s ease-in-out infinite alternate;transition:transform .8s}
 a.bnr:hover .vis>img{transform:scale(1.05)}
 @keyframes kb{from{object-position:30% 40%;scale:1}to{object-position:70% 60%;scale:1.08}}
+/* 偉人：円卓の一枚絵を右側に */
+.bnr .vis>img.rt{inset:0 0 0 auto;width:auto;height:100%;aspect-ratio:1000/815;object-fit:cover;object-position:50% 30%;-webkit-mask-image:linear-gradient(90deg,#0000,#000 24%);mask-image:linear-gradient(90deg,#0000,#000 24%);animation:rtz 26s ease-in-out infinite alternate;transform-origin:60% 35%}
+@keyframes rtz{to{scale:1.06}}
+.bnr:has(.rt)::before{background:linear-gradient(100deg,#070d30f7 0%,#070d30d8 30%,#070d3040 52%,#070d3000 66%),linear-gradient(0deg,#070d30aa,transparent 38%)}
+@media (max-width:900px){.bnr .vis>img.rt{inset:0;width:100%;height:100%;aspect-ratio:auto;object-position:50% 18%;-webkit-mask-image:linear-gradient(#000 52%,#0000 90%);mask-image:linear-gradient(#000 52%,#0000 90%)}
+ .bnr:has(.rt)::before{background:linear-gradient(0deg,#070d30fa 0%,#070d30e6 38%,#070d3030 62%,#070d3000 75%)}}
 .bnr::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#070d30f7 0%,#070d30e0 34%,#070d3066 62%,#070d3000 85%),linear-gradient(0deg,#070d30aa,transparent 40%)}
 .bnr .ct{position:relative;height:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(12px,1.6vw,22px);align-content:center;padding:clamp(16px,2vw,30px);max-width:min(700px,70%)}
 .crest{width:clamp(78px,7vw,108px);display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 6px 14px #000a)}
@@ -289,7 +295,7 @@ const T=[
   vis:`<img src="img/th/v_heritage.webp" alt="" loading="lazy"><div class="strip">${[0,1].map(c=>`<div>${[...Array(2)].flatMap(()=>HS.filter((_,i)=>i%2==c)).map(n=>`<img src="heritage/img/s/${n}.webp" alt="" loading="lazy">`).join('')}</div>`).join('')}</div>`},
  {t:'偉人で見る聖書',cp:'聖書に心を動かされた人々',k:'#6f539a',ic:'ppl',h:'people/',st:['ppl','','12','人','円卓に集う、時代をこえた偉人'],
   li:['アブラハムからザビエルまで、4つの時代のTOP3','えっと驚くエピソードから、生涯と聖書のことばへ'],
-  vis:`<img src="img/th/v_people.webp" alt="" loading="lazy">`},
+  vis:`<img src="img/th/v_people.webp" alt="" loading="lazy"><img class="rt" src="img/th/v_rt.webp" alt="" loading="lazy">`},
  {t:'聖書を知ると面白くなる作品',cp:'名作の中に、聖書が息づいている',k:'#8e3b52',ic:'bk',
   li:['文学・絵画・音楽・映画にひそむ聖書の場面','知っている作品が、もっと深く味わえる'],
   vis:`<div class="cine"><div class="beam"></div><div class="scr">${CN.map(([b,ic,l])=>ic?`<span style="--b:${b}">${IC[ic]}<small>${l}</small></span>`:`<span style="--b:url(img/th/${b}.webp)"></span>`).join('')}</div><div class="cur l"></div><div class="cur r"></div><div class="val"></div><div class="seats"></div></div>`}
