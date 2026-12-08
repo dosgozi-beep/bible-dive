@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>偉人で見る聖書 | バイブルドライブ</title>
+<meta name="description" content="アブラハムからザビエルまで。聖書と教会の歴史を動かした12人が、ひとつの円卓に集う。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Opti:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ろうそくの灯る大広間。時代をこえた12人が同じテーブルにつき、ひとりずつ物語を語りだす
+   IDEA: 円卓のまわりをカメラがめぐり、ひとりに寄るたび、その人の「えっ」と思う一言が大きく浮かぶ
+   PICTURE: 円卓と席（Canvasで描画）、人物は図鑑の絵（のちにChatGPTの上半身イラストへ差し替え）
+   COLOUR: 夜の紺 #0b1230、ろうそくの金 #f1d48a、木の茶 #4a2a14、紙 #fbf6ea。時代の色（旧約 緑・新約 青緑・国教化 赤茶・宗教改革 紫）
+   TYPE: Kaisei Opti（見出し）＋ Zen Maru Gothic（本文）＋ Cormorant Garamond イタリック（欧文名）
+   LAYOUT: はじめは円卓の全画面。人物の詳細は紙の図鑑ページを重ねて開く（#p/名前） */
+:root{color-scheme:dark;--navy:#0b1230;--gold:#d9b66a;--gold2:#f1dca2;--paper:#fbf6ea;--paper2:#f3ead4;--ink:#2b2219;--sub:#6b5a45;--rule:#d8c9a6;--k:#d9b66a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--navy);color:#fff6dd;font:15px/1.75 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
+h1,h2,h3{font-family:"Kaisei Opti","Hiragino Mincho ProN",serif;font-weight:700;margin:0}
+p{margin:0;word-break:auto-phrase}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.i.f{fill:currentColor;stroke:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.en{font-family:"Cormorant Garamond","Times New Roman",serif;font-style:italic;font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+/* 円卓の画面 */
+#rt{position:fixed;inset:0;overflow:hidden;background:#0b1230}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation}
+#rt::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 45%,#05081acc 100%),linear-gradient(#05081acc,transparent 18%)}
+.hd{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) clamp(12px,3vw,36px) 0}
+.hd h1{font-size:clamp(18px,2vw,24px);letter-spacing:.08em;text-shadow:0 2px 12px #000;white-space:nowrap}
+.pill{height:40px;padding:0 16px;border-radius:20px;display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:13.5px;white-space:nowrap;flex:none}
+.pill.dk{background:#0b1230cc;border:1px solid #d9b66a88;color:var(--gold2)}
+.pill.gd{background:linear-gradient(#f6e3ae,#d6b062);color:#20170a;box-shadow:0 4px 14px #0008}
+.pill:hover{filter:brightness(1.1)}
+.sp{flex:1}
+#parts{display:flex;gap:6px}
+#parts button{height:34px;padding:0 13px;border-radius:17px;font-size:13px;font-weight:700;border:1px solid #ffffff33;background:#0b1230aa;color:#e9dcbc;display:flex;align-items:center;gap:6px}
+#parts button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+#parts button.on{background:var(--c);border-color:var(--c);color:#fff}
+#parts button.on i{background:#fff}
+/* フォーカスした人物のカード */
+#fc{position:absolute;z-index:3;left:clamp(14px,4vw,64px);bottom:clamp(16px,5vh,56px);width:min(560px,46vw);color:#fff6dd;transition:opacity .5s,transform .5s}
+#fc.hide{opacity:0;transform:translateY(16px);pointer-events:none}
+#fc .meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:#e9dcbc}
+#fc .meta b{font:600 italic 22px/1 "Cormorant Garamond",serif;color:var(--gold2)}
+#fc .meta .ch{background:var(--k);color:#fff;font-weight:700;font-size:12px;padding:3px 11px;border-radius:99px}
+#fc h2{font-size:clamp(28px,3vw,40px);line-height:1.2;margin:8px 0 2px;letter-spacing:.04em;text-shadow:0 2px 16px #000}
+#fc .en{font-size:18px;color:#e9dcbccc}
+#fc .ro{font-size:13px;color:var(--gold2);margin-left:10px;font-weight:700}
+#fc .cp{margin:14px 0 12px;font:700 clamp(22px,2.4vw,34px)/1.45 "Kaisei Opti",serif;letter-spacing:.02em;background:linear-gradient(#fff6dd,#f1d48a 70%,#d9a84a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px #000c)}
+#fc .cp::before{content:"";display:block;width:56px;height:2px;background:var(--k);margin-bottom:12px;box-shadow:0 0 10px var(--k)}
+#fc .ep{font-size:14.5px;line-height:1.85;color:#f4ead2;text-shadow:0 1px 8px #000;padding:14px 16px;background:#0b1230b3;border-left:3px solid var(--k);border-radius:0 8px 8px 0;backdrop-filter:blur(4px)}
+#fc .act{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+#fc .go{height:48px;padding:0 24px;font-size:16px}
+#fc .go svg{transition:transform .25s}#fc .go:hover svg{transform:translateX(4px)}
+.ctl{display:flex;gap:6px;margin-left:auto}
+.ctl button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#0b1230cc;border:1px solid #d9b66a66;color:var(--gold2)}
+#pg{position:absolute;left:0;bottom:0;height:3px;background:var(--gold);z-index:4;width:0;box-shadow:0 0 10px var(--gold)}
+#intro{position:absolute;left:50%;bottom:9vh;translate:-50% 0;width:max-content;max-width:94vw;z-index:3;text-align:center;pointer-events:none;transition:opacity .8s}
+#intro.hide{opacity:0}
+#intro .ey{font:600 italic 16px/1 "Cormorant Garamond",serif;letter-spacing:.4em;color:#f1d48aaa}
+#intro h2{font-size:clamp(30px,5vw,58px);letter-spacing:.12em;margin:12px 0 8px;background:linear-gradient(#fff6dd,#f1d48a 60%,#c9973e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 20px #000)}
+#intro p{font-size:15px;letter-spacing:.2em;color:#e9dcbc;text-shadow:0 2px 10px #000}
+.vo{height:48px;padding:0 18px;border-radius:24px;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;background:#0b1230cc;border:1px solid #d9b66a;color:var(--gold2);white-space:nowrap}
+.vo:hover{background:#1a2366}
+.vo i{width:0;height:0;border-left:10px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.vo.on i{width:10px;height:12px;border:0;border-left:3px solid currentColor;border-right:3px solid currentColor}
+.vo.on{background:#d9b66a;color:#20170a}
+.hero .vo{margin-top:16px;background:var(--k);border-color:var(--k);color:#fff;height:46px}
+.hero .vo.on{background:#20170a;color:#fff6dd}
+@media (max-width:900px){#fc .vo{height:44px;font-size:13.5px;padding:0 14px}}
+/* 一覧 */
+#ix{position:fixed;inset:0;z-index:9;background:#05081af0;display:none;overflow:auto;padding:clamp(20px,5vh,56px) clamp(14px,4vw,48px)}
+#ix.on{display:block}
+#ix h2{text-align:center;font-size:24px;letter-spacing:.1em;color:var(--gold2);margin-bottom:20px}
+#ix .x{position:fixed;right:16px;top:14px}
+.ixg{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ixc h3{font-size:14px;color:var(--k);filter:brightness(1.6);margin:0 0 8px;letter-spacing:.1em}
+.ixc a{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;background:#ffffff0d;margin-bottom:8px;border:1px solid transparent}
+.ixc a:hover{border-color:var(--k);background:#ffffff18}
+.ixc img{flex:none;object-fit:cover;width:48px;height:48px;border-radius:50%;border:2px solid var(--k);background:#fbf3dc;flex:none}
+.ixc b{display:block;font-size:14.5px}.ixc small{font-size:11.5px;color:#e9dcbcaa}
+@media (max-width:900px){
+ #parts{display:none}
+ #rt::after{background:radial-gradient(ellipse at 50% 40%,transparent 45%,#05081acc 100%),linear-gradient(#05081acc,transparent 14%,transparent 48%,#05081af2 72%)}
+ #fc{left:12px;right:12px;width:auto;bottom:max(12px,env(safe-area-inset-bottom))}
+ #fc h2{font-size:26px}#fc .cp{font-size:21px;margin:8px 0 8px}#fc .cp::before{margin-bottom:8px}
+ #fc .ep{font-size:13px;line-height:1.7;padding:0 0 0 12px;background:none;backdrop-filter:none;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+ #fc .act{margin-top:10px}#fc .go{height:44px;font-size:14.5px;padding:0 18px}
+ .ixg{grid-template-columns:1fr 1fr}
+ .hd .lbl{display:none}
+}
+
+/* 詳細ページ（紙の図鑑） */
+#dt{position:fixed;inset:0;z-index:8;background:#05081a;overflow:auto;display:none;color:var(--ink)}
+#dt.on{display:block}
+.dbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:10px clamp(12px,3vw,32px);background:#0b1230f2;border-bottom:1px solid #d9b66a55;color:#fff6dd;backdrop-filter:blur(6px)}
+.dbar .t{font:700 15px "Kaisei Opti",serif;color:var(--gold2);margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbar .ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid #d9b66a66;color:var(--gold2);flex:none}
+.pg{max-width:1100px;margin:22px auto 40px;background:var(--paper);border-radius:4px;box-shadow:0 20px 60px #000c,0 0 0 1px #d9b66a;padding:clamp(18px,4vw,52px);position:relative}
+.pg::before{content:"";position:absolute;inset:10px;border:1px solid var(--rule);pointer-events:none;border-radius:2px}
+.hero{display:grid;grid-template-columns:minmax(200px,340px) 1fr;gap:clamp(18px,4vw,48px);align-items:center;position:relative}
+.por{position:relative;aspect-ratio:2/3;border-radius:50% 50% 6px 6px/34% 34% 6px 6px;background:radial-gradient(circle at 50% 35%,#fff6dd,#e8d6ae 60%,#cdb383);box-shadow:0 0 0 6px var(--paper),0 0 0 8px var(--k),0 16px 40px #0005;overflow:hidden;display:grid;place-items:center}
+.por img.full{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.por img.av{width:66%;border-radius:50%;border:5px solid var(--k);box-shadow:0 8px 20px #0004}
+.por .nm{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 12px;text-align:center;background:linear-gradient(transparent,#0b1230cc);color:#fff6dd;font:600 italic 16px "Cormorant Garamond",serif;letter-spacing:.08em}
+.hero .chip{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;font-weight:700;color:#fff;background:var(--k);border-radius:99px;padding:4px 12px}
+.hero .no{font:600 italic 18px "Cormorant Garamond",serif;color:var(--sub);margin-left:8px}
+.hero h2{font-size:clamp(30px,4vw,48px);line-height:1.2;margin:12px 0 2px;letter-spacing:.04em}
+.hero .en{font-size:20px;color:var(--sub)}
+.hero .yr{font-size:14px;color:var(--sub);margin-top:4px}.hero .yr b{color:var(--ink)}
+.hero .cp{margin-top:18px;font:700 clamp(20px,2.4vw,30px)/1.5 "Kaisei Opti",serif;color:var(--k);filter:brightness(.85);padding-top:16px;border-top:1px solid var(--rule)}
+.lead{margin:30px 0 8px;font-size:16.5px;line-height:2;position:relative;padding:22px 26px;background:var(--paper2);border-radius:6px}
+.lead{border-left:4px solid var(--k)}
+.sec{margin-top:34px}
+.sec>h3{font-size:19px;display:flex;align-items:center;gap:10px;margin-bottom:14px;letter-spacing:.06em}
+.sec>h3::before{content:"";width:10px;height:10px;rotate:45deg;background:var(--k)}
+.sec>h3::after{content:"";flex:1;height:1px;background:var(--rule)}
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(18px,3vw,40px)}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;position:relative}
+.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--k),var(--rule))}
+.tl li{position:relative;padding:0 0 14px}
+.tl li::before{content:"";position:absolute;left:-21px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:3px solid var(--k)}
+.tl b{display:block;font:700 13px "Zen Maru Gothic";color:var(--k);filter:brightness(.85)}
+.tl span{font-size:14.5px}
+.vc{background:#0b1230;color:#fff6dd;border-radius:8px;padding:22px 24px 18px;position:relative;box-shadow:0 10px 24px #0b123033}
+.vc::before{content:"\201C";position:absolute;left:12px;top:-14px;font:700 80px/1 "Cormorant Garamond",serif;color:var(--gold)}
+.vc p{font:500 16px/1.95 "Kaisei Opti",serif}
+.vc small{display:block;text-align:right;margin-top:10px;color:var(--gold2);font-size:12.5px}
+.vc.q{background:var(--paper2);color:var(--ink);box-shadow:none;border:1px solid var(--rule);margin-top:16px}
+.vc.q::before{color:var(--k)}
+.vc.q small{color:var(--sub)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cd{border:1px solid var(--rule);border-radius:8px;padding:16px 18px;background:#fff}
+.cd h4{margin:0 0 6px;font:700 15px "Kaisei Opti",serif;color:var(--k);filter:brightness(.85)}
+.cd p{font-size:14.5px;line-height:1.85}
+.whs{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.wh{display:flex;align-items:center;gap:10px;border:1px solid var(--rule);border-radius:8px;padding:8px;background:#fff;transition:box-shadow .2s}
+.wh:hover{box-shadow:0 6px 16px #0002;border-color:var(--k)}
+.wh img{width:70px;height:52px;object-fit:cover;border-radius:4px;flex:none}
+.wh b{font-size:14px;line-height:1.4}.wh small{display:block;font-size:11.5px;color:var(--sub)}
+.lk{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;padding-top:20px;border-top:1px solid var(--rule)}
+.lk a{height:44px;padding:0 18px;border-radius:22px;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;border:1px solid var(--k);color:var(--k);filter:brightness(.85)}
+.lk a.pr{background:var(--k);color:#fff;filter:none}
+.nxp{max-width:1100px;margin:0 auto 60px;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 4px}
+.nxp a{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:10px;background:#ffffff0f;border:1px solid #d9b66a44;color:#fff6dd}
+.nxp a:hover{border-color:var(--gold)}
+.nxp a.n{flex-direction:row-reverse;text-align:right}
+.nxp img{flex:none;width:52px;height:52px;object-fit:cover;object-position:50% 20%;border-radius:50%;background:#fbf3dc;border:2px solid var(--gold)}
+.nxp small{display:block;font-size:11.5px;color:#e9dcbcaa}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.por{max-width:200px;margin:0 auto;width:100%}.two,.cards{grid-template-columns:1fr}.lead{font-size:15px;padding:16px 18px}.dbar .t{display:none}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v9.5h4.5V15h3v4.5H18V10"/></symbol>
+ <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M10 6l-6 6 6 6M4.5 12H20"/></symbol>
+ <symbol id="i-cross" viewBox="0 0 24 24"><path d="M12 3v18M6 8.5h12"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L2.8 19.5h18.4z"/><path d="M12 10v4.2M12 16.8v.2"/></symbol>
+ <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.8 14.2c2.4.2 4 1.7 4.6 4.3"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></symbol>
+ <symbol id="i-head" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.8"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.8"/></symbol>
+ <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+ <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M3.5 5.5c3-1.3 5.8-1.2 8.5.8v13c-2.7-2-5.5-2.1-8.5-.8zM20.5 5.5c-3-1.3-5.8-1.2-8.5.8v13c2.7-2 5.5-2.1 8.5-.8z"/></symbol>
+</svg>
+
+
+<main id="rt" aria-label="円卓に集う12人">
+ <canvas id="cv" aria-hidden="true"></canvas>
+ <header class="hd">
+  <a class="pill dk" href="../" aria-label="バイブルドライブのトップへ"><svg class="i"><use href="#i-home"/></svg><span class="lbl">トップ</span></a>
+  <h1>偉人で見る聖書</h1>
+  <span class="sp"></span>
+  <nav id="parts" aria-label="時代"></nav>
+  <button class="pill dk" id="ixB"><svg class="i"><use href="#i-list"/></svg>12人の一覧</button>
+ </header>
+ <div id="intro"><div class="ey">THE ROUND TABLE</div><h2>円卓に集う12人</h2><p>時代をこえて、聖書に生きた人たち</p></div>
+ <article id="fc" class="hide" aria-live="polite"></article>
+ <i id="pg"></i>
+</main>
+
+<div id="ix" role="dialog" aria-label="12人の一覧"><button class="pill dk x" id="ixX"><svg class="i"><use href="#i-x"/></svg>閉じる</button><h2>円卓の12人</h2><div class="ixg" id="ixG"></div></div>
+
+<section id="dt" aria-label="人物の詳細"></section>
+
+<script src="data.js"></script>
+<script>
+{
+const P=window.PP,$=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),pad=n=>String(n).padStart(2,'0');
+const PART={ot:['旧約','#44843f'],nt:['新約','#0f6b73'],ec:['国教化','#c8663b'],ch:['宗教改革','#7d5ea6']};
+const AV=p=>`../map/img/a/${p.av}.webp`;
+/* 画像：上半身のイラスト（img/人物.webp）があればそれを、なければ図鑑の顔アイコンを使う */
+const IMG=P.map(p=>{const o={av:new Image(),full:null};o.av.src=AV(p);const f=new Image();f.onload=()=>{o.full=f};f.src=`img/${p.id}.webp`;return o});
+let BG=null;{const b=new Image();b.onload=()=>{BG=b};b.src='img/hall.webp'}
+
+/* ── 声の紹介：人物ごとのナレーション */
+const VO={au:new Audio(),id:null};
+const voSync=()=>document.querySelectorAll('[data-vo]').forEach(b=>b.classList.toggle('on',b.dataset.vo===VO.id&&!VO.au.paused));
+function voPlay(id){if(VO.id===id&&!VO.au.paused){VO.au.pause();voSync();return}
+ if(VO.id!==id){VO.au.src='audio/'+id+'.mp3';VO.id=id}VO.au.play().catch(()=>{});paused=true;voSync()}
+VO.au.onplay=VO.au.onpause=voSync;VO.au.onended=()=>{voSync();if(!$('dt').classList.contains('on')){paused=false;pt0=performance.now();card()}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vo]');if(b){e.preventDefault();voPlay(b.dataset.vo)}});
+/* ── 円卓の世界（単位：テーブルの半径＝1） */
+const N=P.length,RS=1.22,ANG=P.map((_,i)=>-Math.PI/2+i*2*Math.PI/N);
+const SEAT=P.map((_,i)=>[Math.cos(ANG[i])*RS,Math.sin(ANG[i])*RS]);
+const cv=$('cv'),cx=cv.getContext('2d');let W=0,H=0,DPR=1,F=1,MOB=false;
+function res(){DPR=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*DPR;cv.height=H*DPR;MOB=W<900}
+// カメラ：注視点 T と、そこからの向き(yaw)・距離・仰角
+let CAM={tx:0,ty:0,tz:0,yaw:Math.PI/2,d:innerWidth<900?8.4:6.2,pit:40,fov:42};
+function camera(){F=H/(2*Math.tan(CAM.fov/2*Math.PI/180));const p=CAM.pit*Math.PI/180,c=[CAM.tx+Math.cos(p)*Math.cos(CAM.yaw)*CAM.d,CAM.ty+Math.sin(p)*CAM.d,CAM.tz+Math.cos(p)*Math.sin(CAM.yaw)*CAM.d];
+ let f=[CAM.tx-c[0],CAM.ty-c[1],CAM.tz-c[2]];const fl=Math.hypot(...f);f=f.map(v=>v/fl);
+ let r=[f[2],0,-f[0]];const rl=Math.hypot(...r);r=r.map(v=>v/rl);r=[-r[0],-r[1],-r[2]];
+ const u=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
+ const cy=H*(MOB?.36:.5);
+ const V=(x,y,z)=>{const v=[x-c[0],y-c[1],z-c[2]];return [v[0]*r[0]+v[1]*r[1]+v[2]*r[2],v[0]*u[0]+v[1]*u[1]+v[2]*u[2],v[0]*f[0]+v[1]*f[1]+v[2]*f[2]]};
+ const S=v=>[W/2+F*v[0]/v[2],cy-F*v[1]/v[2]];
+ return {V,S,c,r,u,f,cy}}
+const NEAR=.12;
+function clipPoly(pts){const o=[];for(let i=0;i<pts.length;i++){const A=pts[i],B=pts[(i+1)%pts.length],ia=A[2]>NEAR,ib=B[2]>NEAR;if(ia)o.push(A);if(ia!=ib){const t=(NEAR-A[2])/(B[2]-A[2]);o.push([A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,NEAR])}}return o}
+function poly(K,pts){const q=clipPoly(pts);if(q.length<3)return false;cx.beginPath();q.forEach((v,i)=>{const s=K.S(v);i?cx.lineTo(s[0],s[1]):cx.moveTo(s[0],s[1])});cx.closePath();return true}
+const circ=(r,y,n=72)=>[...Array(n)].map((_,i)=>{const a=i/n*Math.PI*2;return [Math.cos(a)*r,y,Math.sin(a)*r]});
+const TOP=circ(1,0),RIM=circ(.82,0.001),SK=circ(1,-.14);
+
+let hits=[],cur=-1,t0=performance.now();
+function draw(now){
+ const K=camera(),c=cx;c.setTransform(DPR,0,0,DPR,0,0);
+ // 部屋
+ if(BG){const s=Math.max(W/BG.width,H/BG.height)*1.12,ox=((CAM.yaw%(Math.PI*2))/(Math.PI*2))*BG.width*s*.08;c.drawImage(BG,(W-BG.width*s)/2-ox,(H-BG.height*s)/2,BG.width*s,BG.height*s)}
+ else{let g=c.createRadialGradient(W/2,K.cy-H*.1,10,W/2,K.cy,Math.max(W,H)*.8);g.addColorStop(0,'#5a3a1c');g.addColorStop(.35,'#2a1a10');g.addColorStop(1,'#0a0a18');c.fillStyle=g;c.fillRect(0,0,W,H);
+  // 奥の柱（うっすら）
+  for(let k=0;k<10;k++){const a=k/10*Math.PI*2+.2,v=K.V(Math.cos(a)*5.2,0,Math.sin(a)*5.2);if(v[2]<.5)continue;const s=K.S(v),w=F*.5/v[2],top=K.S(K.V(Math.cos(a)*5.2,3.2,Math.sin(a)*5.2));
+   const gg=c.createLinearGradient(s[0]-w/2,0,s[0]+w/2,0);gg.addColorStop(0,'#1a120c00');gg.addColorStop(.5,'#3a2614aa');gg.addColorStop(1,'#1a120c00');c.fillStyle=gg;c.fillRect(s[0]-w/2,top[1],w,s[1]-top[1]+F*.6/v[2])}}
+ // 床の光
+ {const v=K.V(0,-.9,0);if(v[2]>.2){const s=K.S(v),rr=F*2.4/v[2];const g=c.createRadialGradient(s[0],s[1],0,s[0],s[1],rr);g.addColorStop(0,'#f1b86a33');g.addColorStop(1,'#f1b86a00');c.fillStyle=g;c.beginPath();c.ellipse(s[0],s[1],rr,rr*.4,0,0,7);c.fill()}}
+ // 人と椅子：奥から順に
+ const items=P.map((p,i)=>{const [x,z]=SEAT[i];const v=K.V(x,.4,z);return {i,x,z,v}}).filter(o=>o.v[2]>NEAR*2).sort((a,b)=>b.v[2]-a.v[2]);
+ const tc=K.V(0,0,0)[2];
+ const far=items.filter(o=>o.v[2]>=tc),near=items.filter(o=>o.v[2]<tc);
+ hits=[];far.forEach(o=>person(K,o,now));
+ table(K,now);
+ near.forEach(o=>person(K,o,now));
+}
+function table(K,now){const c=cx;
+ // 側面
+ if(poly(K,SK.map(p=>K.V(...p)))){c.fillStyle='#2a160a';c.fill()}
+ // 天板
+ if(poly(K,TOP.map(p=>K.V(...p)))){const v=K.V(0,0,0),s=K.S(v);const g=c.createRadialGradient(s[0],s[1],0,s[0],s[1],Math.max(40,F*1.3/Math.max(.3,v[2])));g.addColorStop(0,'#8a5a30');g.addColorStop(.55,'#5e3a1c');g.addColorStop(1,'#3a2010');c.fillStyle=g;c.fill();c.lineWidth=Math.max(1.5,F*.012/Math.max(.3,v[2]));c.strokeStyle='#d9b66a';c.stroke()}
+ // 金の象眼と、時代ごとの4つの弧
+ if(poly(K,RIM.map(p=>K.V(...p)))){c.lineWidth=1;c.strokeStyle='#d9b66a88';c.stroke()}
+ const pk=['ot','nt','ec','ch'];pk.forEach((k,q)=>{const a0=ANG[q*3]-Math.PI/N+.04,a1=ANG[q*3+2]+Math.PI/N-.04;c.beginPath();let st=false;
+  for(let t=0;t<=24;t++){const a=a0+(a1-a0)*t/24,v=K.V(Math.cos(a)*.9,.002,Math.sin(a)*.9);if(v[2]<NEAR){st=false;continue}const s=K.S(v);st?c.lineTo(s[0],s[1]):c.moveTo(s[0],s[1]);st=true}
+  c.strokeStyle=PART[k][1];c.lineWidth=Math.max(2,F*.03/Math.max(.4,K.V(0,0,0)[2]));c.stroke()});
+ // 中央のろうそく
+ [[0,0],[.1,.06],[-.09,.07],[.02,-.1]].forEach(([x,z],k)=>{const b=K.V(x,0,z),t=K.V(x,.16+k%2*.04,z);if(b[2]<NEAR*2)return;const sb=K.S(b),st=K.S(t),w=Math.max(2,F*.03/b[2]);
+  c.fillStyle='#f3e6c8';c.fillRect(sb[0]-w/2,st[1],w,sb[1]-st[1]);
+  const fl=1+.12*Math.sin(now/90+k*2),R=F*.12/b[2]*fl;const g=c.createRadialGradient(st[0],st[1]-w,0,st[0],st[1]-w,R*2.6);g.addColorStop(0,'#fff2c0');g.addColorStop(.18,'#f7c35acc');g.addColorStop(1,'#f7a83a00');c.fillStyle=g;c.beginPath();c.arc(st[0],st[1]-w,R*2.6,0,7);c.fill();
+  c.fillStyle='#fffbe8';c.beginPath();c.ellipse(st[0],st[1]-w*1.2,w*.35,w*.9*fl,0,0,7);c.fill()});
+}
+function person(K,o,now){const c=cx,i=o.i,p=P[i],[nm,col]=PART[p.part],isF=i===cur;
+ const ox=o.x,oz=o.z;
+ const b=K.V(ox,-.08,oz);if(b[2]<NEAR*2)return;const sb=K.S(b),sc=F/b[2];
+ let fade=1;const dim=!(cur<0||ph=='intro'||isF);if(dim&&b[2]<1.6)fade=Math.max(0,(b[2]-1)/.6);if(fade<=.02)return;c.globalAlpha=fade;c.filter=dim?'brightness(.42) saturate(.6)':'none';
+ // 椅子の背もたれ
+ const cw=.6*sc,ch=.98*sc,cxp=sb[0],cyp=sb[1];
+ c.fillStyle='#2c1a0e';c.beginPath();c.moveTo(cxp-cw/2,cyp);c.lineTo(cxp-cw/2,cyp-ch+cw/2);c.arc(cxp,cyp-ch+cw/2,cw/2,Math.PI,0);c.lineTo(cxp+cw/2,cyp);c.closePath();c.fill();
+ c.lineWidth=Math.max(1,sc*.018);c.strokeStyle=isF?'#f1dca2':'#a8843e';c.stroke();
+ const im=IMG[i];
+ if(im.full){const w=.74*sc,h=w*im.full.height/im.full.width;c.drawImage(im.full,cxp-w/2,cyp-h+.04*sc,w,h)}
+ else{// 仮の姿：衣と顔
+  const bw=.48*sc,bh=.4*sc;const g=c.createLinearGradient(0,cyp-bh,0,cyp);g.addColorStop(0,col);g.addColorStop(1,'#1a1008');c.fillStyle=g;
+  c.beginPath();c.moveTo(cxp-bw*.32,cyp-bh);c.quadraticCurveTo(cxp,cyp-bh*1.12,cxp+bw*.32,cyp-bh);c.lineTo(cxp+bw/2,cyp);c.lineTo(cxp-bw/2,cyp);c.closePath();c.fill();
+  const r=.19*sc,hy=cyp-bh-r*.78;c.save();c.beginPath();c.arc(cxp,hy,r,0,7);c.clip();if(im.av.complete&&im.av.naturalWidth)c.drawImage(im.av,cxp-r,hy-r,r*2,r*2);c.restore();
+  c.lineWidth=Math.max(1.5,sc*.025);c.strokeStyle=isF?'#f1dca2':col;c.beginPath();c.arc(cxp,hy,r,0,7);c.stroke()}
+ // テーブルの名札
+ const pl=K.V(o.x*.72,.01,o.z*.72);if(pl[2]>NEAR*2&&sc>40){const s=K.S(pl),fs=Math.max(10,Math.min(isF?20:14,sc*.055));c.font=`700 ${fs}px "Kaisei Opti",serif`;const tw=c.measureText(p.ja).width+fs*1.2;
+  c.fillStyle=isF?'#d9b66a':'#0b1230dd';c.beginPath();c.roundRect(s[0]-tw/2,s[1]-fs*.8,tw,fs*1.6,3);c.fill();c.strokeStyle='#d9b66a';c.lineWidth=1;c.stroke();
+  c.fillStyle=isF?'#20170a':'#f1dca2';c.textAlign='center';c.textBaseline='middle';c.fillText(p.ja,s[0],s[1]+1)}
+ c.globalAlpha=1;c.filter='none';hits.push({i,x:cxp-cw/2,y:cyp-ch,w:cw,h:ch})}
+
+/* ── カメラの動き */
+let from=null,to=null,ph='intro',pt0=0,paused=false,raf=0,DW=8000;
+
+function focusT(i){const a=ANG[i],[x,z]=SEAT[i];const yaw=a+Math.PI;
+ // 人物は画面の右寄り（パソコン）／上寄り（スマホ）に置く
+ const side=MOB?0:-.34,rx=Math.sin(yaw),rz=-Math.cos(yaw);
+ return {tx:x+rx*side,ty:MOB?.32:.36,tz:z+rz*side,yaw,d:3.1,pit:MOB?20:16,fov:MOB?34:27}}
+const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+function wrap(a){while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a}
+function goTo(i,instant){if(VO.id&&VO.id!==P[(i+N)%N].id){VO.au.pause();VO.id=null}cur=(i+N)%N;from={...CAM};to=focusT(cur);to.yaw=from.yaw+wrap(to.yaw-from.yaw);ph='fly';pt0=performance.now();card();parts();if(instant){CAM={...to};ph='dwell'}}
+function tick(now){const dt=now-pt0;
+ if(ph=='intro'){CAM.yaw+=.0016*16;if(dt>3200){$('intro').classList.add('hide');goTo(0)}}
+ else if(ph=='fly'){const dur=2600,t=Math.min(1,dt/dur),e=ease(t);for(const k of ['tx','ty','tz','yaw','pit','fov'])CAM[k]=from[k]+(to[k]-from[k])*e;
+  CAM.d=from.d+(to.d-from.d)*e+Math.sin(Math.PI*t)*1.2;CAM.fov+=Math.sin(Math.PI*t)*14;CAM.pit=CAM.pit+Math.sin(Math.PI*t)*10;if(t>=1){ph='dwell';pt0=now}}
+ else if(ph=='dwell'){if(!paused){CAM.yaw+=.00003*16;CAM.fov=Math.max(20,CAM.fov-.0002*16);if(dt>DW)goTo(cur+1)}}
+ $('pg').style.width=(ph=='dwell'&&!paused?Math.min(100,dt/DW*100):0)+'%';
+ draw(now);raf=requestAnimationFrame(tick)}
+function card(){const p=P[cur],[nm,col]=PART[p.part],el=$('fc');el.style.setProperty('--k',col);
+ el.innerHTML=`<div class="meta"><b>No.${pad(cur+1)}</b><span class="ch">${nm}</span><span>${esc(p.yr)}</span></div>
+ <h2>${esc(p.ja)}<span class="ro">${esc(p.role)}</span></h2><div class="en">${esc(p.en)}</div>
+ <p class="cp">${esc(p.catch)}</p><p class="ep">${esc(p.ep)}</p>
+ <div class="act"><a class="pill gd go" href="#p/${p.id}">この人を詳しく見る<svg class="i"><use href="#i-next"/></svg></a><button class="vo${VO.id===p.id&&!VO.au.paused?' on':''}" data-vo="${p.id}"><i></i>声で聞く</button>
+ <div class="ctl"><button id="cPv" aria-label="前の人"><svg class="i"><use href="#i-prev"/></svg></button><button id="cPl" aria-label="${paused?'再生':'一時停止'}"><svg class="i f"><use href="#i-${paused?'play':'pause'}"/></svg></button><button id="cNx" aria-label="次の人"><svg class="i"><use href="#i-next"/></svg></button></div></div>`;
+ el.classList.add('hide');requestAnimationFrame(()=>setTimeout(()=>el.classList.remove('hide'),ph=='fly'?900:50));
+ $('cPv').onclick=()=>goTo(cur-1);$('cNx').onclick=()=>goTo(cur+1);$('cPl').onclick=()=>{paused=!paused;pt0=performance.now();card()}}
+function parts(){$('parts').innerHTML=Object.entries(PART).map(([k,[n,c]],q)=>`<button style="--c:${c}" class="${cur>=0&&P[cur].part==k?'on':''}" data-q="${q}"><i></i>${n}</button>`).join('');
+ $('parts').querySelectorAll('button').forEach(b=>b.onclick=()=>goTo(+b.dataset.q*3))}
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(let k=hits.length-1;k>=0;k--){const h=hits[k];if(x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h){if(h.i===cur&&ph=='dwell')location.hash='p/'+P[h.i].id;else{$('intro').classList.add('hide');goTo(h.i)}return}}});
+cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;cv.style.cursor=hits.some(h=>x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h)?'pointer':'default'});
+addEventListener('keydown',e=>{if($('dt').classList.contains('on')||$('ix').classList.contains('on')){if(e.key=='Escape'){if($('ix').classList.contains('on'))ix(false);else location.hash=''}return}
+ if(e.key=='ArrowRight')goTo(cur+1);if(e.key=='ArrowLeft')goTo(cur-1);if(e.key==' '){e.preventDefault();paused=!paused;pt0=performance.now();if(cur>=0)card()}if(e.key=='Enter'&&cur>=0)location.hash='p/'+P[cur].id});
+addEventListener('resize',()=>{res();if(cur>=0&&ph=='dwell')CAM={...focusT(cur),yaw:CAM.yaw}});
+
+/* ── 一覧 */
+$('ixG').innerHTML=Object.entries(PART).map(([k,[n,c]])=>`<div class="ixc" style="--k:${c}"><h3>${n}</h3>${P.filter(p=>p.part==k).map(p=>`<a href="#p/${p.id}"><img src="${AV(p)}" alt=""><span><b>${esc(p.ja)}</b><small>${esc(p.yr)}</small></span></a>`).join('')}</div>`).join('');
+const ix=o=>$('ix').classList.toggle('on',o);$('ixB').onclick=()=>ix(true);$('ixX').onclick=()=>ix(false);$('ixG').addEventListener('click',e=>{if(e.target.closest('a'))ix(false)});
+
+/* ── 詳細ページ */
+function detail(id){const i=P.findIndex(p=>p.id===id);if(i<0)return close();const p=P[i],[nm,col]=PART[p.part],d=$('dt'),pv=P[(i+N-1)%N],nx=P[(i+1)%N];
+ d.style.setProperty('--k',col);
+ d.innerHTML=`<div class="dbar"><a class="pill gd" href="#"><svg class="i"><use href="#i-back"/></svg>円卓へ戻る</a><span class="t">偉人で見る聖書 ／ ${esc(p.ja)}</span><span class="sp" style="flex:1"></span>
+ <a class="ib" href="#p/${pv.id}" aria-label="前の人：${esc(pv.ja)}"><svg class="i"><use href="#i-prev"/></svg></a><a class="ib" href="#p/${nx.id}" aria-label="次の人：${esc(nx.ja)}"><svg class="i"><use href="#i-next"/></svg></a></div>
+ <article class="pg">
+  <div class="hero"><div class="por">${IMG[i].full?`<img class="full" src="img/${p.id}.webp" alt="${esc(p.ja)}のイラスト">`:`<img class="av" src="${AV(p)}" alt="${esc(p.ja)}のイラスト">`}<div class="nm">${esc(p.en)}</div></div>
+  <div><span class="chip">${nm}</span><span class="no">No.${pad(i+1)}</span><h2>${esc(p.ja)}</h2><div class="en">${esc(p.en)}</div><div class="yr"><b>${esc(p.role)}</b>・${esc(p.yr)}</div><p class="cp">${esc(p.catch)}</p><button class="vo${VO.id===p.id&&!VO.au.paused?' on':''}" data-vo="${p.id}"><i></i>声で紹介を聞く</button></div></div>
+  <p class="lead">${esc(p.ep)}</p>
+  <div class="two">
+   <section class="sec"><h3>生涯をたどる</h3><ol class="tl">${p.life.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ol></section>
+   <section class="sec"><h3>${p.vt?'聖書のことば':'この人のことば'}</h3>
+    ${p.vt?`<div class="vc"><p>${esc(p.vt)}</p><small>${esc(p.vr)}（口語訳）</small></div>`:''}
+    ${p.q?`<div class="vc${p.vt?' q':''}"><p>「${esc(p.q[0])}」</p><small>${esc(p.q[1])}</small></div>`:''}</section>
+  </div>
+  <section class="sec"><h3>残したもの</h3><div class="cards"><div class="cd"><h4>いまにつながること</h4><p>${esc(p.legacy)}</p></div><div class="cd"><h4>知ってた？</h4><p>${esc(p.trivia)}</p></div></div></section>
+  ${p.wh.length?`<section class="sec"><h3>ゆかりの世界遺産</h3><div class="whs">${p.wh.map(([id,ja,th,no])=>`<a class="wh" href="../heritage/#${id}"><img src="../heritage/${th}" alt="" loading="lazy"><span><b>${esc(ja)}</b><small>世界遺産で見る聖書 No.${pad(no)}</small></span></a>`).join('')}</div></section>`:''}
+  <div class="lk"><a class="pr" href="${p.ln}" target="_blank" rel="noopener"><svg class="i"><use href="#i-book"/></svg>図鑑でもっと読む</a><a href="../map/"><svg class="i"><use href="#i-pin"/></svg>地図で見る聖書へ</a></div>
+ </article>
+ <nav class="nxp"><a href="#p/${pv.id}"><img src="${AV(pv)}" alt=""><span><small>前の人</small>${esc(pv.ja)}</span></a><a class="n" href="#p/${nx.id}"><img src="${AV(nx)}" alt=""><span><small>次の人</small>${esc(nx.ja)}</span></a></nav>`;
+ d.classList.add('on');d.scrollTop=0;cancelAnimationFrame(raf);
+ if(cur!==i){cur=i;CAM={...focusT(i)};ph='dwell';pt0=performance.now();card();parts();$('intro').classList.add('hide')}
+ document.title=`${p.ja} | 偉人で見る聖書 | バイブルドライブ`}
+function close(){$('dt').classList.remove('on');document.title='偉人で見る聖書 | バイブルドライブ';cancelAnimationFrame(raf);pt0=performance.now();raf=requestAnimationFrame(tick)}
+function route(){const m=location.hash.match(/^#p\/([a-z]+)/);if(m)detail(m[1]);else close()}
+addEventListener('hashchange',route);
+res();parts();
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){paused=true;DW=1e12}
+route();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>世界遺産で見る聖書 | バイブルドライブ</title>
+<meta name="description" content="聖書の物語と教会の歴史が刻まれた36の世界遺産を、図鑑のページと世界地図でめぐる。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Opti:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 静かで上質。革装の図鑑を一枚ずつめくる手ざわり
+   IDEA: 紺の革表紙に金の箔押し、その中に綴じられた図版ページ。ページの下には、同じ紺の海に描いた世界地図
+   PICTURE: 上2/3＝大きな写真図版と、番号・名前・解説・聖句・見どころ・人物の三段組。下1/3＝金の矢印が現在地を指す世界地図、左右の端に近くの世界遺産のカード
+   COLOUR: 紺 #0e1a3e（表紙と海）、紙 #fbf6ea、墨 #2b2219、金 #d9b66a。章ごとの色（緑・青緑・赤茶・紫・ワイン・鉄紺）は小さく効かせる
+   TYPE: Kaisei Opti（見出し）＋ Zen Maru Gothic（本文）＋ Cormorant Garamond イタリック（欧文名）
+   LAYOUT: 縦スクロールなし。上の帯＝章と目次と前後、上2/3＝図鑑ページ、下1/3＝地図。スマホでは図鑑ページの中だけがスクロール */
+:root{color-scheme:light;--navy:#0e1a3e;--navy2:#16254f;--paper:#fbf6ea;--paper2:#f3ead4;--ink:#2b2219;--sub:#6b5a45;--rule:#d8c9a6;--gold:#d9b66a;--gold2:#f1dca2;--c:#44843f;--bar:54px;--mapH:max(190px,33.4%);--cw:212px;--phH:clamp(140px,calc((100vh - 54px)*.3),320px);--txH:150px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--navy);color:var(--ink);font:15px/1.75 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
+h1,h2,h3{font-family:"Kaisei Opti","Hiragino Mincho ProN",serif;font-weight:700;margin:0}
+p{margin:0;word-break:auto-phrase}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.en{font-family:"Cormorant Garamond","Times New Roman",serif;font-style:italic;font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 上の帯 */
+#bar{position:fixed;left:0;right:0;top:0;height:var(--bar);display:flex;align-items:center;gap:10px;padding:0 max(14px,env(safe-area-inset-left,0px));background:var(--navy);color:var(--gold2);border-bottom:1px solid #d9b66a55;z-index:5}
+.ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid #d9b66a66;color:var(--gold2);flex:none}
+.ib:hover{background:#d9b66a22}
+#bar h1{font-size:18px;color:var(--paper);white-space:nowrap;letter-spacing:.04em}
+#tabs{display:flex;gap:4px;margin-left:12px;overflow-x:auto;scrollbar-width:none}
+#tabs::-webkit-scrollbar{display:none}
+#tabs button{height:34px;padding:0 13px;border-radius:17px;font-size:13.5px;white-space:nowrap;color:#e9e1c8;border:1px solid transparent;display:flex;align-items:center;gap:7px}
+#tabs button i{width:9px;height:9px;border-radius:50%;background:var(--k);box-shadow:0 0 0 2px #0e1a3e,0 0 0 3px #d9b66a88}
+#tabs button[aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:700}
+#tabs button:not([aria-pressed=true]):hover{border-color:#d9b66a66}
+.sp{flex:1}
+#cnt{font:600 16px/1 "Cormorant Garamond",serif;font-style:italic;color:var(--gold2);white-space:nowrap;letter-spacing:.04em}
+#cnt b{font-size:21px;color:var(--paper)}
+#idxB{height:40px;padding:0 15px;border-radius:20px;border:1px solid #d9b66a88;display:flex;align-items:center;gap:7px;font-size:14px;color:var(--paper);white-space:nowrap}
+#idxB:hover{background:#d9b66a22}
+
+/* 図鑑ページ */
+#book{position:fixed;left:0;right:0;top:var(--bar);padding:10px max(14px,env(safe-area-inset-left,0px)) 12px;background:var(--navy)}
+#pg{background:var(--paper);border-radius:3px;position:relative;display:grid;grid-template-rows:var(--phH) auto;overflow:hidden;box-shadow:inset 0 0 0 1px #fff8,0 0 0 1px #d9b66a88}
+#pg::after{content:"";position:absolute;inset:6px;border:1px solid var(--rule);pointer-events:none;border-radius:2px}
+#ph{position:relative;margin:12px 12px 0;overflow:hidden;background:var(--k);border-radius:1px}
+#ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph0{position:absolute;inset:0;background:linear-gradient(115deg,color-mix(in srgb,var(--k) 86%,#000) 0%,var(--k) 55%,color-mix(in srgb,var(--k) 70%,#fff) 100%);overflow:hidden}
+.ph0 svg{position:absolute;inset:0;width:100%;height:100%}
+.ph0 .nm{position:absolute;right:4%;left:22%;bottom:calc(6% + 26px);font:600 clamp(26px,min(5.4vw,8.5vh),84px)/1.02 "Cormorant Garamond",serif;font-style:italic;color:transparent;-webkit-text-stroke:1px #ffffffa0;text-align:right;text-wrap:balance}
+.ph0 .wait{position:absolute;right:4%;bottom:6%;font-size:12.5px;color:#fffc;letter-spacing:.08em}
+#cap{position:absolute;left:0;bottom:0;max-width:100%;padding:5px 12px 5px 10px;font-size:11.5px;line-height:1.45;color:#fff;background:linear-gradient(90deg,#000a,#0000);text-shadow:0 1px 2px #000}
+#cap a{text-decoration:underline;text-underline-offset:2px}
+#plate{position:absolute;left:14px;top:12px;display:flex;align-items:center;gap:10px;color:#fff}
+#plate .no{font:600 italic 15px/1 "Cormorant Garamond",serif;letter-spacing:.08em;padding:7px 12px;border:1px solid #ffffffb0;background:#0e1a3e99;backdrop-filter:blur(3px)}
+#plate .no b{font-size:21px}
+#plate .ch{font-size:13px;padding:5px 12px;border-radius:14px;background:var(--k);box-shadow:0 0 0 1px #fff9;font-weight:700}
+#txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.12fr);margin:0 12px 12px;overflow:auto}
+#txt>section{padding:12px 16px 6px;border-left:1px solid var(--rule)}
+#txt>section:first-child{border-left:0;padding-left:8px}
+#name h2{font-size:clamp(20px,1.8vw,26px);line-height:1.25;letter-spacing:.01em}
+#name .mt{font-size:13px;color:var(--sub);margin-top:6px}#name .mt b{color:var(--ink)}
+#name .en{display:block;font-size:17px;color:var(--sub);margin-top:3px;line-height:1.25}
+.orn{display:block;width:110px;height:12px;margin:9px 0 8px;color:var(--k)}
+#meta{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:13.5px;line-height:1.55}
+#meta dt{color:var(--sub);white-space:nowrap}
+#meta dd{margin:0;font-weight:700}
+#meta .full{grid-column:1/-1;font-weight:500;color:var(--sub);font-size:12.5px;margin-top:3px;line-height:1.5}
+#vol{display:inline-flex;align-items:center;gap:6px;margin-top:9px;font-size:13px;color:var(--k);font-weight:700;border-bottom:1px solid currentColor}
+#story .cp{font:700 clamp(15px,1.2vw,17px)/1.45 "Kaisei Opti",serif;color:var(--k);margin-bottom:4px}
+#story p{font-size:13.5px;line-height:1.7}
+#verse{margin:12px 0 4px;padding:9px 14px 9px 16px;background:var(--paper2);border-left:3px solid var(--gold);position:relative}
+#verse q{display:block;quotes:none;font:500 14.5px/1.75 "Kaisei Opti",serif}
+#verse cite{display:block;text-align:right;font-style:normal;font-size:12.5px;color:var(--sub);margin-top:2px}
+h3.hd{font-size:14px;color:var(--k);display:flex;align-items:center;gap:8px;margin-bottom:6px;letter-spacing:.06em}
+h3.hd::after{content:"";flex:1;height:1px;background:var(--rule)}
+#pts{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:5px;counter-reset:p}
+#pts li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:13.5px;line-height:1.6;counter-increment:p}
+#pts li::before{content:counter(p);width:20px;height:20px;border-radius:50%;border:1px solid var(--gold);color:#8a6a2a;font:600 italic 13px/18px "Cormorant Garamond",serif;text-align:center;margin-top:1px}
+#pts b{font-weight:700}
+#ppl{display:flex;flex-wrap:wrap;gap:8px 6px}
+#ppl a{display:grid;justify-items:center;width:62px;text-align:center;font-size:11px;line-height:1.3;color:var(--ink)}
+#ppl img{width:46px;height:46px;border-radius:50%;object-fit:cover;background:var(--paper2);box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--gold);margin-bottom:4px;transition:transform .2s}
+#ppl a:hover img{transform:translateY(-2px)}
+#ppl .none{font-size:12.5px;color:var(--sub)}
+.turn #ph,.turn #txt{animation:turn .45s ease-out}
+@keyframes turn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+
+
+/* 地図 */
+#mp{position:fixed;left:0;right:0;bottom:0;top:calc(var(--bar) + var(--phH) + var(--txH) + 34px);background:#132a55;overflow:hidden;border-top:1px solid #d9b66a55}
+#mp svg.m{position:absolute;inset:0;width:100%;height:100%}
+.sea{fill:#17305f}
+.grat{fill:none;stroke:#ffffff14;stroke-width:1;vector-effect:non-scaling-stroke}
+.land{fill:#efe3c4;stroke:#a88a5c;stroke-width:.8;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.bord{fill:none;stroke:#a88a5c;stroke-opacity:.45;stroke-width:.6;vector-effect:non-scaling-stroke;stroke-dasharray:3 3}
+#ov{position:absolute;inset:0;pointer-events:none}
+#ov svg{position:absolute;inset:0;width:100%;height:100%}
+.tie{fill:none;stroke:#fff;stroke-width:1.4;opacity:.85}
+.ld{fill:none;stroke:#f1dca2;stroke-width:1.2;stroke-dasharray:3 4;opacity:.9}
+.dot{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;border:2px solid var(--k);pointer-events:auto;cursor:pointer;padding:0}
+.dot.far{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-width:1.5px;opacity:.75}
+.dot.nbd{width:20px;height:20px;margin:-10px 0 0 -10px;background:var(--paper);font:700 11px/16px "Zen Maru Gothic",sans-serif;color:var(--ink);text-align:center;border-width:2px;z-index:2}
+#here{position:absolute;pointer-events:none;z-index:3}
+#here .ring{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;border:2px solid var(--gold);animation:pulse 1.8s ease-out infinite}
+#here .pin{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#e04a2f;border:3px solid #fff;box-shadow:0 1px 4px #0008}
+#here .arw{position:absolute;left:-14px;top:-58px;width:28px;height:40px;color:var(--gold);animation:bob 1.4s ease-in-out infinite}
+#here .lab{position:absolute;left:0;top:-90px;transform:translateX(-50%);white-space:nowrap;max-width:calc(100vw - 2*var(--cw) - 40px);overflow:hidden;text-overflow:ellipsis;background:var(--navy);color:var(--paper);border:1px solid var(--gold);border-radius:16px;padding:3px 13px;font:700 13.5px/1.6 "Kaisei Opti",serif}
+#here.down .arw{top:18px;transform:rotate(180deg);animation-name:bob2}
+#here.down .lab{top:62px}
+@keyframes pulse{from{transform:scale(.6);opacity:1}to{transform:scale(2.1);opacity:0}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes bob2{0%,100%{transform:rotate(180deg) translateY(0)}50%{transform:rotate(180deg) translateY(-6px)}}
+.side{position:absolute;top:8px;bottom:46px;width:var(--cw);display:flex;flex-direction:column;justify-content:center;gap:6px;z-index:4}
+@media (min-width:901px){.side:has(.nb:nth-of-type(3)) .nb .th{width:44px;height:44px}.side:has(.nb:nth-of-type(3)) .nb{grid-template-columns:44px 1fr;padding:4px}}
+#sL{left:12px}#sR{right:12px}
+.side h4{margin:0;align-self:flex-start;font:700 12px/1 "Zen Maru Gothic",sans-serif;color:var(--gold2);background:var(--navy);border:1px solid #d9b66a88;border-radius:12px;padding:5px 11px;letter-spacing:.06em}
+#sR h4{align-self:flex-end}
+.nb{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:center;background:var(--paper);border-radius:3px;padding:6px;box-shadow:0 0 0 1px #d9b66a,0 3px 10px #0005;text-align:left;color:var(--ink);transition:transform .2s}
+.nb:hover{transform:translateY(-2px)}
+.nb .th{width:58px;height:58px;background:var(--k) center/cover;border-radius:2px;display:grid;place-items:center;color:#fff;font:600 italic 18px/1 "Cormorant Garamond",serif}
+.nb b{display:block;font:700 13.5px/1.35 "Kaisei Opti",serif;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.nb small{display:block;font-size:11.5px;color:var(--sub);line-height:1.4;margin-top:2px}
+#wB{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:4;height:32px;padding:0 14px;border-radius:16px;background:#0e1a3ecc;color:var(--gold2);border:1px solid #d9b66a88;font-size:12.5px;display:flex;align-items:center;gap:6px}
+#wB:hover{background:var(--navy)}
+.lbl{position:absolute;transform:translate(-50%,-50%);font:500 italic 13px/1 "Cormorant Garamond",serif;color:#ffffff66;letter-spacing:.3em;white-space:nowrap;pointer-events:none}
+
+/* 目次 */
+#idx{position:fixed;inset:0;z-index:10;background:var(--navy);color:var(--paper);overflow:auto;padding:22px max(16px,4vw) 40px;display:none}
+#idx.on{display:block}
+#idx header{display:flex;align-items:center;gap:14px;max-width:1240px;margin:0 auto 18px}
+#idx header h2{font-size:clamp(22px,3vw,32px);color:var(--paper)}
+#idx header p{color:#cfc5a8;font-size:13.5px}
+#idxG{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 22px}
+.ic h3{font-size:16px;color:var(--gold2);display:flex;align-items:center;gap:8px;border-bottom:1px solid #d9b66a55;padding-bottom:6px;margin-bottom:6px}
+.ic h3 i{width:10px;height:10px;border-radius:50%;background:var(--k)}
+.ic a{display:grid;grid-template-columns:36px 1fr;gap:8px;padding:6px 6px;border-radius:3px;font-size:14px;line-height:1.45}
+.ic a:hover{background:#ffffff10}
+.ic a span{font:600 italic 15px/1.45 "Cormorant Garamond",serif;color:var(--gold)}
+.ic a small{display:block;color:#b9b09a;font-size:12px}
+#idx .note{max-width:1240px;margin:22px auto 0;color:#b9b09a;font-size:12.5px;line-height:1.7;border-top:1px solid #d9b66a33;padding-top:12px}
+
+@media (max-width:1100px){#tabs{display:none}}
+@media (max-height:760px) and (min-width:641px){:root{--txH:140px}#story p{font-size:13px;line-height:1.65}}
+@media (max-width:900px){
+ :root{--cw:150px}
+ #txt{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) minmax(0,1fr)}
+ :root{--txH:170px}
+ .nb{grid-template-columns:1fr}.nb .th{display:none}
+ #idxG{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+ :root{--bar:52px;--cw:112px}
+ #bar h1{font-size:15px}
+ #idxB span{display:none}#idxB{padding:0 11px}
+ #cnt{display:none}
+ #book{padding:6px 8px 8px;bottom:var(--mapH)}
+ #mp{top:auto;height:var(--mapH)}
+ #pg{height:100%}#txt{overflow:visible}
+ #pg{display:block;overflow:auto}
+ #ph{height:210px}
+ #txt{display:block;overflow:visible}
+ #txt>section,#txt>section:nth-child(3){display:block;border-left:0;border-top:1px solid var(--rule);padding:12px 8px}
+ #txt>section:first-child{border-top:0}
+ .nb{padding:5px}.nb b{font-size:12.5px}.nb small{font-size:11px}
+ .side h4{font-size:11px}
+ #here .lab{font-size:12px}
+ #idxG{grid-template-columns:minmax(0,1fr)}
+}
+
+/* 詳しく見るボタン */
+.more{display:inline-flex;align-items:center;gap:8px;margin-top:10px;min-height:42px;padding:6px 14px 6px 16px;border-radius:22px;background:var(--navy);color:var(--paper);font-weight:700;font-size:14.5px;box-shadow:0 0 0 1px var(--gold) inset}
+.more small{font-weight:500;font-size:12px;color:var(--gold2);margin-left:2px}
+.more:hover{background:color-mix(in srgb,var(--navy) 80%,var(--k))}
+/* 詳細ページ */
+#dt{position:fixed;inset:0;z-index:9;background:var(--navy);overflow:auto;display:none;overscroll-behavior:contain}
+#dt.on{display:block}
+#dtIn{max-width:1180px;margin:0 auto;padding:0 max(14px,3vw) 56px}
+.dbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;height:58px;background:var(--navy);color:var(--gold2);border-bottom:1px solid #d9b66a44}
+.dbar .t{flex:1;font:700 15px/1.3 "Kaisei Opti",serif;color:var(--paper);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbar .back{height:40px;padding:0 15px 0 10px;border-radius:20px;border:1px solid #d9b66a88;display:flex;align-items:center;gap:6px;color:var(--paper);font-size:14px;white-space:nowrap}
+.sheet{background:var(--paper);margin-top:16px;border-radius:3px;box-shadow:0 0 0 1px #d9b66a88;position:relative;overflow:hidden}
+.sheet::after{content:"";position:absolute;inset:7px;border:1px solid var(--rule);pointer-events:none}
+.hero{position:relative;height:clamp(240px,46vh,500px);background:var(--k)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0000 45%,#0009)}
+.hero .tt{position:absolute;left:clamp(18px,4vw,48px);right:18px;bottom:22px;z-index:1;color:#fff}
+.hero .tt .no{font:600 italic 17px/1 "Cormorant Garamond",serif;letter-spacing:.08em;color:var(--gold2)}
+.hero h2{font-size:clamp(28px,4.4vw,52px);line-height:1.12;margin:6px 0 4px;text-shadow:0 2px 10px #0008}
+.hero .en{font-size:clamp(17px,2vw,24px);color:#fffd}
+.hero figcaption{position:absolute;right:12px;top:10px;z-index:1;font-size:11px;color:#fff;background:#0007;padding:3px 9px;border-radius:10px}
+.hero figcaption a{text-decoration:underline}
+.lead{padding:26px clamp(18px,4vw,48px) 6px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px 36px;align-items:start}
+.lead .cp{font:700 clamp(19px,1.8vw,24px)/1.5 "Kaisei Opti",serif;color:var(--k);margin-bottom:8px}
+.lead p.in{font-size:16px;line-height:1.95}
+.lead p,.sec p,.issue p,.spots span{word-break:normal;line-break:strict}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:14px;padding:14px 16px;background:var(--paper2);border-top:2px solid var(--k)}
+.facts dt{color:var(--sub);white-space:nowrap}.facts dd{margin:0;font-weight:700}
+.facts .full{grid-column:1/-1;font-weight:500;color:var(--sub);font-size:12.5px;line-height:1.6}
+.cols{padding:10px clamp(18px,4vw,48px) 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}
+.sec{padding:18px 0 10px}
+.sec h3{font-size:19px;color:var(--ink);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sec h3 .ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:#fff;flex:none}
+.sec h3 .ic svg{width:17px;height:17px}
+.sec h3::after{content:"";flex:1;height:1px;background:var(--rule)}
+.sec p{font-size:15.5px;line-height:1.95;margin-bottom:10px}
+.vq{margin:12px 0 6px;padding:12px 18px;background:var(--paper2);border-left:3px solid var(--gold)}
+.vq q{display:block;quotes:none;font:500 16px/1.8 "Kaisei Opti",serif}
+.vq cite{display:block;text-align:right;font-style:normal;font-size:13px;color:var(--sub);margin-top:4px}
+.spots{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.spots li{display:grid;grid-template-columns:30px 1fr;gap:12px;counter-increment:s}
+.spots li::before{content:counter(s);width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);color:#8a6a2a;font:600 italic 16px/26px "Cormorant Garamond",serif;text-align:center}
+.spots b{display:block;font:700 16px/1.45 "Kaisei Opti",serif;margin-bottom:2px}
+.spots span{font-size:14.5px;line-height:1.8;color:#3a2f24}
+.dppl{display:flex;flex-wrap:wrap;gap:10px 8px;margin-top:6px}
+.dppl a{display:grid;justify-items:center;width:72px;text-align:center;font-size:12px;line-height:1.35}
+.dppl img{width:56px;height:56px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--gold);margin-bottom:5px}
+.issue{margin:6px clamp(18px,4vw,48px) 30px;padding:18px 22px 16px;border:1px solid var(--rule);background:#fff8;position:relative}
+.issue h3{font-size:19px;display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.lv{font:700 12.5px/1 "Zen Maru Gothic",sans-serif;padding:6px 11px;border-radius:13px;color:#fff;white-space:nowrap}
+.lv.danger{background:#b3341f}.lv.watch{background:#b7791f}.lv.calm{background:#4f7a58}
+.issue p{font-size:15.5px;line-height:1.95}
+.issue .src{margin-top:8px;font-size:12.5px;color:var(--sub)}
+.issue .src a{text-decoration:underline;text-underline-offset:2px;margin-right:12px}
+.issue .note{font-size:12px;color:var(--sub);margin-top:6px}
+.dnav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.dnav button{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:3px;background:#ffffff0d;border:1px solid #d9b66a55;color:var(--paper);text-align:left;min-height:64px}
+.dnav button:hover{background:#ffffff18}
+.dnav button:last-child{justify-content:flex-end;text-align:right}
+.dnav small{display:block;color:var(--gold2);font-size:12px}
+.dnav b{font:700 15px/1.4 "Kaisei Opti",serif}
+@media (max-width:820px){.lead,.cols{grid-template-columns:minmax(0,1fr)}.cols{gap:0}.more small{display:none}}
+@media (max-width:640px){.dbar .back span{display:none}.dbar .back{padding:0 11px}.hero h2{font-size:28px}.dnav{grid-template-columns:1fr}.dnav button:last-child{justify-content:flex-start;text-align:left}}
+
+/* 音声ツアー */
+.tourB{height:40px;padding:0 15px;border-radius:20px;background:var(--gold);color:var(--navy);display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;white-space:nowrap}
+.tourB:hover{background:var(--gold2)}
+body.tour .tourB{display:none}
+#tp{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:6;width:min(760px,calc(100% - 2*var(--cw) - 40px));background:#0e1a3ef0;border:1px solid var(--gold);border-radius:14px;padding:10px 12px 8px;color:var(--paper);display:none;box-shadow:0 6px 24px #0008}
+body.tour #tp{display:block}
+body.tour #wB{display:none}
+#tCap{font:500 15px/1.65 "Kaisei Opti",serif;margin:0 4px 8px;max-height:5em;overflow:auto}
+.tctl{display:flex;align-items:center;gap:8px}
+.tctl .ib{width:36px;height:36px}
+.ib.big{width:42px;height:42px;background:var(--gold);color:var(--navy);border:0}
+.ib.big svg{width:20px;height:20px}
+svg.i.f{fill:currentColor;stroke:none}
+.trk{flex:1;height:8px;border-radius:4px;background:#ffffff22;position:relative;cursor:pointer;min-width:40px}
+.trk i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--gold)}
+.tm{font:600 13px/1 "Zen Maru Gothic",sans-serif;color:var(--gold2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.spd{min-width:50px;height:34px;border-radius:17px;border:1px solid #d9b66a88;color:var(--gold2);font-weight:700;font-size:13px;padding:0 8px;font-variant-numeric:tabular-nums}
+.tEnd{height:34px;padding:0 12px;border-radius:17px;border:1px solid #d9b66a55;font-size:12.5px;color:#e9e1c8;white-space:nowrap}
+body.tour .side{bottom:120px}
+@media (max-width:900px){#tp{width:calc(100% - 20px)}body.tour .side{display:none}}
+@media (max-width:480px){#bar h1{display:none}}
+@media (max-width:640px){.tourB span{display:none}.tourB{padding:0 11px}#tCap{font-size:13.5px;max-height:3.4em}.tm,.tEnd{display:none}.tctl{gap:5px}}
+
+#txt{overflow:hidden}
+#story p{word-break:normal;line-break:strict}
+#ppl a span{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips2{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 9px;padding:0;list-style:none}
+.chips2 li{font-size:12.5px;line-height:1;padding:6px 9px;border-radius:12px;background:var(--paper2);border:1px solid var(--rule)}
+#ppl{gap:6px 4px}#ppl a{width:auto;min-width:52px;max-width:78px;font-size:10.5px}#ppl img{width:36px;height:36px;margin-bottom:3px}
+#more{display:flex;flex-direction:column}
+.more{margin-top:auto}
+#name .more{margin-top:10px}
+
+/* はじめの画面：世界遺産が立つ地図を、カメラが渡り歩く */
+#land{position:fixed;inset:0;z-index:8;background:#0b1632;overflow:hidden;display:none;user-select:none}
+#land.on{display:block}
+#lcv{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:none}
+.lhead{position:absolute;left:max(16px,3vw);top:max(14px,2.4vh);right:max(16px,3vw);z-index:3;display:flex;align-items:center;gap:12px;flex-wrap:wrap;pointer-events:none}
+.lhead>*{pointer-events:auto}
+.lhead .home{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 13px;border-radius:19px;background:#0e1a3ecc;border:1px solid #d9b66a66;color:var(--gold2);font-size:13px}
+.lhead h1{font-size:clamp(22px,2.6vw,34px);line-height:1.1;color:#fff;text-shadow:0 2px 14px #000c;margin-right:auto}
+.lbtn{display:flex;gap:8px;flex-wrap:wrap}
+.lbtn button{height:40px;padding:0 16px;border-radius:20px;display:flex;align-items:center;gap:7px;font-weight:700;font-size:14px}
+.lbtn .p{background:var(--gold);color:var(--navy)}.lbtn .p:hover{background:var(--gold2)}
+.lbtn .s{border:1px solid #d9b66aaa;color:var(--paper);background:#0e1a3ecc}.lbtn .s:hover{background:var(--navy)}
+#lcard{position:absolute;left:50%;bottom:max(14px,2.4vh);transform:translateX(-50%);z-index:3;width:min(1100px,calc(100% - 28px));background:#fbf6eaf5;border-radius:6px;box-shadow:0 10px 40px #0009,0 0 0 1px var(--gold);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px 18px;color:var(--ink)}
+#lcard .no{font:600 italic 15px/1 "Cormorant Garamond",serif;color:#fff;background:var(--k);border-radius:4px;padding:10px 12px;text-align:center;min-width:64px}
+#lcard .no b{display:block;font-size:30px;line-height:1}
+#lcard .ch{display:inline-block;font-size:12px;font-weight:700;color:var(--k);margin-bottom:2px}
+#lcard h2{font-size:clamp(19px,1.9vw,25px);line-height:1.3}
+#lcard h2 small{font:500 italic 16px/1 "Cormorant Garamond",serif;color:var(--sub);margin-left:10px}
+#lcard .cp{font:700 14.5px/1.5 "Kaisei Opti",serif;color:var(--k);margin-top:3px}
+#lcard .in{font-size:13.5px;line-height:1.7;margin-top:3px;word-break:normal;line-break:strict}
+#lcard .act{display:grid;gap:8px;justify-items:stretch}
+#lcard .act button{height:40px;padding:0 16px;border-radius:20px;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+#lcard .go{background:var(--navy);color:var(--paper)}#lcard .go:hover{background:var(--k)}
+#lcard .dt{border:1px solid var(--rule);background:#fff}
+#lcard .ctl{display:flex;gap:6px;justify-content:center}
+#lcard .ctl button{width:36px;height:36px;padding:0;border-radius:50%;border:1px solid var(--rule);background:#fff}
+#lcard.fade>*{animation:lfade .6s ease}
+@keyframes lfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.lprog{position:absolute;left:0;right:0;top:0;height:3px;background:#ffffff14;z-index:4}
+.lprog i{display:block;height:100%;background:var(--gold);width:0}
+@media (max-width:760px){#lcard{grid-template-columns:auto minmax(0,1fr);gap:10px 12px;padding:12px}#lcard .act{grid-column:1/-1;grid-template-columns:1fr auto;align-items:center}#lcard .in{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#lcard h2 small{display:none}.lbtn .s span{display:none}.lbtn button{padding:0 12px}.lhead .home span{display:none}}
+#landB{height:40px;padding:0 16px 0 10px;border-radius:20px;background:linear-gradient(#f1dca2,#d9b66a);color:#0e1a3e;font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:6px;flex:none;box-shadow:0 2px 10px #0006;border:0;cursor:pointer;font-family:inherit}#landB .i{width:18px;height:18px}#landB:hover{filter:brightness(1.08)}@media(max-width:640px){#landB{height:34px;padding:0 10px 0 6px;font-size:12px}#landB span{display:none}#landB::after{content:"マップ"}}
+#land::before{content:"";position:absolute;left:0;right:0;top:0;height:130px;background:linear-gradient(#0b1632cc,#0b163200);z-index:2;pointer-events:none}
+@media(max-width:640px){#lcard .act button{padding:0 10px;font-size:12.5px;height:36px}#lcard .go .i{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v9.5h4.5V15h3v4.5H18V10"/></symbol>
+ <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+ <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M10 6l-6 6 6 6M4.5 12H20"/></symbol>
+ <symbol id="i-cross" viewBox="0 0 24 24"><path d="M12 3v18M6 8.5h12"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L2.8 19.5h18.4z"/><path d="M12 10v4.2M12 16.8v.2"/></symbol>
+ <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.8 14.2c2.4.2 4 1.7 4.6 4.3"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></symbol>
+ <symbol id="i-head" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.8"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.8"/></symbol>
+ <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+ <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M3.5 5.5c3-1.3 5.8-1.2 8.5.8v13c-2.7-2-5.5-2.1-8.5-.8zM20.5 5.5c-3-1.3-5.8-1.2-8.5.8v13c2.7-2 5.5-2.1 8.5-.8z"/></symbol>
+</svg>
+
+<header id="bar">
+ <a class="ib" href="../" aria-label="バイブルドライブのトップへ"><svg class="i"><use href="#i-home"/></svg></a>
+ <button id="landB" aria-label="世界遺産マップへ戻る"><svg class="i"><use href="#i-back"/></svg><span>世界遺産マップへ</span></button>
+ <h1>世界遺産で見る聖書</h1>
+ <nav id="tabs" aria-label="章"></nav>
+ <span class="sp"></span>
+ <span id="cnt" aria-live="polite"></span>
+ <button class="ib" id="pv" aria-label="前の世界遺産"><svg class="i"><use href="#i-prev"/></svg></button>
+ <button class="ib" id="nx" aria-label="次の世界遺産"><svg class="i"><use href="#i-next"/></svg></button>
+ <button id="tourB" class="tourB" aria-label="音声ツアーを始める"><svg class="i"><use href="#i-head"/></svg><span>音声ツアー</span></button>
+ <button id="idxB" aria-haspopup="dialog"><svg class="i"><use href="#i-list"/></svg><span>目次</span></button>
+</header>
+
+<main id="book">
+ <article id="pg" aria-live="polite">
+  <figure id="ph" style="margin:12px 12px 0"></figure>
+  <div id="txt">
+   <section id="name"></section>
+   <section id="story"></section>
+   <section id="more"></section>
+  </div>
+ </article>
+</main>
+
+<section id="mp" aria-label="世界地図">
+ <svg class="m" id="m" xmlns="http://www.w3.org/2000/svg"></svg>
+ <div id="ov"><svg id="lines"></svg></div>
+ <div class="side" id="sL"></div>
+ <div class="side" id="sR"></div>
+<div id="tp" role="region" aria-label="音声ツアー">
+  <p id="tCap" aria-live="polite"></p>
+  <div class="tctl">
+   <button class="ib" id="tPrev" aria-label="前の場面"><svg class="i"><use href="#i-prev"/></svg></button>
+   <button class="ib big" id="tPlay" aria-label="一時停止"><svg class="i f"><use href="#i-pause"/></svg></button>
+   <button class="ib" id="tNext" aria-label="次の場面"><svg class="i"><use href="#i-next"/></svg></button>
+   <div class="trk" id="trk" role="slider" aria-label="ツアーの進み" tabindex="0"><i id="trkF"></i></div>
+   <span class="tm" id="tm"></span>
+   <button class="spd" id="tSpd" aria-label="再生の速さ">1.0×</button>
+   <button class="ib" id="tMute" aria-label="音を消す"><svg class="i"><use href="#i-vol"/></svg></button>
+   <button class="tEnd" id="tEnd">ツアーを終える</button>
+  </div>
+ </div>
+ <audio id="au" preload="auto"></audio>
+ <button id="wB"><svg class="i" style="width:16px;height:16px"><use href="#i-globe"/></svg><span>世界全体を見る</span></button>
+</section>
+
+<div id="idx" role="dialog" aria-modal="true" aria-labelledby="idxT">
+ <header><button class="ib" id="idxX" aria-label="目次を閉じる"><svg class="i"><use href="#i-x"/></svg></button><div><h2 id="idxT">目次　36の世界遺産</h2><p>聖書の物語から、教会の歴史、そして新しい大陸へ。</p></div></header>
+ <div id="idxG"></div>
+ <p class="note">聖書の引用は口語訳（日本聖書協会、1954／1955年）によります。世界遺産の登録名と登録年はユネスコの世界遺産リストに基づきます。写真は Wikimedia Commons の自由ライセンス（CC BY／CC BY-SA）またはパブリックドメインの作品で、撮影者とライセンスを各写真の下に記しています。画面に合わせて縮小・トリミングしています。</p>
+</div>
+
+
+
+<section id="land" aria-label="世界遺産マップ">
+ <canvas id="lcv" aria-label="世界遺産が立つ地図。カメラが世界遺産を順にめぐっています"></canvas>
+ <div class="lprog"><i id="lpg"></i></div>
+ <div class="lhead">
+  <a class="home" href="../"><svg class="i" style="width:16px;height:16px"><use href="#i-home"/></svg><span>バイブルドライブ</span></a>
+  <h1>世界遺産で見る聖書</h1>
+  <div class="lbtn"><button class="p" id="lTour"><svg class="i"><use href="#i-head"/></svg>音声ツアー</button><button class="s" id="lIdx"><svg class="i"><use href="#i-list"/></svg><span>目次</span></button></div>
+ </div>
+ <article id="lcard" aria-live="polite"></article>
+</section>
+<div id="dt" role="dialog" aria-modal="true" aria-labelledby="dtT">
+ <div id="dtIn">
+  <div class="dbar"><button class="back" id="dtX"><svg class="i"><use href="#i-back"/></svg><span>図鑑ページへもどる</span></button><span class="t" id="dtT"></span><button class="ib" id="dtP" aria-label="前の世界遺産の詳細"><svg class="i"><use href="#i-prev"/></svg></button><button class="ib" id="dtN" aria-label="次の世界遺産の詳細"><svg class="i"><use href="#i-next"/></svg></button></div>
+  <article class="sheet" id="dtS"></article>
+  <nav class="dnav" id="dtNav" aria-label="前後の世界遺産"></nav>
+ </div>
+</div>
+<script src="data.js"></script>
+<script src="tour.js"></script>
+<script>
+{
+const D=window.WH,S=D.S,$=id=>document.getElementById(id);
+const Z='https://galyea2.github.io/bible-zukan/';
+const CH=[
+ {t:'旧約聖書の舞台',s:'旧約',k:'#44843f',vol:['Vol.1 旧約聖書',Z]},
+ {t:'新約聖書の舞台',s:'新約',k:'#0f6b73',vol:['Vol.2 新約聖書',Z+'nt/']},
+ {t:'初代教会',s:'初代教会',k:'#b85a31',vol:['Vol.3 国教化',Z+'ec/']},
+ {t:'中世の教会',s:'中世',k:'#6f539a',vol:['Vol.4 宗教改革',Z+'church/']},
+ {t:'宗教改革',s:'宗教改革',k:'#8e3b52',vol:['Vol.4 宗教改革',Z+'church/']},
+ {t:'新大陸と世界宣教',s:'新大陸',k:'#4f6380',vol:null}];
+const VOLP={ot:Z,nt:Z+'nt/',ec:Z+'ec/',ch:Z+'church/'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+let cur=0,world=false,inTour=false;
+
+/* 章タブと目次 */
+$('tabs').innerHTML=CH.map((c,i)=>`<button data-ch="${i}" style="--k:${c.k}" aria-pressed="false"><i></i>${c.s}</button>`).join('');
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(S.findIndex(s=>s.era==+b.dataset.ch))};
+$('idxG').innerHTML=CH.map((c,i)=>`<div class="ic" style="--k:${c.k}"><h3><i></i>${c.t}</h3>${S.filter(s=>s.era==i).map(s=>`<a href="#${s.id}" data-i="${s.no-1}"><span>No.${pad(s.no)}</span><div>${esc(s.ja)}<small>${esc(s.country)}・${s.year}年登録</small></div></a>`).join('')}</div>`).join('');
+const openIdx=o=>{$('idx').classList.toggle('on',o);if(o)$('idxX').focus();else $('idxB').focus()};
+$('idxB').onclick=()=>openIdx(true);$('idxX').onclick=()=>openIdx(false);
+$('idxG').onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();openIdx(false);go(+a.dataset.i)}};
+
+/* 写真（なければ章の色の版画風の図版） */
+const photo=s=>s.ph?`<img src="${esc(s.ph.src)}" alt="${esc(s.ja)}の写真" decoding="async" style="object-position:50% ${+s.ph.pos||50}%">`:
+ `<div class="ph0"><svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hx" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 0v6" stroke="#fff" stroke-opacity=".09" stroke-width="1.2"/></pattern></defs><rect width="400" height="200" fill="url(#hx)"/><path d="M0 150 C80 120 140 160 220 135 S340 110 400 128 V200 H0Z" fill="#000" fill-opacity=".14"/><path d="M0 172 C90 150 170 182 260 160 S360 150 400 158 V200 H0Z" fill="#000" fill-opacity=".14"/></svg><span class="nm">${esc(s.en)}</span><span class="wait">写真は準備中です</span></div>`;
+const orn=`<svg class="orn" viewBox="0 0 110 12" aria-hidden="true"><path d="M0 6h40M70 6h40" stroke="currentColor" stroke-width="1"/><path d="M55 1l5 5-5 5-5-5z" fill="currentColor"/><circle cx="45" cy="6" r="1.6" fill="currentColor"/><circle cx="65" cy="6" r="1.6" fill="currentColor"/></svg>`;
+
+function render(){
+ const s=S[cur],c=CH[s.era];
+ document.documentElement.style.setProperty('--k',c.k);
+ document.title=`${s.ja} | 世界遺産で見る聖書`;
+ $('cnt').innerHTML=`No.<b>${pad(s.no)}</b> / 36`;
+ [...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==s.era));
+ $('ph').innerHTML=photo(s)+`<div id="plate"><span class="no">No.<b>${pad(s.no)}</b></span><span class="ch">${c.t}</span></div>`+
+  (s.ph?`<figcaption id="cap">写真：${esc(s.ph.by)}／<a href="${esc(s.ph.url)}" target="_blank" rel="noopener">${esc(s.ph.lic)}</a>（Wikimedia Commons）</figcaption>`:'');
+ $('name').innerHTML=`<h2>${esc(s.ja)}</h2><span class="en">${esc(s.en)}</span>
+  <p class="mt"><b>${esc(s.country)}</b>・${esc(s.yt||s.year+"年")}登録</p>
+  ${c.vol?`<a id="vol" href="${c.vol[1]}"><svg class="i" style="width:15px;height:15px"><use href="#i-book"/></svg>図鑑 ${c.vol[0]} へ</a>`:''}`;
+ $('story').innerHTML=`<p class="cp">${esc(s.catch)}</p><p>${esc(s.intro)}</p>`;
+ $('more').innerHTML=`<ul class="chips2" aria-label="見どころ">${s.pts.map(p=>`<li>${esc(p.slice(0,p.indexOf('：')))}</li>`).join('')}</ul>
+  ${s.pp.length?`<div id="ppl">${s.pp.slice(0,4).map(([id,n])=>`<a href="${VOLP[id.split('-')[0]]}" title="${esc(n)}（図鑑へ）"><img src="../map/img/a/${id}.webp" alt="" loading="lazy"><span>${esc(n)}</span></a>`).join('')}</div>`:''}
+  <button class="more" id="dtB" aria-haspopup="dialog"><svg class="i" style="width:16px;height:16px"><use href="#i-book"/></svg>詳しく見る<small>聖書・見どころ・課題</small><svg class="i" style="width:16px;height:16px"><use href="#i-next"/></svg></button>`;
+ const pg=$('pg');pg.classList.remove('turn');void pg.offsetWidth;pg.classList.add('turn');pg.scrollTop=0;$('txt').scrollTop=0;
+ lay();sides();frame(true);
+ $('dtB').onclick=()=>openDt(true);
+}
+function go(i){if(!inTour&&document.body.classList.contains('tour'))leaveTour();cur=(i+S.length)%S.length;world=false;$('wB').querySelector('span').textContent='世界全体を見る';history.replaceState(null,'','#'+S[cur].id);render()}
+$('pv').onclick=()=>go(cur-1);$('nx').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(land.classList.contains('on'))return;if(document.body.classList.contains('tour')&&!$('dt').classList.contains('on')){if(e.key==' '){e.preventDefault();$('tPlay').click()}if(e.key=='ArrowRight')scene(ti+1);if(e.key=='ArrowLeft')scene(ti-1);if(e.key=='Escape')leaveTour();return}if($('idx').classList.contains('on')){if(e.key=='Escape')openIdx(false);return}if($('dt').classList.contains('on')){if(e.key=='Escape')openDt(false);if(e.key=='ArrowLeft')dtGo(-1);if(e.key=='ArrowRight')dtGo(1);return}if(e.key=='ArrowLeft')go(cur-1);if(e.key=='ArrowRight')go(cur+1)});
+
+/* 詳細ページ */
+const LV={danger:'危機遺産リストに登録中',watch:'注意して見守られている課題',calm:'大きな危機は少ない'};
+const ic=n=>`<span class="ic"><svg class="i"><use href="#i-${n}"/></svg></span>`;
+function dtRender(){
+ const s=S[cur],c=CH[s.era],p=S[(cur+35)%36],n=S[(cur+1)%36],is=s.issue||{lv:'calm',t:'',src:[]};
+ $('dtT').textContent=`No.${pad(s.no)} ${s.ja}`;
+ $('dt').style.setProperty('--k',c.k);
+ $('dtS').innerHTML=`<figure class="hero" style="margin:0">${s.ph?`<img src="${esc(s.ph.src)}" alt="${esc(s.ja)}の写真" style="object-position:50% ${+s.ph.pos||50}%">`:''}
+   <div class="tt"><span class="no">No.${pad(s.no)}　${esc(c.t)}</span><h2>${esc(s.ja)}</h2><span class="en">${esc(s.en)}</span></div>
+   ${s.ph?`<figcaption>写真：${esc(s.ph.by)}／<a href="${esc(s.ph.url)}" target="_blank" rel="noopener">${esc(s.ph.lic)}</a></figcaption>`:''}</figure>
+  <div class="lead"><div><p class="cp">${esc(s.catch)}</p><p class="in">${esc(s.intro)}</p></div>
+   <dl class="facts"><dt>国・地域</dt><dd>${esc(s.country)}</dd><dt>世界遺産登録</dt><dd>${esc(s.yt||s.year+"年")}</dd><dt>章</dt><dd>${esc(c.t)}</dd><dd class="full">登録名：${esc(s.full)}</dd></dl></div>
+  <div class="cols">
+   <section class="sec"><h3>${ic('cross')}聖書との関係</h3>${(s.bible||[]).map(t=>`<p>${esc(t)}</p>`).join('')}
+    <blockquote class="vq"><q>${esc(s.vt)}</q><cite>${esc(s.vr)}（口語訳）</cite></blockquote></section>
+   <section class="sec"><h3>${ic('pin')}見どころ</h3><ol class="spots">${(s.spots||[]).map(([a,b])=>`<li><div><b>${esc(a)}</b><span>${esc(b)}</span></div></li>`).join('')}</ol>
+    ${s.pp.length?`<h3 style="margin-top:22px">${ic('people')}ゆかりの人物</h3><div class="dppl">${s.pp.map(([id,nm])=>`<a href="${VOLP[id.split('-')[0]]}" title="${esc(nm)}（図鑑へ）"><img src="../map/img/a/${id}.webp" alt="" loading="lazy">${esc(nm)}</a>`).join('')}</div>`:''}</section>
+  </div>
+  <section class="issue"><h3>${ic('alert')}いま向き合っている課題<span class="lv ${esc(is.lv)}">${LV[is.lv]||''}</span></h3><p>${esc(is.t)}</p>
+   ${is.src&&is.src.length?`<p class="src">出典：${is.src.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</p>`:''}
+   <p class="note">2026年12月時点の情報です。状況は変わることがあります。</p></section>`;
+ $('dtNav').innerHTML=`<button data-d="-1"><svg class="i"><use href="#i-prev"/></svg><span><small>前の世界遺産　No.${pad(p.no)}</small><b>${esc(p.ja)}</b></span></button><button data-d="1"><span><small>次の世界遺産　No.${pad(n.no)}</small><b>${esc(n.ja)}</b></span><svg class="i"><use href="#i-next"/></svg></button>`;
+ $('dt').scrollTop=0;
+}
+function openDt(o){
+ $('dt').classList.toggle('on',o);
+ history.replaceState(null,'','#'+S[cur].id+(o?'/detail':''));
+ if(o){dtRender();$('dtX').focus()}else $('dtB')?.focus();
+}
+const dtGo=d=>{go(cur+d);openDt(true)};
+$('dtX').onclick=()=>openDt(false);$('dtP').onclick=()=>dtGo(-1);$('dtN').onclick=()=>dtGo(1);
+$('dtNav').onclick=e=>{const b=e.target.closest('button');if(b)dtGo(+b.dataset.d)};
+
+
+/* 音声ツアー（地図で見る聖書と同じ声・同じ速さの設定） */
+const T=window.HTOUR||[],au=$('au'),body=document.body;
+let SPD=1;try{SPD=+localStorage.getItem('bdSpd')||1}catch(_){}
+let ti=0,tPlaying=false,muted=false,fb=null;const dur=[];
+const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const est=i=>dur[i]||T[i][2]||T[i][1].length*0.16+1.5;
+const ic2=(n,f)=>`<svg class="i${f?' f':''}"><use href="#i-${n}"/></svg>`;
+function updTrk(){let el=0,tot=0;T.forEach((_,i)=>{tot+=est(i);if(i<ti)el+=est(i)});el+=au.currentTime||0;
+ $('trkF').style.width=(100*el/tot)+'%';$('tm').textContent=`${fmt(el/SPD)} / ${fmt(tot/SPD)}`}
+au.addEventListener('timeupdate',updTrk);
+au.addEventListener('loadedmetadata',()=>{dur[ti]=au.duration;au.playbackRate=SPD;updTrk()});
+au.addEventListener('ended',()=>{if(tPlaying)fb=setTimeout(()=>nextScene(1),600/SPD)});
+au.addEventListener('error',()=>{if(tPlaying&&!fb)fb=setTimeout(()=>nextScene(1),Math.max(5000,T[ti][1].length*140)/SPD)});
+const setPlayBtn=()=>{$('tPlay').innerHTML=ic2(tPlaying?'pause':'play',1);$('tPlay').setAttribute('aria-label',tPlaying?'一時停止':'再生')};
+function scene(i){
+ clearTimeout(fb);fb=null;ti=Math.max(0,Math.min(T.length-1,i));const [id,cap]=T[ti];
+ $('tCap').textContent=cap;
+ if(id){const k=S.findIndex(s=>s.id==id);inTour=true;go(k);inTour=false}
+ else{world=true;$('wB').querySelector('span').textContent='';frame(true)}
+ au.src=`audio/t${String(ti).padStart(2,'0')}.mp3?v=1`;au.muted=muted;au.playbackRate=SPD;
+ if(tPlaying){const pr=au.play();if(pr)pr.catch(()=>{fb=setTimeout(()=>nextScene(1),Math.max(5000,cap.length*140)/SPD)})}
+ updTrk();
+}
+const nextScene=d=>{if(ti+d>=T.length){tPlaying=false;setPlayBtn();return}scene(ti+d)};
+function startTour(i){if($('dt').classList.contains('on'))openDt(false);openIdx&&$('idx').classList.remove('on');body.classList.add('tour');tPlaying=true;setPlayBtn();requestAnimationFrame(()=>{sides();scene(i)})}
+function stopAudio(){tPlaying=false;try{au.pause()}catch(_){}clearTimeout(fb);fb=null;setPlayBtn()}
+function leaveTour(){stopAudio();body.classList.remove('tour');world=false;$('wB').querySelector('span').textContent='世界全体を見る';sides();frame(true);try{history.replaceState(null,'','#'+S[cur].id)}catch(_){}}
+$('tourB').onclick=()=>startTour(0);$('tEnd').onclick=leaveTour;
+$('tPlay').onclick=()=>{tPlaying=!tPlaying;setPlayBtn();if(tPlaying){if(au.currentTime>0&&!au.ended)au.play().catch(()=>{});else scene(ti)}else{au.pause();clearTimeout(fb);fb=null}};
+$('tPrev').onclick=()=>scene(ti-1);$('tNext').onclick=()=>scene(ti+1);
+$('trk').onclick=e=>{const r=$('trk').getBoundingClientRect(),x=(e.clientX-r.left)/r.width;let tot=0;T.forEach((_,i)=>tot+=est(i));let acc=0;for(let i=0;i<T.length;i++){acc+=est(i);if(acc/tot>=x){scene(i);break}}};
+$('trk').onkeydown=e=>{if(e.key=='ArrowRight'){e.stopPropagation();scene(ti+1)}if(e.key=='ArrowLeft'){e.stopPropagation();scene(ti-1)}};
+$('tMute').onclick=()=>{muted=!muted;au.muted=muted;$('tMute').innerHTML=ic2(muted?'mute':'vol');$('tMute').setAttribute('aria-label',muted?'音を出す':'音を消す')};
+const SPDS=[1,1.25,1.5,2,0.75];
+const setSpd=v=>{SPD=v;au.playbackRate=v;$('tSpd').textContent=({1:'1.0',1.25:'1.25',1.5:'1.5',2:'2.0',0.75:'0.75'}[v]||v)+'×';try{localStorage.setItem('bdSpd',v)}catch(_){}updTrk()};
+$('tSpd').onclick=()=>setSpd(SPDS[(SPDS.indexOf(SPD)+1)%SPDS.length]);setSpd(SPDS.includes(SPD)?SPD:1);
+
+/* 地図 */
+const m=$('m'),mp=$('mp');
+m.innerHTML=`<path class="sea" d="${D.SPH}"/><path class="grat" d="${D.GRAT}"/><path class="land" d="${D.LAND}"/><path class="bord" d="${D.BORD}"/>`;
+mp.insertAdjacentHTML('beforeend',D.SEAS.map(()=>'<span class="lbl"></span>').join('')+S.map((s,i)=>`<button class="dot far" data-i="${i}" title="No.${pad(s.no)} ${esc(s.ja)}" aria-label="No.${pad(s.no)} ${esc(s.ja)}へ"></button>`).join('')+
+ `<div id="here" aria-hidden="true"><span class="ring"></span><svg class="arw" viewBox="0 0 28 40"><path d="M14 2v30M4 23l10 13 10-13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="pin"></span><span class="lab"></span></div>`);
+const lbls=[...mp.querySelectorAll('.lbl')],dots=[...mp.querySelectorAll('.dot')];
+D.SEAS.forEach((s,i)=>lbls[i].textContent=s[0]);
+mp.addEventListener('click',e=>{const d=e.target.closest('.dot');if(d)go(+d.dataset.i)});
+const SXY=D.SEAS.map(s=>[s[1],s[2]]);
+
+let V={x:0,y:0,s:1},anim=0,nbs=[];
+function sides(){
+ const s=S[cur],R0=Math.PI/180,hv=(a,b)=>6371*2*Math.asin(Math.sqrt(Math.sin((b.lat-a.lat)*R0/2)**2+Math.cos(a.lat*R0)*Math.cos(b.lat*R0)*Math.sin((b.lon-a.lon)*R0/2)**2));
+ const all=S.filter(o=>o!==s).map(o=>({s:o,km:Math.round(hv(s,o))})).sort((a,b)=>a.km-b.km);
+ // 経度の差で東西を決め（日付変更線をまたぐ場合も考える）、左右に近い順で2つずつ
+ const east=o=>((o.s.lon-s.lon+540)%360-180)>0;
+ const L=all.filter(o=>!east(o)).slice(0,2),R=all.filter(east).slice(0,2);nbs=[...L,...R];
+ const card=o=>`<button class="nb" data-i="${o.s.no-1}" style="--k:${CH[o.s.era].k}"><span class="th"${o.s.ph?` style="background-image:url('${esc(o.s.ph.th)}')"`:''}>${o.s.ph?'':pad(o.s.no)}</span><span><b>${esc(o.s.ja)}</b><small>No.${pad(o.s.no)}・約${o.km.toLocaleString()}km</small></span></button>`;
+ $('sL').innerHTML=`<h4>近くの世界遺産</h4>`+L.map(card).join('');
+ $('sR').innerHTML=`<h4>近くの世界遺産</h4>`+R.map(card).join('');
+ if(!L.length)$('sL').innerHTML='';if(!R.length)$('sR').innerHTML='';
+ L.forEach(o=>o.side='L');R.forEach(o=>o.side='R');
+ dots.forEach((d,i)=>{const k=nbs.findIndex(o=>o.s.no-1==i);d.className='dot'+(i==cur?' cur':k>=0?' nbd':' far');d.textContent=k>=0?S[i].no:'';d.style.borderColor=CH[S[i].era].k;d.style.display=i==cur?'none':''});
+ $('here').querySelector('.lab').textContent=`No.${pad(s.no)} ${s.ja}`;
+}
+['sL','sR'].forEach(id=>$(id).onclick=e=>{const b=e.target.closest('.nb');if(b)go(+b.dataset.i)});
+$('wB').onclick=()=>{world=!world;$('wB').querySelector('span').textContent=world?`No.${pad(S[cur].no)} にもどる`:'世界全体を見る';frame(true)};
+
+function target(){
+ const W=mp.clientWidth,H=mp.clientHeight,cw=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--cw'))||200;
+ const tpH=document.body.classList.contains('tour')?$('tp').offsetHeight+18:46;const l=innerWidth<=900&&document.body.classList.contains('tour')?20:cw+28,r=W-l,t=34,b=Math.max(t+60,H-tpH);
+ let pts=[S[cur].xy];
+ if(world)pts=[[0,0],[D.W,D.H]];
+ else nbs.filter(o=>o.km<2600).forEach(o=>pts.push(o.s.xy));
+ let x0=Math.min(...pts.map(p=>p[0])),x1=Math.max(...pts.map(p=>p[0])),y0=Math.min(...pts.map(p=>p[1])),y1=Math.max(...pts.map(p=>p[1]));
+ const mn=world?0:Math.max(64,(x1-x0)*.35);const cx=(x0+x1)/2,cy=(y0+y1)/2;
+ const sw=Math.max(x1-x0,mn)*1.25,sh=Math.max(y1-y0,mn*.55)*1.3;
+ let s=Math.min((r-l)/sw,(b-t)/sh);if(world)s=Math.min(W/D.W,H/D.H)*1.0;
+ s=Math.min(s,world?9:22);
+ const ax=world?W/2:(l+r)/2,ay=world?H/2:(t+b)/2;
+ return {x:cx-ax/s,y:cy-ay/s,s};
+}
+function apply(){
+ const W=mp.clientWidth,H=mp.clientHeight;
+ m.setAttribute('viewBox',`${V.x} ${V.y} ${W/V.s} ${H/V.s}`);
+ const P=([x,y])=>[(x-V.x)*V.s,(y-V.y)*V.s];
+ const [hx,hy]=P(S[cur].xy),he=$('here');he.style.left=hx+'px';he.style.top=hy+'px';he.classList.toggle('down',hy<100);
+ // 文字や点が重ならないように：ふさがっている場所を集める
+ const mr=mp.getBoundingClientRect(),rel=r=>({l:r.left-mr.left,t:r.top-mr.top,r:r.right-mr.left,b:r.bottom-mr.top});
+ const pad=(r,p)=>({l:r.l-p,t:r.t-p,r:r.r+p,b:r.b+p});
+ const busy=[pad(rel(he.querySelector('.lab').getBoundingClientRect()),4),pad(rel(he.querySelector('.arw').getBoundingClientRect()),3),pad(rel($('wB').getBoundingClientRect()),4),{l:hx-13,t:hy-13,r:hx+13,b:hy+13}];
+ ['sL','sR'].forEach(id=>[...$(id).children].forEach(c=>busy.push(pad(rel(c.getBoundingClientRect()),4))));
+ const inR=(x,y,r)=>x>r.l&&x<r.r&&y>r.t&&y<r.b;
+ const hit=(x,y,rad)=>busy.some(r=>x+rad>r.l&&x-rad<r.r&&y+rad>r.t&&y-rad<r.b);
+ const pos={};let tie='';
+ // 近くの世界遺産の番号：重なったら、本当の場所のまわりにずらして細い線でつなぐ
+ nbs.forEach(o=>{const i=o.s.no-1;let [x,y]=P(o.s.xy);const tx=x,ty=y;
+  if(hit(x,y,10)){let best=null;const a0=Math.atan2(ty-hy,tx-hx)||-Math.PI/2;
+   for(const R of [30,46,62])for(let k=0;k<12&&!best;k++){const a=a0+(k%2?1:-1)*Math.ceil(k/2)*Math.PI/6,nx=tx+R*Math.cos(a),ny=ty+R*Math.sin(a);if(nx>12&&ny>12&&nx<W-12&&ny<H-12&&!hit(nx,ny,11))best=[nx,ny]}
+   if(best){[x,y]=best;tie+=`M${tx} ${ty}L${x} ${y}`}}
+  pos[i]=[x,y];busy.push({l:x-12,t:y-12,r:x+12,b:y+12})});
+ S.forEach((s,i)=>{const d=dots[i];let [x,y]=pos[i]||P(s.xy);d.style.left=x+'px';d.style.top=y+'px';
+  if(i!=cur&&!pos[i])d.style.visibility=hit(x,y,4)?'hidden':'';else d.style.visibility=''});
+ SXY.forEach((p,i)=>{const [x,y]=P(p),L=lbls[i];L.style.left=x+'px';L.style.top=y+'px';const w=L.offsetWidth/2+6,hh=10;L.style.visibility=busy.some(r=>x+w>r.l&&x-w<r.r&&y+hh>r.t&&y-hh<r.b)?'hidden':''});
+ // 左右のカードから地図上の場所へ引き出し線
+ let d='';
+ nbs.forEach(o=>{const el=$(o.side=='L'?'sL':'sR').querySelector(`[data-i="${o.s.no-1}"]`);if(!el)return;const r=el.getBoundingClientRect();const x1=o.side=='L'?r.right-mr.left:r.left-mr.left,y1=r.top+r.height/2-mr.top;const [x2,y2]=pos[o.s.no-1];if(x2<0||y2<0||x2>W||y2>H)return;const mx=(x1+x2)/2;d+=`M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`});
+ $('lines').innerHTML=`<path class="ld" d="${d}"/><path class="tie" d="${tie}"/>`;
+}
+function frame(animate){
+ const T=target();cancelAnimationFrame(anim);
+ if(!animate||matchMedia('(prefers-reduced-motion:reduce)').matches||!V.s0){V={...T,s0:1};apply();return}
+ const A={...V},t0=performance.now(),dur=1100/(typeof SPD=='number'?SPD:1),W=mp.clientWidth,H=mp.clientHeight;
+ const ca=[A.x+W/2/A.s,A.y+H/2/A.s],cb=[T.x+W/2/T.s,T.y+H/2/T.s];
+ // 遠い移動は一度引いてから寄る
+ const dist=Math.hypot(cb[0]-ca[0],cb[1]-ca[1]),sm=Math.min(A.s,T.s,Math.max(.6*Math.min(A.s,T.s),Math.min(W,H)/(dist*1.6+1)));
+ const step=now=>{let k=Math.min(1,(now-t0)/dur);const e=k<.5?2*k*k:1-(-2*k+2)**2/2;
+  const ls=Math.log(A.s)*(1-e)+Math.log(T.s)*e,dip=Math.log(sm)-Math.min(Math.log(A.s),Math.log(T.s));const s=Math.exp(ls+dip*4*e*(1-e)*(dist>40?1:0));
+  const cx=ca[0]+(cb[0]-ca[0])*e,cy=ca[1]+(cb[1]-ca[1])*e;V={x:cx-W/2/s,y:cy-H/2/s,s,s0:1};apply();if(k<1)anim=requestAnimationFrame(step)};
+ anim=requestAnimationFrame(step);
+}
+function lay(){const mp=$('mp');mp.style.top=innerWidth>640?Math.round($('book').getBoundingClientRect().bottom)+'px':''}
+lay();addEventListener('resize',lay);
+const ro=new ResizeObserver(()=>frame(false));ro.observe(mp);
+
+
+/* はじめの画面：世界遺産が地図の上に立ち、カメラが順にめぐる */
+const land=$('land'),cv=$('lcv'),cx=cv.getContext('2d');
+// 陸地の形（地図の座標）を点の配列にする
+const ring=str=>str.split('M').filter(Boolean).map(r=>r.replace(/Z/g,'').split('L').map(p=>p.split(',').map(Number)));
+const RINGS=ring(D.LAND),BL=ring(D.BORD),GL=ring(D.GRAT),SEAL=D.SEAS;
+// 世界遺産の札は、近いものどうし重ならないよう地面の上で少しずらして立てる
+const CW=8,CH2=9.2,LIFT=2.6;
+const GP=(()=>{const A=S.map(s=>[s.xy[0],s.xy[1]]),P=A.map(p=>[...p]),dm=CW*1.18;
+ for(let it=0;it<600;it++){for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){let dx=P[j][0]-P[i][0],dy=P[j][1]-P[i][1],d=Math.hypot(dx,dy);
+  if(d<dm){if(d<.01){dx=Math.cos(i*7+j);dy=Math.sin(i*7+j);d=1}const f=(dm-d)/d*.5;P[i][0]-=dx*f;P[i][1]-=dy*f;P[j][0]+=dx*f;P[j][1]+=dy*f}}
+  for(let i=0;i<P.length;i++){P[i][0]+=(A[i][0]-P[i][0])*.01;P[i][1]+=(A[i][1]-P[i][1])*.01}}
+ return P})();
+// 写真
+const IM=S.map(s=>{if(!s.ph)return null;const im=new Image();im.src=s.ph.th;return im});
+const BIG={};const big=i=>{if(!S[i].ph)return null;if(!BIG[i]){BIG[i]=new Image();BIG[i].src=S[i].ph.src}return BIG[i].complete&&BIG[i].naturalWidth?BIG[i]:null};
+// カメラ
+let CAM={x:GP[0][0],y:GP[0][1],d:70,pitch:38,yaw:0},W0=0,H0=0,DPR=1,F=1;
+function lres(){DPR=Math.min(2,devicePixelRatio||1);W0=cv.clientWidth;H0=cv.clientHeight;cv.width=W0*DPR;cv.height=H0*DPR;F=H0/(2*Math.tan(22*Math.PI/180))}
+function camFn(){const a=CAM.pitch*Math.PI/180,y=CAM.yaw*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),cy=Math.cos(y),sy=Math.sin(y),d=CAM.d,ox=W0/2,oy=H0*(W0<700?.55:.6);
+ // 地図の点(x,y,z) → カメラから見た(右, 上, 奥)
+ return (x,y0,z)=>{const rx=x-CAM.x,ry=y0-CAM.y,X=rx*cy-ry*sy,Y=rx*sy+ry*cy;const vy=Y-d*ca,vz=(z||0)-d*sa;
+  const zc=-vy*ca-vz*sa,up=-vy*sa+vz*ca;return [X,up,zc,ox,oy]}}
+const proj=(v)=>[v[3]+v[0]/v[2]*F,v[4]-v[1]/v[2]*F];
+const NEAR=.8;
+let hits=[];
+function draw(focus){
+ const c=cx,V=camFn(),a=CAM.pitch*Math.PI/180;c.setTransform(DPR,0,0,DPR,0,0);
+ const hz=H0*(W0<700?.55:.6)-F*Math.tan(a);
+ let g=c.createLinearGradient(0,0,0,Math.max(10,hz+40));g.addColorStop(0,'#08112a');g.addColorStop(1,'#3a5a95');c.fillStyle=g;c.fillRect(0,0,W0,H0);
+ g=c.createLinearGradient(0,hz,0,H0);g.addColorStop(0,'#3a5a95');g.addColorStop(.18,'#1d3d78');g.addColorStop(1,'#16306a');c.fillStyle=g;c.fillRect(0,Math.max(0,hz),W0,H0);
+ // 陸地（手前で切る）
+ c.beginPath();
+ for(const R of RINGS){let started=false,prev=null;
+  const pts=R.map(p=>V(p[0],p[1],0));
+  // 近すぎる面で切る
+  const out=[];for(let i=0;i<pts.length;i++){const A=pts[i],B=pts[(i+1)%pts.length],ia=A[2]>NEAR,ib=B[2]>NEAR;
+   if(ia)out.push(A);if(ia!=ib){const t=(NEAR-A[2])/(B[2]-A[2]);out.push([A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,NEAR,A[3],A[4]])}}
+  if(out.length<3)continue;
+  let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;const sp=out.map(v=>{const p=proj(v);if(p[0]<mnx)mnx=p[0];if(p[0]>mxx)mxx=p[0];if(p[1]<mny)mny=p[1];if(p[1]>mxy)mxy=p[1];return p});
+  if(mxx<0||mnx>W0||mxy<hz-2||mny>H0)continue;
+  c.moveTo(sp[0][0],sp[0][1]);for(let i=1;i<sp.length;i++)c.lineTo(sp[i][0],sp[i][1]);c.closePath()}
+ c.fillStyle='#ecdfbd';c.fill();c.lineWidth=1;c.strokeStyle='#b4925e';c.stroke();
+ const line=(LS,col,lw,dash)=>{c.beginPath();for(const R of LS){let pv=null;for(const p of R){const v=V(p[0],p[1],0);if(v[2]>NEAR){const q=proj(v);if(pv)c.lineTo(q[0],q[1]);else c.moveTo(q[0],q[1]);pv=q}else pv=null}}c.strokeStyle=col;c.lineWidth=lw;c.setLineDash(dash||[]);c.stroke();c.setLineDash([])};
+ line(GL,'#ffffff1c',1);line(BL,'#9b7a4a88',1,[4,3]);
+ c.textAlign='center';c.textBaseline='middle';for(const [n,x,y] of SEAL){const v=V(x,y,0);if(v[2]<NEAR*3)continue;const q=proj(v),fs=Math.min(30,F/v[2]*7);if(fs<8)continue;c.font=`italic 600 ${fs}px "Cormorant Garamond",serif`;c.fillStyle='#ffffff55';c.fillText(n.split('').join(String.fromCharCode(8202)),q[0],q[1])}
+ // 遠くはかすませる
+ g=c.createLinearGradient(0,hz,0,hz+H0*.22);g.addColorStop(0,'#2a4a86e6');g.addColorStop(1,'#2a4a8600');c.fillStyle=g;c.fillRect(0,hz,W0,H0*.22);
+ // 札：奥から順に
+ const L=S.map((s,i)=>{const b=V(GP[i][0],GP[i][1],0);return {i,b,z:b[2]}}).filter(o=>o.z>NEAR*2).sort((p,q)=>(p.i===focus)-(q.i===focus)||q.z-p.z);
+ hits=[];
+ for(const o of L){const i=o.i,s=S[i],k=CH[s.era].k,isF=i===focus,sc=isF?1.35:1;
+  const bb=proj(o.b),t=V(S[i].xy[0],S[i].xy[1],0),tp=proj(t);
+  const px=F/o.z,w=CW*sc*px,hh=CH2*sc*px,lift=LIFT*px;if(w<4)continue;
+  const al=Math.max(0,Math.min(1,(CAM.d*3.2-o.z)/(CAM.d*1.2)));if(al<=0)continue;c.globalAlpha=al;
+  // 本当の場所と札をつなぐ地面の線
+  if(Math.hypot(tp[0]-bb[0],tp[1]-bb[1])>3){c.strokeStyle=k;c.lineWidth=Math.max(1,px*.18);c.beginPath();c.moveTo(tp[0],tp[1]);c.lineTo(bb[0],bb[1]);c.stroke();c.fillStyle=k;c.beginPath();c.arc(tp[0],tp[1],Math.max(2,px*.25),0,7);c.fill()}
+  // 影と台
+  c.fillStyle='#3a2a1033';c.beginPath();c.ellipse(bb[0]+w*.12,bb[1],w*.42,w*.08,0,0,7);c.fill();
+  c.fillStyle='#8a6a2a';c.fillRect(bb[0]-Math.max(1,w*.015),bb[1]-lift,Math.max(2,w*.03),lift);
+  c.fillStyle=k;c.beginPath();c.ellipse(bb[0],bb[1],w*.13,w*.035,0,0,7);c.fill();
+  // 札（写真）
+  const x0=bb[0]-w/2,y0=bb[1]-lift-hh,r=w/2;
+  c.save();c.beginPath();c.moveTo(x0,y0+hh);c.lineTo(x0,y0+r);c.arc(x0+w/2,y0+r,w/2,Math.PI,0);c.lineTo(x0+w,y0+hh);c.closePath();
+  c.shadowColor='#0008';c.shadowBlur=isF?24:10;c.shadowOffsetY=isF?8:4;c.fillStyle=k;c.fill();c.shadowColor='transparent';c.clip();
+  const im=(isF&&big(i))||IM[i];
+  if(im&&im.complete&&im.naturalWidth){const ir=im.naturalWidth/im.naturalHeight,br=w/hh;let sw=im.naturalWidth,sh=im.naturalHeight,sx=0,sy=0;if(ir>br){sw=sh*br;sx=(im.naturalWidth-sw)/2}else{sh=sw/br;sy=(im.naturalHeight-sh)*((s.ph&&s.ph.pos||50)/100)}c.drawImage(im,sx,sy,sw,sh,x0,y0,w,hh)}
+  c.restore();
+  c.lineWidth=Math.max(1.5,w*.035);c.strokeStyle=isF?'#f1dca2':'#fff';c.beginPath();c.moveTo(x0,y0+hh);c.lineTo(x0,y0+r);c.arc(x0+w/2,y0+r,w/2,Math.PI,0);c.lineTo(x0+w,y0+hh);c.closePath();c.stroke();
+  // 番号
+  if(w>26){const rr=Math.max(9,w*.11);c.fillStyle='#0e1a3e';c.beginPath();c.arc(x0+w/2,y0,rr,0,7);c.fill();c.lineWidth=1.5;c.strokeStyle='#d9b66a';c.stroke();
+   c.fillStyle='#f1dca2';c.font=`italic 600 ${Math.round(rr*1.15)}px "Cormorant Garamond",serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(s.no,x0+w/2,y0+1)}
+  // 名前
+  if(w>58||isF){const fs=Math.round(Math.min(isF?20:14,Math.max(11,w*.11)));c.font=`700 ${fs}px "Kaisei Opti",serif`;c.textAlign='center';c.textBaseline='top';
+   const tx=s.ja.length>14?s.ja.slice(0,13)+'…':s.ja,tw=c.measureText(tx).width+fs;const ly=y0+hh-fs*1.9;
+   c.fillStyle=isF?'#0e1a3e':'#0e1a3ecc';c.beginPath();c.roundRect(bb[0]-tw/2,ly,tw,fs*1.55,fs*.8);c.fill();c.fillStyle=isF?'#f1dca2':'#fff';c.fillText(tx,bb[0],ly+fs*.3)}
+  c.globalAlpha=1;hits.push({i,x0,y0:y0-w*.1,w,h:hh+lift+w*.1})}
+}
+// めぐり方：No.01から順に、近づいては次へ
+let li=0,lphase='dwell',lt0=0,from=null,to=null,paused=false,lraf=0,lastT=0,dwellT=6500;
+const ltarget=i=>({x:GP[i][0],y:GP[i][1]+1.5,d:innerWidth<700?112:78,pitch:21,yaw:((i*37)%40)-20});
+function lcard(){const s=S[li],c=CH[s.era],el=$('lcard');el.style.setProperty('--k',c.k);
+ el.innerHTML=`<div class="no">No.<b>${pad(s.no)}</b></div><div><span class="ch">${esc(c.t)}・${esc(s.country)}</span><h2>${esc(s.ja)}<small>${esc(s.en)}</small></h2><p class="cp">${esc(s.catch)}</p><p class="in">${esc(s.intro)}</p></div>
+ <div class="act"><button class="go" id="lGo"><svg class="i" style="width:16px;height:16px"><use href="#i-book"/></svg>このページを開く</button>
+ <div class="ctl"><button id="lPv" aria-label="前の世界遺産"><svg class="i" style="width:16px;height:16px"><use href="#i-prev"/></svg></button><button id="lPl" aria-label="${paused?'再生':'一時停止'}"><svg class="i${paused?' f':' f'}" style="width:15px;height:15px"><use href="#i-${paused?'play':'pause'}"/></svg></button><button id="lNx" aria-label="次の世界遺産"><svg class="i" style="width:16px;height:16px"><use href="#i-next"/></svg></button></div></div>`;
+ el.classList.remove('fade');void el.offsetWidth;el.classList.add('fade');
+ $('lGo').onclick=()=>{openLand(false);go(li)};
+ $('lPv').onclick=()=>lfly(li-1);$('lNx').onclick=()=>lfly(li+1);$('lPl').onclick=()=>{paused=!paused;lt0=performance.now();lcard()};}
+function lfly(i){from={...CAM};li=(i+S.length)%S.length;to=ltarget(li);lphase='fly';lt0=performance.now();lcard()}
+const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+function ltick(now){if(!land.classList.contains('on'))return;
+ const dt=now-lt0;
+ if(lphase=='fly'){const dist=Math.hypot(to.x-from.x,to.y-from.y),dur=Math.min(4200,1600+dist*9);let t=Math.min(1,dt/dur);const e=ease(t);
+  CAM.x=from.x+(to.x-from.x)*e;CAM.y=from.y+(to.y-from.y)*e;CAM.pitch=from.pitch+(to.pitch-from.pitch)*e+Math.sin(Math.PI*t)*Math.min(40,dist*.12);
+  CAM.d=from.d+(to.d-from.d)*e+Math.sin(Math.PI*t)*Math.min(700,dist*1.15);let dy=to.yaw-from.yaw;CAM.yaw=from.yaw+dy*e;
+  if(t>=1){lphase='dwell';lt0=now}}
+ else{ // ゆっくり回りこむ
+  if(!paused){CAM.yaw+=(now-lastT)*.0016;CAM.d=Math.max(48,CAM.d-(now-lastT)*.0012)}
+  if(!paused&&dt>dwellT)lfly(li+1)}
+ $('lpg').style.width=(lphase=='dwell'&&!paused?Math.min(100,dt/dwellT*100):lphase=='fly'?0:0)+'%';
+ lastT=now;draw(li);lraf=requestAnimationFrame(ltick)}
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ for(let k=hits.length-1;k>=0;k--){const o=hits[k];if(x>=o.x0&&x<=o.x0+o.w&&y>=o.y0&&y<=o.y0+o.h){if(o.i===li){openLand(false);go(li)}else lfly(o.i);return}}});
+cv.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;cv.style.cursor=hits.some(o=>x>=o.x0&&x<=o.x0+o.w&&y>=o.y0&&y<=o.y0+o.h)?'pointer':'default'});
+function openLand(o){land.classList.toggle('on',o);cancelAnimationFrame(lraf);
+ if(o){if(document.body.classList.contains('tour'))leaveTour();lres();const st=ltarget(li);CAM={...st,d:st.d+260,pitch:52};from={...CAM};to=st;lphase='fly';lt0=lastT=performance.now();lcard();
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){CAM={...st};paused=true;lcard();draw(li)}else lraf=requestAnimationFrame(ltick);
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}}}
+addEventListener('resize',()=>{if(land.classList.contains('on')){lres();draw(li)}});
+$('lTour').onclick=()=>{openLand(false);startTour(0)};$('lIdx').onclick=()=>{openLand(false);openIdx(true)};
+$('landB').onclick=()=>{li=cur;openLand(true)};
+addEventListener('keydown',e=>{if(!land.classList.contains('on'))return;if(e.key=='ArrowRight')lfly(li+1);if(e.key=='ArrowLeft')lfly(li-1);if(e.key==' '){e.preventDefault();paused=!paused;lt0=performance.now();lcard()}if(e.key=='Enter'){openLand(false);go(li)}});
+
+const hs=location.hash.slice(1).split('/'),hi=S.findIndex(s=>s.id==hs[0]);
+go(hi>=0?hi:S.findIndex(s=>s.id=='jerusalem'));
+if(hs[1]=='detail')openDt(true);
+if(hs[0]=='tour')setTimeout(()=>startTour(0),300);
+if(hi<0&&hs[0]!='tour')openLand(true);
+}
+</script>
+</body>
+</html>

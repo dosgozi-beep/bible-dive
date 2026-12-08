@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>バイブルダイブ | 聖書図鑑</title>
+<title>バイブルドライブ | 聖書図鑑</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="バイブルドライブ | 聖書図鑑">
+<meta property="og:description" content="天地創造から宗教改革まで。聖書の歴史を、一本の巨木のようにたどる図鑑。">
+<meta property="og:url" content="https://dosgozi-beep.github.io/bible-drive/">
+<meta property="og:image" content="https://dosgozi-beep.github.io/bible-drive/thumb.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="歴史は巨木のように繋がっている。天地創造から宗教改革まで、聖書図鑑の各巻を一本の巨木でつなぐトップページ。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="img/tree.webp" fetchpriority="high"><link rel="preload" as="image" href="img/space.webp"><link rel="preload" as="image" href="img/frame.webp">
@@ -13,10 +20,12 @@
    IDEA: 宇宙に浮かぶ一本の巨木。根っこは画面の左端、幹は右へ画面の外まで続き、幹から生えた枝の上に時代の看板が一列に立つ
    PICTURE: ChatGPTで作った水彩・色鉛筆の絵（巨木・宇宙・ロゴ・看板・巻物）と、各巻の絵から作ったサムネイル
    COLOUR and TYPE: 絵本の宇宙の紺、やさしい金とクリーム、木の茶色、時代ごとの色の帯。Kaisei Opti（見出し）＋Zen Maru Gothic（本文）
-   LAYOUT: 縦スクロールなし。ロゴは上、巻物は下に固定し、巨木と看板6枚は横一列（はみ出すぶんは横スクロール） */
+   LAYOUT: 1画面目＝ロゴ・巨木と看板6枚（横スクロール）・下に「テーマで見る聖書」の誘導。2画面目＝テーマの大きなバナー4枚 */
 :root{color-scheme:dark;--gold:#f1d48a;--cream:#fbf3dc;--ink:#3b2a1a;--sub:#6e5640}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0;overflow:hidden}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:hidden}
+.hero{position:relative;height:100vh;height:100svh;overflow:hidden}
 body{color:var(--cream);font:17px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;background:#0b1240}
 body::before{content:"";position:fixed;inset:0;background:linear-gradient(#08103a66,#08103a33 40%,#08103a66),url(img/space.webp) center/cover no-repeat}
 h1,h2,h3{font-family:"Kaisei Opti","Hiragino Mincho ProN",serif;font-weight:700;word-break:auto-phrase}
@@ -27,35 +36,50 @@ a{color:inherit}
 </style>
 </head>
 <body>
+<section class="hero" id="hero">
+<img class="emb" src="img/emblem.webp" alt="" width="260" height="275" aria-hidden="true">
 
 <style>
 /* 巨木と看板：横にだけスクロールする */
-#sc{position:fixed;inset:0;overflow-x:auto;overflow-y:hidden;z-index:1;scrollbar-width:thin;scrollbar-color:#f1d48a88 transparent;overscroll-behavior-x:contain}
+#sc{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;z-index:1;scrollbar-width:thin;scrollbar-color:#f1d48a88 transparent;overscroll-behavior-x:contain}
 .stage{position:relative;height:100%}
+#sc{cursor:grab}#sc.drag{cursor:grabbing}#sc.drag a{pointer-events:none}
 .tree,.tail{position:absolute;left:0;pointer-events:none;display:block}
+.ang{position:absolute;left:0;top:0;cursor:pointer;animation:angf 7s ease-in-out infinite;-webkit-mask:radial-gradient(52% 50% at 30% 46%,#000 55%,#0000 100%),linear-gradient(#000 55%,#0000 92%);-webkit-mask-composite:source-in;mask:radial-gradient(52% 50% at 30% 46%,#000 55%,#0000 100%),linear-gradient(#000 55%,#0000 92%);mask-composite:intersect}
 .tail{background:url(img/tree_tail.webp) left top/auto 100% repeat-x}
 </style>
 <div id="sc" tabindex="0" aria-label="巨木と時代の看板（横にスクロールできます）">
  <div class="stage" id="stage">
-  <img class="tree" id="tree" src="img/tree.webp" alt="" width="1536" height="1024" fetchpriority="high">
+  <img class="ang" id="ang" src="img/angels.webp" decoding="async" alt="天使たち（押すとサイトを案内します）" onerror="this.remove()">
+ <img class="tree" id="tree" src="img/tree.webp" alt="" width="1536" height="1024" fetchpriority="high">
   <div class="tail" id="tail"></div>
 
 <style>
 /* 上段：枝の上に立つ時代の看板（設計の大きさ 280×378 を JS で拡大縮小） */
 .era{position:absolute;left:0;top:0;width:280px;height:378px;transform-origin:0 0;display:block;text-decoration:none;color:var(--ink);background:url(img/frame.webp) center/100% 100% no-repeat;filter:drop-shadow(0 10px 14px #0007);transition:filter .25s}
 a.era:hover,a.era:focus-visible{filter:drop-shadow(0 10px 14px #0007) drop-shadow(0 0 18px #f1d48add)}
-.era .ph{position:absolute;left:25.5%;right:22.5%;top:9.6%;height:104px;border-radius:50% 50% 3px 3px/38% 38% 3px 3px;background:var(--img) center/cover;box-shadow:inset 0 0 0 2px #e9c98a,inset 0 -26px 22px -14px #0007;overflow:hidden}
+.era::before{content:"";position:absolute;inset:0;background:url(img/frame_ov.webp) center/100% 100% no-repeat;z-index:1;pointer-events:none}
+.era .ph{z-index:0;filter:saturate(1.15) contrast(1.05);position:absolute;left:18.6%;right:16.4%;top:8.2%;bottom:61%;border-radius:50% 50% 0 0/62% 62% 0 0;background:var(--img) center/cover;box-shadow:inset 0 0 0 2px #e9c98a,inset 0 -26px 22px -14px #0007;overflow:hidden}
 .era .ph::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,#ffffff40 50%,transparent 65%) -200% 0/250% 100% no-repeat;transition:background-position .7s}
 a.era:hover .ph::after{background-position:200% 0}
 .era .bd{position:absolute;left:25.5%;right:22.5%;top:36.5%;bottom:17.5%;display:flex;flex-direction:column;align-items:center;text-align:center}
-.era .tag{align-self:stretch;margin:-10px -14px 0;background:var(--c);color:#fff;font:700 13px/1 "Zen Maru Gothic",sans-serif;padding:5px 0;letter-spacing:.06em;box-shadow:0 2px 3px #0005;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);position:relative}
+.era .tag{z-index:3;align-self:stretch;margin:-10px -14px 0;background:var(--c);color:#fff;font:700 13px/1 "Zen Maru Gothic",sans-serif;padding:5px 0;letter-spacing:.06em;box-shadow:0 2px 3px #0005;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);position:relative}
 .era h2{font-size:21px;line-height:1.2;margin:6px 0 3px;color:var(--c2,var(--c))}
 .era .rg{font-size:12px;line-height:1.4;color:var(--sub);padding-bottom:4px;border-bottom:1px dashed #c9ab7c}
 .era .cp{font:700 12.5px/1.45 "Kaisei Opti",serif;margin:4px 0 0;flex:1;display:flex;align-items:center}
-.era .pill{position:absolute;left:50%;bottom:5.5%;translate:-50% 0;white-space:nowrap;font:700 13px/1 "Zen Maru Gothic",sans-serif;color:#fff;background:var(--c);border:2px solid #fff6dd;border-radius:99px;padding:5px 14px;box-shadow:0 3px 6px #0006}
+.era .pill{position:absolute;left:50%;bottom:3.6%;translate:-50% 0;width:122px;height:40px;display:grid;place-items:center;white-space:nowrap;font:700 14px/1 "Kaisei Opti",serif;letter-spacing:.18em;padding-left:.18em;color:#fff;text-shadow:0 1px 2px #0008;isolation:isolate;filter:drop-shadow(0 3px 4px #0007);transition:transform .25s}
+.era .pill::before{content:"";position:absolute;inset:0;background:linear-gradient(#ffffff38,#0000 55%),var(--c);-webkit-mask:url(img/btn_era_mask.png) center/100% 100% no-repeat;mask:url(img/btn_era_mask.png) center/100% 100% no-repeat;z-index:-2}
+.era .pill::after{content:"";position:absolute;inset:0;background:url(img/btn_era.webp) center/100% 100% no-repeat;z-index:-1}
+a.era:hover .pill{transform:translateY(-2px) scale(1.04)}
+.era .pill.wip{width:auto;height:auto;padding:5px 14px;font:700 13px/1 "Zen Maru Gothic",sans-serif;letter-spacing:.06em;background:#0008;border:2px solid #fff6dd;border-radius:99px}
+.era .pill.wip::before,.era .pill.wip::after{display:none}
 .era .pill.wip{background:#6e5640}
-.era.soon{filter:grayscale(.7) brightness(.85) drop-shadow(0 10px 14px #0007)}
-.era.soon .bd>*{opacity:.8}
+.era .pop{z-index:2;position:absolute;left:40px;width:232px;top:-50px;height:186px;overflow:hidden;pointer-events:none;z-index:2}
+.era .pop img{position:absolute;left:68%;bottom:-14px;height:136px;width:auto;translate:-50% 0;filter:drop-shadow(0 0 1.5px #fff6dd) drop-shadow(0 0 1px #fff6dd) drop-shadow(0 6px 8px #000a);transition:transform .35s cubic-bezier(.2,.8,.2,1);transform-origin:50% 100%}
+a.era:hover .pop img,a.era:focus-visible .pop img{transform:translateY(-6px) scale(1.05)}
+.era.soon .ph{filter:grayscale(.85) brightness(.8)}
+.era.soon .bd{filter:grayscale(1)}
+.era.soon .bd>*{opacity:.6}
 .era.soon .cp{font:600 italic 14px/1.3 "Cormorant Garamond",serif}
 .stamp{position:absolute;top:30%;left:51%;translate:-50% -50%;rotate:-8deg;white-space:nowrap;font:600 italic 20px/1 "Cormorant Garamond",serif;letter-spacing:.06em;color:#fff6dd;background:#0b1034;border:1px solid #f1d48a;padding:7px 12px;text-shadow:0 0 10px #f1d48a}
 </style>
@@ -65,77 +89,253 @@ a.era:hover .ph::after{background-position:200% 0}
 
 <style>
 /* 上：ロゴとキャッチ（画面の上に固定。幅 760 の設計を縮める） */
-.hd{position:fixed;left:50%;top:10px;width:760px;z-index:2;text-align:center;transform-origin:50% 0;pointer-events:none}
+.hd{position:absolute;left:50%;top:10px;width:760px;z-index:2;text-align:center;transform-origin:50% 0;pointer-events:none}
 .hd::before{content:"";position:absolute;left:50%;top:-50px;width:900px;height:340px;translate:-50% 0;background:radial-gradient(closest-side,#08103acc,#08103a77 55%,transparent);z-index:-1}
 .logo{display:inline-flex;flex-direction:column;align-items:center;text-decoration:none;pointer-events:auto}
-.logo img{display:block;width:520px;height:auto;filter:drop-shadow(0 4px 12px #0008)}
-.logo .ja{font:500 23px/1.4 "Kaisei Opti",serif;letter-spacing:.42em;padding-left:.42em;color:var(--cream);margin-top:2px;text-shadow:0 2px 8px #000a}
+.logo img{display:block;width:392px;height:auto;margin:4px 0 6px;filter:drop-shadow(0 4px 12px #0008)}
+.logo .ja{font:500 23px/1.4 "Kaisei Opti",serif;letter-spacing:.42em;padding-left:.42em;color:var(--cream);margin-bottom:2px;text-shadow:0 2px 8px #000a}
 .catch{margin:6px 0 0;font-size:38px;line-height:1.3;color:#fff6dd;text-shadow:0 2px 14px #08103a,0 0 26px #f1d48a55}
 </style>
 <header class="hd" id="hd">
-  <a class="logo" href="./" aria-label="バイブルダイブ（BIBLE DIVE）トップページ">
-    <img src="img/logo.webp" alt="BIBLE DIVE" width="1200" height="317">
-    <span class="ja">バイブルダイブ</span>
+  <a class="logo" href="./" aria-label="バイブルドライブ（BIBLE DRIVE）トップページ">
+    <span class="ja">バイブルドライブ</span>
+    <img src="img/logo_text.webp" alt="BIBLE DRIVE" width="820" height="155" fetchpriority="high">
   </a>
   <h1 class="catch">歴史は巨木のように繋がっている</h1>
 </header>
 
 <style>
-/* 下：テーマの巻物（画面の下に固定） */
-.th{position:fixed;left:50%;bottom:8px;z-index:2;transform-origin:50% 100%;pointer-events:none}
-.th>h2{margin:0 auto;width:max-content;padding:5px 22px;border-radius:99px;background:#08103acc;border:1px solid #f1d48a55;font-size:21px;line-height:1.2;color:var(--gold)}
-.scrolls{display:grid;grid-template-columns:repeat(4,372px);gap:14px;margin-top:8px}
-.th.two .scrolls{grid-template-columns:repeat(2,372px)}
-.scr{position:relative;height:154px;color:var(--ink);background:url(img/scroll.webp) center/100% 100% no-repeat;filter:drop-shadow(0 8px 12px #0008)}
-.scr .tx{position:absolute;left:15%;right:15%;top:25%;bottom:22%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.scr h3{font-size:21px;line-height:1.25;margin:0 0 3px;color:#5a3a1e}
-.scr p{margin:0;font:500 14.5px/1.5 "Kaisei Opti",serif}
-.scr .wip{position:absolute;right:12%;top:9%;rotate:6deg;font-size:13px;font-weight:700;line-height:1;color:#fff;background:#8a6a44;border:2px solid #fff6dd;border-radius:99px;padding:4px 11px;box-shadow:0 2px 5px #0005}
+/* 下：テーマへの誘導（文字と矢印だけ） */
+.emb{position:absolute;z-index:4;top:max(12px,1.6vh);left:clamp(12px,2vw,28px);width:clamp(72px,12vh,124px);height:auto;filter:drop-shadow(0 0 14px #f1d48a55) drop-shadow(0 6px 12px #000a);animation:embf 6s ease-in-out infinite;pointer-events:none}
+@media (max-width:640px){.emb{width:44px;top:10px;left:10px}}
+@keyframes embf{50%{transform:translateY(-5px) rotate(-2deg)}}
+.cue{position:absolute;left:50%;bottom:max(10px,1.6vh);translate:-50% 0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--gold);text-shadow:0 2px 10px #08103a,0 0 18px #08103a}
+.cue b{display:grid;place-items:center;width:clamp(260px,42vh,360px);aspect-ratio:900/289;font:700 clamp(15px,2.2vh,20px)/1 "Kaisei Opti",serif;letter-spacing:.24em;padding-left:.24em;white-space:nowrap;color:#fff1c8;text-shadow:0 1px 2px #000,0 0 12px #f1d48a66;background:url(img/btn_cue.webp) center/100% 100% no-repeat;filter:drop-shadow(0 4px 10px #000a)}
+.cue i{display:block;width:30px;height:30px;position:relative;animation:cue 1.8s ease-in-out infinite}
+.cue i::before,.cue i::after{content:"";position:absolute;left:50%;width:14px;height:14px;border:solid var(--gold);border-width:0 2px 2px 0;translate:-50% 0;rotate:45deg}
+.cue i::before{top:0;opacity:.45}.cue i::after{top:9px}
+.cue:hover b{color:#fff6dd}
+@keyframes cue{0%,100%{transform:translateY(-3px)}50%{transform:translateY(5px)}}
 /* 横スクロールの矢印 */
-.nav{position:fixed;z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid #f1d48a;background:#08103acc;color:var(--gold);font-size:20px;cursor:pointer;display:none;translate:0 -50%;box-shadow:0 3px 10px #0008}
+.nav{position:absolute;z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid #f1d48a;background:#08103acc;color:var(--gold);font-size:20px;cursor:pointer;display:none;translate:0 -50%;box-shadow:0 3px 10px #0008}
 .nav:hover{background:#1a2366}
 .nav.on{display:block}
 #pv{left:10px}#nx{right:10px}
 </style>
-<section class="th" id="th" aria-labelledby="t-th">
-  <h2 id="t-th">テーマで見る聖書</h2>
-  <div class="scrolls" id="themes"></div>
-</section>
+<a class="cue" href="#themes" id="cue"><b>テーマで見る聖書</b><i aria-hidden="true"></i></a>
 <button type="button" class="nav" id="pv" aria-label="左の時代へ">←</button>
 <button type="button" class="nav" id="nx" aria-label="右の時代へ">→</button>
+</section>
+<style>
+/* 2画面目：テーマで見る聖書。画面いっぱいに4枚のバナー */
+.tms{position:relative;z-index:1;min-height:100vh;min-height:100svh;padding:clamp(22px,4vh,56px) clamp(14px,4vw,56px) clamp(28px,5vh,56px);background:linear-gradient(#08103a00,#08103ae6 90px,#070d30f2);display:flex;flex-direction:column}
+.tms>header{text-align:center;margin-bottom:clamp(12px,2.4vh,26px)}
+@media (min-width:901px) and (min-height:700px){.tms{height:100vh;height:100svh}.bnrs{grid-auto-rows:minmax(0,1fr)}}
+@media (min-width:901px) and (max-height:1000px){.bnr li:nth-child(3){display:none}.bnr.hs li:nth-child(2){display:none}}
+.tms .ey{font:600 italic 15px/1 "Cormorant Garamond",serif;letter-spacing:.32em;color:#f1d48aaa}
+.tms h2.cc{margin:0;display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.6vw,22px);font-size:clamp(24px,min(4.2vh,3.6vw),44px);line-height:1.2;letter-spacing:.1em}
+.ccx{background:linear-gradient(180deg,#fff6dd 10%,#f1d48a 55%,#c9973e);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 14px #f1d48a44);white-space:nowrap}
+.ccx em{font-style:normal;font-size:1.22em}
+.cc .orn{flex:0 1 160px;height:12px;background:linear-gradient(90deg,transparent,#d9b66a) center/100% 1px no-repeat;position:relative}
+.cc .orn::after{content:"";position:absolute;right:0;top:50%;width:8px;height:8px;rotate:45deg;translate:0 -50%;background:#f1d48a;box-shadow:0 0 10px #f1d48a}
+.cc .orn.r{transform:scaleX(-1)}
+.tms .ccs{margin:8px 0 0;font:500 clamp(13px,1.8vh,16px)/1.5 "Kaisei Opti",serif;letter-spacing:.3em;color:#e9dcbccc}
+@media (max-width:640px){.cc .orn{display:none}.tms h2.cc{font-size:clamp(18px,6.2vw,26px);letter-spacing:.03em}.tms .ccs{letter-spacing:.12em}}
+.tms header p{margin:0;font-size:15px;color:#e9dcbcbb}
+.bnrs{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(300px,1fr);gap:clamp(12px,1.8vw,22px);max-width:1500px;width:100%;margin:0 auto}
+.bnr{--k:#c9a24a;position:relative;overflow:hidden;border-radius:16px;display:block;text-decoration:none;color:#fff6dd;background:#0b1438;box-shadow:0 18px 40px #0009,inset 0 0 0 1px #f1d48a44;isolation:isolate;opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.bnr.in{opacity:1;transform:none}
+.bnr:nth-child(2){transition-delay:.12s}.bnr:nth-child(3){transition-delay:.24s}.bnr:nth-child(4){transition-delay:.36s}
+a.bnr:hover,a.bnr:focus-visible{box-shadow:0 22px 50px #000a,inset 0 0 0 2px var(--k),0 0 40px -6px var(--k)}
+.bnr .vis{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.bnr .vis>img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;animation:kb 26s ease-in-out infinite alternate;transition:transform .8s}
+a.bnr:hover .vis>img{transform:scale(1.05)}
+@keyframes kb{from{object-position:30% 40%;scale:1}to{object-position:70% 60%;scale:1.08}}
+.bnr::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,#070d30f7 0%,#070d30e0 34%,#070d3066 62%,#070d3000 85%),linear-gradient(0deg,#070d30aa,transparent 40%)}
+.bnr .ct{position:relative;height:100%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(12px,1.6vw,22px);align-content:center;padding:clamp(16px,2vw,30px);max-width:min(700px,70%)}
+.crest{width:clamp(78px,7vw,108px);display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 6px 14px #000a)}
+.crest svg{width:100%;height:auto;display:block}
+.crest .rb{margin-top:-10px;position:relative;font:600 italic 13px/1 "Cormorant Garamond",serif;letter-spacing:.14em;color:#2a1c08;background:linear-gradient(#f6e3ae,#d6b062);padding:5px 12px 6px;clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%,8% 50%);white-space:nowrap}
+.bnr .no{font:600 italic 14px/1 "Cormorant Garamond",serif;letter-spacing:.24em;color:var(--k);filter:brightness(1.5)}
+.bnr h3{white-space:nowrap;margin:4px 0 2px;font-size:clamp(22px,2.2vw,34px);line-height:1.2;letter-spacing:.04em;text-shadow:0 2px 14px #000}
+.bnr .cp{margin:0 0 8px;font:500 clamp(14px,1.15vw,17px)/1.5 "Kaisei Opti",serif;color:#f1d48a}
+.bnr ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:3px}
+.bnr li{font-size:clamp(12.5px,.95vw,14.5px);line-height:1.5;padding-left:20px;position:relative;color:#f4ead2}
+.bnr li::before{content:"";position:absolute;left:2px;top:.5em;width:9px;height:9px;rotate:45deg;background:var(--k);box-shadow:0 0 0 2px #f1d48a66}
+.bnr .go{display:inline-flex;align-items:center;justify-content:center;width:160px;height:36px;padding:0 30px 0 6px;background:url(img/th/btn_go.webp) center/100% 100% no-repeat;color:#fff1c8;font:700 15px/1 "Kaisei Opti",serif;letter-spacing:.28em;text-shadow:0 1px 0 #000,0 0 10px #f1d48a66;filter:drop-shadow(0 4px 8px #0009);transition:transform .25s,filter .25s}
+a.bnr:hover .go{transform:translateX(4px);filter:drop-shadow(0 4px 8px #0009) drop-shadow(0 0 12px #f1d48a88) brightness(1.08)}
+/* 地図：アバターが地図の上にふわっと */
+.bnr .pins{position:absolute;inset:0}
+.bnr .pin{position:absolute;width:clamp(40px,4vw,58px);aspect-ratio:1;border-radius:50%;border:3px solid var(--k);background:#fbf3dc center/cover;box-shadow:0 6px 14px #0008;translate:-50% -50%;animation:bob 4s ease-in-out infinite}
+.bnr .pin:nth-child(2n){animation-delay:-1.3s}.bnr .pin:nth-child(3n){animation-delay:-2.6s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+/* 世界遺産：写真が流れる */
+.strip{position:absolute;right:-2%;top:-20%;bottom:-20%;width:33%;display:flex;gap:12px;rotate:8deg;opacity:.95}
+.strip>div{flex:1;display:flex;flex-direction:column;gap:12px;animation:up 40s linear infinite}
+.strip>div:nth-child(2){animation-duration:52s;animation-direction:reverse}
+.strip img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:60px 60px 6px 6px;border:3px solid #fbf3dc;box-shadow:0 8px 18px #0009}
+@keyframes up{to{transform:translateY(-50%)}}
+/* 準備中 */
+.bnr.soon .vis{filter:grayscale(.3) brightness(.85)}
+.bnr.soon .crest{filter:drop-shadow(0 6px 14px #000a) grayscale(.5)}
+.bnr .soonb{display:inline-block;font:600 italic 20px/1 "Cormorant Garamond",serif;letter-spacing:.14em;color:#fff6dd;border:1px solid #f1d48a;padding:9px 16px;rotate:-4deg;background:#0b1034cc;text-shadow:0 0 10px #f1d48a}
+/* 数字のバナー（右下） */
+.bnr .stat{position:absolute;right:0;bottom:clamp(16px,2.4vw,28px);z-index:2;display:flex;align-items:center;gap:12px;padding:9px clamp(18px,2vw,28px) 9px 34px;background:linear-gradient(90deg,#0b1438b3,#0b1438f2 30%);border-block:1px solid #d9b66acc;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,16px 50%);box-shadow:0 8px 24px #0009;backdrop-filter:blur(4px)}
+.bnr .stat::before{content:"";position:absolute;left:24px;top:8px;bottom:8px;width:1px;background:linear-gradient(transparent,#d9b66a,transparent)}
+.bnr .stat .si{color:#f1d48a;display:grid;place-items:center}
+.bnr .stat .si svg{width:34px;height:34px;filter:drop-shadow(0 0 6px #f1d48a66)}
+.bnr .stat b{display:block;font:700 clamp(26px,2.3vw,36px)/1.05 "Zen Maru Gothic",sans-serif;font-variant-numeric:tabular-nums lining-nums;color:#fff6dd;text-shadow:0 0 16px #f1d48a55;letter-spacing:.02em;white-space:nowrap;margin-top:3px}
+.bnr .stat b small{font-size:.48em;margin-left:5px;letter-spacing:.04em;color:#f1d48a}
+.bnr .stat b small.pre{font-size:.46em;margin:0 4px 0 0;color:#f1d48a}
+.bnr .stat em{display:block;font-style:normal;font:700 12px/1.3 "Zen Maru Gothic",sans-serif;color:#f1d48a;letter-spacing:.1em;white-space:nowrap;padding-bottom:4px;border-bottom:1px solid #d9b66a66}
+@media (min-width:901px) and (max-width:1279px){.bnr.hs .ct{padding-bottom:70px}.bnr.hs li:nth-child(n+2){display:none}.bnr .stat{padding:6px 16px 6px 30px}.bnr .stat b{font-size:24px}}
+.bnr .soonb{white-space:nowrap}
+
+/* テーマごとの額縁（ChatGPTで描いた額の画像を四辺に伸ばして使う） */
+.frm{position:absolute;inset:0;z-index:2;pointer-events:none;border-style:solid;filter:drop-shadow(0 4px 10px #0009)}
+.f-map{border-width:56px;border-image:url(img/th/frame_map.webp) 175 / 56px round}
+.f-her{border-width:62px 32px 46px;border-image:url(img/th/frame_her.webp) 200 100 150 / 62px 32px 46px round stretch}
+.f-ppl{border-width:38px;border-image:url(img/th/frame_ppl.webp) 120 / 38px round}
+.f-bk{border-width:34px;border-image:url(img/th/frame_bk.webp) 96 / 34px round}
+.bnr:has(.frm){border-radius:6px;box-shadow:0 18px 40px #0009}
+.bnr:has(.frm) .ct{padding:clamp(46px,3.8vw,62px) clamp(44px,3.6vw,60px)}
+.bnr:has(.f-her) .ct{padding-top:clamp(62px,4.6vw,74px)}
+.bnr .stat{z-index:3;right:36px;bottom:42px}
+.bnr:has(.f-map) .stat{right:50px;bottom:50px}
+.bnr:has(.frm) .tag2{top:44px;right:44px}
+@media (max-width:900px){.bnr .stat,.bnr:has(.f-map) .stat{top:40px;bottom:auto;right:30px}.bnr:has(.f-her) .stat{top:52px;right:30px}.bnr:has(.f-map) .stat{top:46px;right:42px}
+ .f-map{border-width:44px;border-image-width:44px}.f-her{border-width:48px 26px 36px;border-image-width:48px 26px 36px}.f-ppl{border-width:30px;border-image-width:30px}.f-bk{border-width:28px;border-image-width:28px}
+ .bnr:has(.frm) .ct{padding:128px 40px 44px}.bnr:has(.f-her) .ct{padding-top:136px}.bnr:has(.f-bk) .ct{padding-top:118px}.bnr h3{white-space:normal}}
+@media (min-width:901px) and (max-width:1600px){.bnr .stat .si{display:none}.bnr .stat{padding-left:30px}}
+.tms:not(.ld) .frm{border-image-source:none!important}.tms:not(.ld) .bnr .go{background-image:none}
+/* 紋章（画像） */
+.crest.img{width:clamp(100px,8.6vw,132px);position:relative;align-self:center;display:block}
+.crest.img img{width:100%;height:auto;display:block}
+.crest.img .rl{position:absolute;left:0;right:0;top:91%;translate:0 -50%;text-align:center;font:700 italic clamp(10px,.85vw,13px)/1 "Cormorant Garamond",serif;letter-spacing:.16em;color:#4a300c;text-shadow:0 1px 0 #fff6dd88}
+.bnr .vis>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* 偉人：本棚に肖像が並ぶ */
+.shelf{position:absolute;right:0;top:0;bottom:0;width:50%;padding:5% 5% 0 7%;display:flex;flex-direction:column;justify-content:space-evenly;background:radial-gradient(ellipse at 60% 0%,#ffd99a33,transparent 60%),repeating-linear-gradient(90deg,#2a170c 0 2px,#3d2414 2px 90px),linear-gradient(#3a2212,#24140a);box-shadow:inset 22px 0 30px -10px #000c,inset 0 0 60px #000a}
+.shelf::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4%;background:linear-gradient(90deg,#1a0e06,#5a3820 70%,#3a2212)}
+.shelf .row{position:relative;display:flex;align-items:flex-end;gap:3px;height:28%;padding:0 2%}
+.shelf .row::after{content:"";position:absolute;left:-8%;right:-6%;bottom:-12px;height:12px;background:linear-gradient(#a87444,#6b4422 50%,#3a2212);box-shadow:0 8px 12px #000b;border-radius:1px}
+.shelf i{width:5.5%;flex:none;border-radius:2px 2px 0 0;background:linear-gradient(90deg,#0004,#fff3 35%,#0004),var(--b);box-shadow:inset 0 8px 0 -5px #d9b66aaa,inset 0 -10px 0 -7px #d9b66aaa}
+.shelf i.lean{rotate:9deg;transform-origin:0 100%;margin-right:6px}
+.shelf .pf{flex:none;height:92%;aspect-ratio:.78;position:relative;margin:0 6px;border-radius:50% 50% 4px 4px/36% 36% 4px 4px;padding:5px;background:linear-gradient(#fbe9b4,#c9973e 50%,#8a6424);box-shadow:0 8px 14px #000c}
+.shelf .pf span{display:block;width:100%;height:100%;border-radius:inherit;background:#efe2c2 center 30%/cover}
+.shelf .pf::after{content:"";position:absolute;left:18%;right:18%;bottom:-6px;height:6px;background:#6b4422;border-radius:2px}
+@media (min-width:901px){.bnr.soon .shelf{filter:none}}
+/* 引用作品：映画館のスクリーン */
+.cine{position:absolute;right:0;top:0;bottom:0;width:62%;overflow:hidden;background:radial-gradient(ellipse at 55% 38%,#2b3a6e 0%,#0a0f26 62%,#05081a)}
+.cine .cur{position:absolute;top:0;bottom:16%;width:13%;background:repeating-linear-gradient(90deg,#5a0f1c 0 8px,#8e1f30 8px 14px,#5a0f1c 14px 22px);box-shadow:inset 0 -30px 30px #0008}
+.cine .cur.l{left:0;border-radius:0 0 60% 0}.cine .cur.r{right:0;border-radius:0 0 0 60%}
+.cine .val{position:absolute;left:0;right:0;top:0;height:11%;background:repeating-linear-gradient(90deg,#6e1424 0 10px,#9b2a3c 10px 18px);border-radius:0 0 40% 40%/0 0 100% 100%;box-shadow:0 6px 14px #000a}
+.cine .scr{position:absolute;left:15%;right:15%;top:15%;height:52%;background:#e9e4d6;padding:2.2%;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:2.2%;box-shadow:0 0 70px #cdd8ff55,0 0 0 3px #111;transform:perspective(700px) rotateX(4deg)}
+.cine .scr>*{border-radius:3px;background:var(--b) center/cover;display:grid;place-items:center;color:#fff6dd;box-shadow:0 2px 6px #0006;overflow:hidden;position:relative}
+.cine .scr>* svg{width:44%;height:44%}
+.cine .scr>* small{position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:9px;font-weight:700;letter-spacing:.1em;color:#fff6ddcc}
+.cine .beam{position:absolute;left:12%;right:12%;top:12%;bottom:0;background:linear-gradient(0deg,#cfe0ff00,#cfe0ff14 70%,#cfe0ff22);clip-path:polygon(4% 0,96% 0,58% 100%,42% 100%);filter:blur(2px)}
+.cine .seats{position:absolute;left:-4%;right:-4%;bottom:-2%;height:24%;background:radial-gradient(circle at 50% 30%,#1b1d30 0 46%,transparent 48%) 0 0/9% 60% repeat-x,radial-gradient(circle at 50% 30%,#121424 0 46%,transparent 48%) 4.5% 100%/9% 60% repeat-x}
+.bnr .tag2{position:absolute;right:16px;top:14px;font-size:12px;font-weight:700;padding:4px 11px;border-radius:99px;background:#0b1034cc;border:1px solid #f1d48a88;color:#f1d48a}
+@media (max-width:900px){.bnrs{grid-template-columns:1fr;grid-auto-rows:minmax(340px,auto)}.bnr .ct{max-width:100%;grid-template-columns:1fr;align-content:end;padding-top:120px}.crest{width:72px}
+ .bnr::before{background:linear-gradient(0deg,#070d30fa 0%,#070d30e6 48%,#070d3044 80%,#070d3011)}
+ .strip{width:100%;right:0;top:12px;bottom:auto;height:auto;rotate:0deg;flex-direction:column;gap:10px}.strip>div{flex:none;flex-direction:row;animation-name:lf;width:max-content;gap:10px}.strip img{width:96px;flex:none}
+ @keyframes lf{to{transform:translateX(-50%)}}
+ .shelf,.cine{width:100%;bottom:auto;height:62%}.bnr .stat{bottom:auto;top:14px}.shelf{padding:4% 4% 0 6%}.cine .scr{left:13%;right:13%}}
+@media (prefers-reduced-motion:reduce){.bnr{opacity:1;transform:none}}
+</style>
+<section class="tms" id="themes" aria-labelledby="t-tms">
+ <header><h2 id="t-tms" class="cc"><span class="orn" aria-hidden="true"></span><span class="ccx">各分野の根底にある聖書</span><span class="orn r" aria-hidden="true"></span></h2><p class="ccs">理解の先に待っている世界視座</p></header>
+ <div class="bnrs" id="bnrs"></div>
+</section>
+<script>
+{
+/* 紋章：盾のかたちに、テーマごとのしるし */
+const ico={
+ map:'<circle cx="50" cy="58" r="24" fill="none" stroke="url(#gd)" stroke-width="2"/><circle cx="50" cy="58" r="18" fill="none" stroke="url(#gd)" stroke-width="1" stroke-dasharray="2 3"/><path d="M50 30L55.5 58L50 86L44.5 58Z" fill="url(#gd)"/><path d="M22 58L50 52.5L78 58L50 63.5Z" fill="url(#gd)" opacity=".75"/><path d="M50 30L55.5 58H44.5Z" fill="#fff6dd"/><circle cx="50" cy="58" r="3.4" fill="#2a1c08" stroke="url(#gd)" stroke-width="1.4"/><text x="50" y="27" font-size="8" text-anchor="middle" fill="#f6e3ae" font-family="serif" font-weight="700">N</text>',
+ her:'<path d="M24 44L50 30L76 44Z" fill="url(#gd)"/><rect x="25" y="45" width="50" height="4" fill="url(#gd)"/>'+[30,40,55,65].map(x=>`<rect x="${x}" y="51" width="5" height="25" rx="1" fill="url(#gd)"/>`).join('')+'<rect x="22" y="77" width="56" height="4" fill="url(#gd)"/><rect x="18" y="82" width="64" height="4" fill="url(#gd)"/><path d="M50 34v-8M46 30h8" stroke="#fff6dd" stroke-width="1.6"/>',
+ ppl:(()=>{let o='';for(const sd of[-1,1])for(let k=0;k<7;k++){const a=(200+k*20)*Math.PI/180,x=50+sd*Math.cos(a)*-27,y=62+Math.sin(a)*-27;o+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="3" ry="6.5" transform="rotate(${(sd*(k*20-50)).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="url(#gd)"/>`}
+  return o+'<circle cx="50" cy="52" r="8.5" fill="url(#gd)"/><path d="M35 80C35 67 42 62 50 62S65 67 65 80Z" fill="url(#gd)"/><path d="M44 86h12" stroke="url(#gd)" stroke-width="2"/>'})(),
+ bk:'<path d="M22 52C33 46 43 47 50 53C57 47 67 46 78 52V82C67 76 57 77 50 83C43 77 33 76 22 82Z" fill="url(#gd)"/><path d="M50 53V83" stroke="#2a1c08" stroke-width="1.4"/><path d="M28 58c6-2.5 12-2 17 1M28 64c6-2.5 12-2 17 1M28 70c6-2.5 12-2 17 1M55 59c5-3 11-3.5 17-1M55 65c5-3 11-3.5 17-1M55 71c5-3 11-3.5 17-1" stroke="#2a1c08" stroke-width="1" opacity=".55" fill="none"/><text x="50" y="45" font-size="24" text-anchor="middle" fill="#fff6dd" font-family="Georgia,serif" font-weight="700">“ ”</text>'
+};
+const crest=(k,ic,lab)=>`<div class="crest" aria-hidden="true"><svg viewBox="0 0 100 116"><defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe9b4"/><stop offset=".5" stop-color="#e0bb68"/><stop offset="1" stop-color="#a77d2e"/></linearGradient></defs>
+ <path d="M50 3L94 15V58C94 85 73 103 50 113C27 103 6 85 6 58V15Z" fill="url(#gd)"/>
+ <path d="M50 8L89 19V58C89 82 70 98 50 107C30 98 11 82 11 58V19Z" fill="${k}"/>
+ <path d="M50 8L89 19V58C89 82 70 98 50 107C30 98 11 82 11 58V19Z" fill="url(#sh${lab})" opacity=".5"/>
+ <defs><radialGradient id="sh${lab}" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient></defs>
+ <path d="M50 13L84 22.5V58C84 79 67 93.5 50 101.5C33 93.5 16 79 16 58V22.5Z" fill="none" stroke="#f6e3ae" stroke-width=".8" opacity=".7"/>
+ ${ic}<circle cx="20" cy="26" r="1.6" fill="#f6e3ae"/><circle cx="80" cy="26" r="1.6" fill="#f6e3ae"/></svg><span class="rb">THEME ${lab}</span></div>`;
+const A=n=>`map/img/a/${n}.webp`;
+const HS=['jerusalem','rome','istanbul','sinai','vatican','florence','montstmichel','ephesus','bethlehem','wittenberg','cappadocia','prague','canterbury','nagasaki','patmos','goa'];
+const SH=[['#7a2f3e','ot-abraham','#2c4a6e','ot-moses','#3d4a9eL','ot-david','nt-jesus','#6f539a'],['#a94f2a','nt-peter','#0f6b73','nt-paul','ec-constantine','#8e3b52','ec-athanasius','#5d6f3a'],['#44843f','ec-augustine','#3d4a9e','ch-luther','#8a5a2bL','ch-calvin','ch-xavier','#a94f2a']];
+const IC={pal:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 0 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2zM6.5 12.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>',
+ mus:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 4v10.6A3.5 3.5 0 1 0 11 18V8h7v6.6A3.5 3.5 0 1 0 20 18V4z"/></svg>',
+ bk:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5c3-1.4 6-1.3 9 .8 3-2.1 6-2.2 9-.8v14c-3-1.3-6-1.2-9 .8-3-2-6-2.1-9-.8z" opacity=".9"/><path d="M12 6v14" stroke="#0005" stroke-width="1"/></svg>',
+ film:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v16H4zM6 6v2h2V6zm0 5v2h2v-2zm0 5v2h2v-2zm10-10v2h2V6zm0 5v2h2v-2zm0 5v2h2v-2zM10 7v10l5-5z"/></svg>',
+ mask:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 4c6 2 12 2 18 0v7c0 5-4 9-9 9s-9-4-9-9zm5 6.5a1.5 1 0 1 0 0 .1zm8 0a1.5 1 0 1 0 0 .1zM8 15c2 2 6 2 8 0z"/></svg>',
+ pen:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 3c-6 1-11 6-13 12l-2 6 2-1c1-3 3-5 5-6l1-3 2 1c2-2 4-5 5-9z"/></svg>'};
+const CN=[['nt'],['#7a2f3e','pal','絵画'],['ot'],['#2c4a6e','mus','音楽'],['#5d6f3a','bk','文学'],['genesis'],['#3a3f58','film','映画'],['ref'],['ec'],['#8e3b52','mask','舞台'],['nw'],['#6f539a','pen','詩']];
+const SI={route:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 8l8-3 10 3 8-3v19l-8 3-10-3-8 3z" fill="currentColor" fill-opacity=".14"/><path d="M11 5v19M21 8v19" opacity=".55"/><path d="M6 21c3-1 4-5 8-5s4 3 8 1" stroke-dasharray="1.8 2.2" stroke-linecap="round"/><path d="M24.5 6.5a3.6 3.6 0 0 0-3.6 3.6c0 2.7 3.6 6.2 3.6 6.2s3.6-3.5 3.6-6.2a3.6 3.6 0 0 0-3.6-3.6z" fill="currentColor" stroke="#0b1438" stroke-width="1"/><circle cx="24.5" cy="10.1" r="1.3" fill="#0b1438" stroke="none"/><circle cx="6" cy="21" r="1.6" fill="currentColor" stroke="none"/></svg>',
+ ppl:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="3.2"/><path d="M6 20c0-4 2.7-6.5 6-6.5s6 2.5 6 6.5z"/><circle cx="5" cy="9.5" r="2.3" opacity=".7"/><circle cx="19" cy="9.5" r="2.3" opacity=".7"/><path d="M1 19c0-3 1.6-4.8 4-4.8 1 0 1.8.3 2.4.8-1 1.2-1.6 2.6-1.8 4z" opacity=".7"/><path d="M23 19c0-3-1.6-4.8-4-4.8-1 0-1.8.3-2.4.8 1 1.2 1.6 2.6 1.8 4z" opacity=".7"/></svg>',
+ pin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9.5L12 4l9 5.5z"/><rect x="4" y="10.5" width="16" height="1.6"/><rect x="5.5" y="13" width="2" height="6"/><rect x="9.3" y="13" width="2" height="6"/><rect x="12.7" y="13" width="2" height="6"/><rect x="16.5" y="13" width="2" height="6"/><rect x="3" y="19.5" width="18" height="2"/></svg>'};
+const FRM={map:'<div class="frm f-map" aria-hidden="true"></div>',her:'<div class="frm f-her" aria-hidden="true"></div>',ppl:'<div class="frm f-ppl" aria-hidden="true"></div>',bk:'<div class="frm f-bk" aria-hidden="true"></div>'};
+const T=[
+ {t:'地図で見る聖書',cp:'物語の舞台を、地図の上で旅する',k:'#8a5a2b',ic:'map',img:'crest_map',h:'map/',
+  li:['アブラハムの旅からパウロの伝道、宗教改革まで','人物が「どこで」生きたかが、ひと目でわかる','声の案内つきツアーで、聞きながら旅できる'],
+  st:['route','約','25,700','km','聖書の旅路をつないだ移動距離'],
+  vis:`<video data-src="img/th/v_map.mp4" poster="img/th/v_map.webp" muted loop playsinline preload="none"></video>`},
+ {t:'世界遺産で見る聖書',cp:'石と祈りが、いまも語りかける',k:'#0f6b73',ic:'her',img:'crest_her',h:'heritage/',
+  li:['聖書と教会の歴史が刻まれた36の世界遺産','本物の写真で、見どころと聖書のつながりを','いま向き合っている課題まで、くわしく'],
+  st:['pin','','36','か所','聖書をたどる世界遺産'],
+  vis:`<img src="img/th/v_heritage.webp" alt="" loading="lazy"><div class="strip">${[0,1].map(c=>`<div>${[...Array(2)].flatMap(()=>HS.filter((_,i)=>i%2==c)).map(n=>`<img src="heritage/img/s/${n}.webp" alt="" loading="lazy">`).join('')}</div>`).join('')}</div>`},
+ {t:'偉人で見る聖書',cp:'聖書に心を動かされた人々',k:'#6f539a',ic:'ppl',h:'people/',st:['ppl','','12','人','円卓に集う、時代をこえた偉人'],
+  li:['アブラハムからザビエルまで、4つの時代のTOP3','えっと驚くエピソードから、生涯と聖書のことばへ'],
+  vis:`<img src="img/th/v_people.webp" alt="" loading="lazy">`},
+ {t:'聖書を知ると面白くなる作品',cp:'名作の中に、聖書が息づいている',k:'#8e3b52',ic:'bk',
+  li:['文学・絵画・音楽・映画にひそむ聖書の場面','知っている作品が、もっと深く味わえる'],
+  vis:`<div class="cine"><div class="beam"></div><div class="scr">${CN.map(([b,ic,l])=>ic?`<span style="--b:${b}">${IC[ic]}<small>${l}</small></span>`:`<span style="--b:url(img/th/${b}.webp)"></span>`).join('')}</div><div class="cur l"></div><div class="cur r"></div><div class="val"></div><div class="seats"></div></div>`}
+];
+const el=document.getElementById('bnrs');
+el.innerHTML=T.map((b,i)=>{const tg=b.h?'a':'div',at=b.h?`href="${b.h}"`:'aria-disabled="true"',n=String(i+1).padStart(2,'0');
+ return `<${tg} class="bnr${b.h?'':' soon'}${b.st?' hs':''}" ${at} style="--k:${b.k}"><div class="vis" aria-hidden="true">${b.vis}</div>${FRM[b.ic]||''}${b.h?'':'<span class="tag2">準備中</span>'}${b.st?`<div class="stat"><span class="si" aria-hidden="true">${SI[b.st[0]]}</span><span><em>${b.st[4]}</em><b>${b.st[1]?`<small class="pre">${b.st[1]}</small>`:''}${b.st[2]}${b.st[3]?`<small>${b.st[3]}</small>`:''}</b></span></div>`:''}
+ <div class="ct">${b.img?`<div class="crest img" aria-hidden="true"><img src="img/th/${b.img}.webp" alt=""><span class="rl">THEME ${n}</span></div>`:crest(b.k,ico[b.ic],n)}<div><div class="no">THEME ${n}</div><h3>${b.t}</h3><p class="cp">${b.cp}</p>
+ 
+ <ul>${b.li.map(x=>`<li>${x}</li>`).join('')}</ul>${b.h?'<span class="go">ひらく</span>':'<span class="soonb">COMING SOON</span>'}</div></div></${tg}>`}).join('');
+/* 見えたら順に浮かび上がる */
+{const T=document.getElementById('themes');new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){T.classList.add('ld');o.disconnect()}},{rootMargin:'900px'}).observe(T)}
+document.querySelectorAll('video[data-src]').forEach(v=>new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){v.src=v.dataset.src;v.play().catch(()=>{});o.disconnect()}},{rootMargin:'300px'}).observe(v));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+el.querySelectorAll('.bnr').forEach(b=>io.observe(b));
+}
+</script>
+
 
 <script>
 {
 const Z='https://galyea2.github.io/bible-zukan/';
 const ERAS=[
- {tag:'はじまり',t:'天地創造',rg:'宇宙誕生、天地創造',cp:'「光あれ」。138億年の物語は、ここから',c:'#3d4a9e',st:'制作中',im:'genesis'},
- {tag:'Vol.1',t:'旧約聖書',rg:'アダム〜イエス・キリストまで',cp:'神様の約束は、親から子へ受けつがれた',c:'#44843f',href:Z,im:'ot'},
- {tag:'Vol.2',t:'新約聖書',rg:'イエス・キリストの誕生からパウロの手紙まで',cp:'出会った人の人生が、変わっていく',c:'#0f6b73',href:Z+'nt/',im:'nt'},
- {tag:'Vol.3',t:'国教化',rg:'西暦30年ごろ〜380年、ローマ帝国の宗教になるまで',cp:'迫害の中でも、信仰は手わたされた',c:'#c8663b',c2:'#a94f2a',href:Z+'ec/',im:'ec'},
- {tag:'Vol.4',t:'宗教改革',rg:'380年〜1563年、中世の教会から宗教改革まで',cp:'「聖書に立ち返ろう」という声が響く',c:'#7d5ea6',href:Z+'church/',im:'ref'},
+ {tag:'はじまり',t:'天地創造',rg:'宇宙誕生、天地創造',cp:'「光あれ」。138億年の物語は、ここから',c:'#3d4a9e',href:Z+'genesis/',im:'genesis'},
+ {tag:'Vol.1',t:'旧約聖書',rg:'アダム〜イエス・キリストまで',cp:'神様の約束は、親から子へ受けつがれた',c:'#44843f',href:Z,im:'ot',pop:'moses'},
+ {tag:'Vol.2',t:'新約聖書',rg:'イエス・キリストの誕生からパウロの手紙まで',cp:'出会った人の人生が、変わっていく',c:'#0f6b73',href:Z+'nt/',im:'nt',pop:'jesus'},
+ {tag:'Vol.3',t:'国教化',rg:'西暦30年ごろ〜380年、ローマ帝国の宗教になるまで',cp:'迫害の中でも、信仰は手わたされた',c:'#c8663b',c2:'#a94f2a',href:Z+'ec/',im:'ec',pop:'constantine'},
+ {tag:'Vol.4',t:'宗教改革',rg:'380年〜1563年、中世の教会から宗教改革まで',cp:'「聖書に立ち返ろう」という声が響く',c:'#7d5ea6',href:Z+'church/',im:'ref',pop:'luther'},
  {tag:'NEXT',t:'新大陸開拓',rg:'アメリカ誕生の歴史',cp:'Across the ocean, a new chapter begins.',c:'#5d6f86',soon:1,im:'nw'}
 ];
-const THEMES=[['地理で見る聖書','物語の舞台を、地図で歩く'],['世界遺産で見る聖書','石と祈りが、いまも語りかける'],['偉人で見る聖書','聖書に心を動かされた人々'],['引用作品で見る聖書','名作の中に、聖書が息づいている']];
 const eras=document.getElementById('eras');
 eras.innerHTML=ERAS.map(e=>{
  const tg=e.href?'a':'div',at=e.href?`href="${e.href}"`:'aria-disabled="true"';
- const pill=e.href?'<span class="pill">ひらく →</span>':e.st?`<span class="pill wip">${e.st}</span>`:'';
- return `<${tg} class="era${e.soon?' soon':''}" ${at} style="--c:${e.c};${e.c2?'--c2:'+e.c2+';':''}--img:url(img/th/${e.im}.webp)"><span class="ph" aria-hidden="true"></span><span class="bd"><span class="tag">${e.tag}</span><h2>${e.t}</h2><span class="rg">${e.rg}</span><span class="cp">${e.cp}</span></span>${pill}${e.soon?'<span class="stamp" aria-hidden="true">COMING SOON</span>':''}</${tg}>`;
+ const pill=e.href?'<span class="pill">ひらく</span>':e.st?`<span class="pill wip">${e.st}</span>`:'';
+ return `<${tg} class="era${e.soon?' soon':''}" ${at} style="--c:${e.c};${e.c2?'--c2:'+e.c2+';':''}--img:url(img/th/${e.im}.webp)"><span class="ph" aria-hidden="true"></span>${e.pop?`<span class="pop" aria-hidden="true"><img src="img/pop/${e.pop}.webp" alt="" loading="lazy"></span>`:''}<span class="bd"><span class="tag">${e.tag}</span><h2>${e.t}</h2><span class="rg">${e.rg}</span><span class="cp">${e.cp}</span></span>${pill}${e.soon?'<span class="stamp" aria-hidden="true">COMING SOON</span>':''}</${tg}>`;
 }).join('');
-document.getElementById('themes').innerHTML=THEMES.map(([t,c])=>`<div class="scr"><span class="tx"><h3>${t}</h3><p>${c}</p></span><span class="wip">準備中</span></div>`).join('');
 
 /* 画面に合わせて並べる。縦スクロールはなし、看板は横一列 */
 const $=id=>document.getElementById(id);
-const sc=$('sc'),stage=$('stage'),tree=$('tree'),tail=$('tail'),hd=$('hd'),th=$('th'),pv=$('pv'),nx=$('nx');
+const sc=$('sc'),stage=$('stage'),tree=$('tree'),tail=$('tail'),hd=$('hd'),pv=$('pv'),nx=$('nx');
 const fit=()=>{
- const W=innerWidth,H=innerHeight,v=H/1000;
+ const W=innerWidth,H=$('hero').clientHeight,v=H/1000;
  const kH=Math.min(1,v,(W-24)/760);
  hd.style.transform=`translateX(-50%) scale(${kH})`;
  const hdH=10+238*kH;
- const two=W<1100;th.classList.toggle('two',two);
- const tw=two?758:1530,thh=two?362:200,kT=Math.min(1,v,(W-16)/tw);
- th.style.transform=`translateX(-50%) scale(${kT})`;
- const thH=8+thh*kT;
+ const thH=Math.max(64,84*Math.min(1,v));
  const av=H-hdH-thH,hFit=av/425;
  /* 看板の大きさ kb と巨木の大きさ kt は別々に決める（スマホでは巨木を小さめにして、最初の看板が見えるようにする） */
  const kb=Math.min(hFit,1,Math.max(W<700?.92:.8,W/1800));
@@ -143,21 +343,87 @@ const fit=()=>{
  const top=hdH+Math.max(2,(av-425*kb)/2),trunkY=top+336*kb;
  /* 巨木：根っこは画面の左端。幹の中心（設計 516）を看板の枝にそろえる */
  const tW=1600*kt,tH=1067*kt,tT=trunkY-516*kt;
- Object.assign(tree.style,{width:tW+'px',height:tH+'px',top:tT+'px'});
- const x0=300*kt+10,sw=Math.max(W,x0+(5*240+300)*kb);stage.style.width=sw+'px';
- Object.assign(tail.style,{left:(tW-2)+'px',top:tT+'px',height:tH+'px',width:Math.max(0,sw-tW+2)+'px'});
+ /* 根っこの左側：天の御使いの大軍（画像があるときだけ） */
+ const ang=$('ang'),hasA=ang&&ang.naturalWidth;
+ /* 天使たち：根っこより小さく、根っこの左端の上空に浮かべる */
+ const AS=hasA?Math.min(520*kt,H*.5):0,OX=hasA?AS*.42:0;
+ if(hasA)Object.assign(ang.style,{width:AS+'px',height:AS+'px',left:'0px',top:Math.max(hdH*.45,trunkY-AS*1.02)+'px'});
+ Object.assign(tree.style,{width:tW+'px',height:tH+'px',top:tT+'px',left:OX+'px'});
+ const x0=OX+300*kt+10,sw=Math.max(W,x0+(5*240+300)*kb);stage.style.width=sw+'px';
+ Object.assign(tail.style,{left:(OX+tW-2)+'px',top:tT+'px',height:tH+'px',width:Math.max(0,sw-OX-tW+2)+'px'});
  [...eras.children].forEach((el,i)=>{el.style.transform=`translate(${x0+i*240*kb}px,${top}px) scale(${kb})`});
  pv.style.top=nx.style.top=(top+190*kb)+"px";
+ /* はじめは、最初の看板（天地創造）が画面の中央に来るように */
+ if(!fit.done){fit.done=1;sc.scrollLeft=Math.max(0,x0+140*kb-W/2)}
  arrows();
 };
 const arrows=()=>{const m=sc.scrollWidth-sc.clientWidth;pv.classList.toggle('on',sc.scrollLeft>4);nx.classList.toggle('on',sc.scrollLeft<m-4)};
 const step=d=>sc.scrollBy({left:d*innerWidth*.6,behavior:'smooth'});
 pv.addEventListener('click',()=>step(-1));nx.addEventListener('click',()=>step(1));
 sc.addEventListener('scroll',arrows,{passive:true});
-sc.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){sc.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+/* マウスでつかんで横に動かす（縦のホイールはページを下へ） */
+{let dn=null,moved=0;sc.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;dn={x:e.clientX,l:sc.scrollLeft};moved=0});
+addEventListener('pointermove',e=>{if(!dn)return;const d=e.clientX-dn.x;if(Math.abs(d)>4){moved=1;sc.classList.add('drag')}sc.scrollLeft=dn.l-d});
+addEventListener('pointerup',()=>{dn=null;sc.classList.remove('drag')});
+sc.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=0}},true);
+sc.addEventListener('dragstart',e=>e.preventDefault())}
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+{const g=$('ang');if(g&&!g.complete)g.addEventListener('load',()=>{fit.done=0;fit()})}
 fit();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fit,100)});
 }
+</script>
+<style>
+/* 隠れ機能：天使をタップすると、サイトを声で案内してくれる */
+@keyframes angf{50%{transform:translateY(-6px)}}
+.ang:hover{filter:brightness(1.12) drop-shadow(0 0 18px #fff6dd88)}
+#angG{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));translate:-50% 0;z-index:60;width:min(560px,calc(100vw - 24px));display:none;align-items:flex-start;gap:12px;padding:14px 16px 12px 12px;border-radius:18px;background:linear-gradient(160deg,#1a2366f2,#0b1034f5);border:1px solid #f1d48a99;box-shadow:0 14px 40px #000c,0 0 40px #f1d48a33;color:#fff6dd}
+#angG.on{display:flex;animation:angIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes angIn{from{opacity:0;transform:translateY(16px)}}
+#angG .face{width:54px;height:54px;flex:none;border-radius:50%;background:url(img/angels.webp) 22% 70%/360% no-repeat;border:2px solid #f1d48a;box-shadow:0 0 14px #f1d48a66}
+#angG.talk .face{animation:angT 1.2s ease-in-out infinite}
+@keyframes angT{50%{box-shadow:0 0 26px #fff6ddcc}}
+#angG .bd{flex:1;min-width:0}
+#angG .nm{font:600 italic 13px/1 "Cormorant Garamond",serif;letter-spacing:.2em;color:#f1d48a;margin-bottom:6px}
+#angG p{margin:0;font:500 15px/1.75 "Kaisei Opti",serif;min-height:3.5em}
+#angG .ct{display:flex;align-items:center;gap:8px;margin-top:8px}
+@media (max-width:640px){#angG{padding:10px 12px 9px 10px;gap:9px;border-radius:14px}#angG .face{width:40px;height:40px}#angG .nm{font-size:11px;margin-bottom:3px}#angG p{font-size:13.5px;line-height:1.6;min-height:3.2em}#angG .ct{margin-top:5px}#angG button{height:28px;padding:0 10px;font-size:11.5px}}
+#angG .dots{display:flex;gap:4px;flex:1}
+#angG .dots i{width:6px;height:6px;border-radius:50%;background:#f1d48a44}
+#angG .dots i.on{background:#f1d48a}
+#angG button{height:32px;padding:0 12px;border-radius:16px;border:1px solid #f1d48a88;background:#ffffff10;color:#f1dca2;font:700 12.5px "Zen Maru Gothic",sans-serif;cursor:pointer}
+#angG button:hover{background:#ffffff22}
+.angHi{outline:3px solid #f1d48a;outline-offset:4px;box-shadow:0 0 40px #f1d48aaa!important}
+.era.angHi{outline:none;filter:drop-shadow(0 0 18px #fff6dd) drop-shadow(0 0 30px #f1d48a)}
+#bnrs .bnr{scroll-margin-top:14px;transition:opacity .5s,transform .5s,filter .5s,box-shadow .5s}
+#bnrs.angF .bnr{opacity:.28;filter:grayscale(.6) blur(1px)}
+#bnrs.angF .bnr.angHi{opacity:1;filter:none;transform:scale(1.035);z-index:2;box-shadow:0 0 0 3px #f1d48a,0 0 60px #f1d48acc!important;outline:none}
+</style>
+<div id="angG" role="dialog" aria-label="天使の案内" aria-live="polite"><span class="face" aria-hidden="true"></span><div class="bd"><div class="nm">ANGEL GUIDE</div><p id="angT"></p><div class="ct"><span class="dots" id="angD"></span><button id="angP">一時停止</button><button id="angN">次へ</button><button id="angX">閉じる</button></div></div></div>
+<script>
+{const CAP=["こんにちは。わたしは、この巨木を見守る天使です。バイブルドライブを、すこしだけ、ご案内しますね。", "この巨木は、聖書の歴史そのもの。根っこの「天地創造」から、枝の先の「新大陸」まで、時代がひとつにつながっています。", "たとえば「旧約聖書」の看板をひらくと、アブラハムの旅立ちや、海が分かれる出エジプトの場面に会えますよ。", "右の矢印で進むと、イエス・キリストの新約、ローマの国教化、そしてルターの宗教改革へと、物語が続きます。", "下へ進むと「テーマで見る聖書」。同じ聖書を、四つのちがう入口から味わえます。", "まずは「地図で見る聖書」。アブラハムの旅や、パウロの伝道旅行を、地図の上で、声と一緒にたどれます。", "つぎに「世界遺産で見る聖書」。エルサレムやヴァチカンなど、36か所を、写真でめぐります。", "それから「偉人で見る聖書」。モーセやパウロ、ルターたち12人が、円卓に集まって、その生き方を語ってくれます。", "そして「聖書を知ると面白くなる作品」は、ただいま準備中。名画や映画にかくれた聖書の場面を、お楽しみに。", "どこから読んでも、きっと、どこかでつながります。では、よい旅を。"],DUR=[9.72, 12.2, 10.03, 11.96, 8.91, 10.19, 9.51, 11.36, 11.96, 6.77];
+const g=document.getElementById('angG'),t=document.getElementById('angT'),d=document.getElementById('angD'),au=new Audio();let i=-1,tm=0,pz=false;
+d.innerHTML=CAP.map(()=>'<i></i>').join('');
+const hi=el=>{document.querySelectorAll('.angHi').forEach(e=>e.classList.remove('angHi'));const B=document.getElementById('bnrs');B&&B.classList.toggle('angF',!!(el&&el.classList.contains('bnr')));if(el){el.classList.add('angHi');
+ if(el.closest('#themes')){document.getElementById('themes').classList.add('ld');const r=el.getBoundingClientRect(),gh=g.offsetHeight+30,room=innerHeight-gh;
+  const y=scrollY+r.top-(r.height<room?Math.max(10,(room-r.height)/2):10);scrollTo({top:y,behavior:'smooth'})}
+ else el.scrollIntoView({behavior:'smooth',block:'center',inline:'center'})}};
+const bn=k=>document.querySelectorAll('#bnrs .bnr')[k];
+const era=k=>document.querySelectorAll('#eras .era')[k];
+const ACT=[()=>hi(null),
+ ()=>{hi(null);document.getElementById('sc').scrollTo({left:0,behavior:'smooth'})},
+ ()=>hi(era(1)),
+ ()=>{hi(era(3));const n=document.getElementById('nx');n.classList.add('angHi');},
+ ()=>hi(document.querySelector('#themes > header')),
+ ()=>hi(bn(0)),()=>hi(bn(1)),()=>hi(bn(2)),()=>hi(bn(3)),
+ ()=>{hi(null);scrollTo({top:0,behavior:'smooth'})}];
+function show(k){clearTimeout(tm);if(k>=CAP.length)return end();i=k;t.textContent=CAP[k];[...d.children].forEach((e,j)=>e.classList.toggle('on',j<=k));ACT[k]&&ACT[k]();
+ g.classList.add('talk');au.src='audio/angel/a'+String(k).padStart(2,'0')+'.mp3?v=2';au.play().catch(()=>{tm=setTimeout(()=>show(i+1),(DUR[k]||5)*1000+800)});}
+au.onended=()=>{g.classList.remove('talk');if(!pz)tm=setTimeout(()=>show(i+1),700)};
+function end(){clearTimeout(tm);au.pause();document.body.style.paddingBottom='';g.classList.remove('on','talk');hi(null);i=-1}
+document.getElementById('angX').onclick=end;document.getElementById('angN').onclick=()=>{au.pause();show(i+1)};
+document.getElementById('angP').onclick=e=>{pz=!pz;e.target.textContent=pz?'再生':'一時停止';if(pz){au.pause();clearTimeout(tm)}else if(au.src&&!au.ended)au.play();else show(i+1)};
+const a=document.getElementById('ang');if(a)a.addEventListener('click',()=>{pz=false;document.getElementById('angP').textContent='一時停止';g.classList.add('on');document.body.style.paddingBottom='45vh';show(0)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&g.classList.contains('on'))end()});}
 </script>
 </body>
 </html>
