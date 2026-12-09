@@ -14,7 +14,7 @@
 <meta name="description" content="歴史は巨木のように繋がっている。天地創造から宗教改革まで、聖書図鑑の各巻を一本の巨木でつなぐトップページ。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="img/tree.webp" fetchpriority="high"><link rel="preload" as="image" href="img/space.webp"><link rel="preload" as="image" href="img/frame.webp">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Kaisei+Opti:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Kaisei+Opti:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Kaisei+Opti:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap"></noscript>
 <style>
 /* VOICE: 絵本の図鑑の表紙。夜空を見上げるような静けさと、わくわくする入口
    IDEA: 宇宙に浮かぶ一本の巨木。根っこは画面の左端、幹は右へ画面の外まで続き、幹から生えた枝の上に時代の看板が一列に立つ
@@ -27,7 +27,7 @@ html{scroll-behavior:smooth}
 body{margin:0;overflow-x:hidden}
 .hero{position:relative;height:100vh;height:100svh;overflow:hidden}
 body{color:var(--cream);font:17px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;background:#0b1240}
-body::before{content:"";position:fixed;inset:0;background:linear-gradient(#08103a66,#08103a33 40%,#08103a66),url(img/space.webp) center/cover no-repeat}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(#08103a66,#08103a33 40%,#08103a66),url(img/space.webp) center/cover no-repeat,url(data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACwBQCdASogABUAPuVepE2pJSOiMAwBIByJYgCdM1XDUF6ncJusB+olmUY1XBVjLcGSp0Od8pAA/vKk/Mq2AtgG6RBPXe3QvDNZoTStZY+1ABtWIKtIHLmASa5s3n8R7GdLAzfDkrS9iX+N7OMN4vwfRebFFI8U4n4vqS7QHcrUvV8iLvzWuaR3twzgytE8tYTtBqG2U2WDY6JlDjBD6LtdN1TKDmnQAAA=) center/cover no-repeat}
 h1,h2,h3{font-family:"Kaisei Opti","Hiragino Mincho ProN",serif;font-weight:700;word-break:auto-phrase}
 p{word-break:auto-phrase}
 a{color:inherit}
@@ -51,7 +51,7 @@ a{color:inherit}
 <div id="sc" tabindex="0" aria-label="巨木と時代の看板（横にスクロールできます）">
  <div class="stage" id="stage">
   <img class="ang" id="ang" src="img/angels.webp" decoding="async" alt="天使たち（押すとサイトを案内します）" onerror="this.remove()">
- <img class="tree" id="tree" src="img/tree.webp" alt="" width="1536" height="1024" fetchpriority="high">
+ <img class="tree" id="tree" src="img/tree.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async" onload="this.style.background='none'" style="background:url(data:image/webp;base64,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) 0 0/100% 100% no-repeat">
   <div class="tail" id="tail"></div>
 
 <style>
@@ -309,17 +309,24 @@ const T=[
   vis:`<div class="rtcam" aria-hidden="true"><img src="img/th/v_rt2.webp" alt="" loading="lazy" decoding="async"><span class="rtnm"><b></b><i></i></span></div>`},
  {t:'聖書を知ると面白くなる作品',cp:'名作の中に、聖書が息づいている',k:'#8e3b52',ic:'bk',
   li:['文学・絵画・音楽・映画にひそむ聖書の場面','知っている作品が、もっと深く味わえる'],
-  vis:`<div class="cine"><div class="beam"></div><div class="scr">${CN.map(([b,ic,l])=>ic?`<span style="--b:${b}">${IC[ic]}<small>${l}</small></span>`:`<span style="--b:url(img/th/${b}.webp)"></span>`).join('')}</div><div class="cur l"></div><div class="cur r"></div><div class="val"></div><div class="seats"></div></div>`}
+  vis:`<div class="cine"><div class="beam"></div><div class="scr">${CN.map(([b,ic,l])=>ic?`<span style="--b:${b}">${IC[ic]}<small>${l}</small></span>`:`<span data-b="url(img/th/${b}.webp)"></span>`).join('')}</div><div class="cur l"></div><div class="cur r"></div><div class="val"></div><div class="seats"></div></div>`}
 ];
 const el=document.getElementById('bnrs');
 el.innerHTML=T.map((b,i)=>{const tg=b.h?'a':'div',at=b.h?`href="${b.h}"`:'aria-disabled="true"',n=String(i+1).padStart(2,'0');
  return `<${tg} class="bnr${b.h?'':' soon'}${b.st?' hs':''}" ${at} style="--k:${b.k}"><div class="vis" aria-hidden="true">${b.vis}</div>${FRM[b.ic]||''}${b.h?'':'<span class="tag2">準備中</span>'}${b.st?`<div class="stat"><span class="si" aria-hidden="true">${SI[b.st[0]]}</span><span><em>${b.st[4]}</em><b>${b.st[1]?`<small class="pre">${b.st[1]}</small>`:''}${b.st[2]}${b.st[3]?`<small>${b.st[3]}</small>`:''}</b></span></div>`:''}
  <div class="ct">${b.img?`<div class="crest img" aria-hidden="true"><img src="img/th/${b.img}.webp" alt=""><span class="rl">THEME ${n}</span></div>`:crest(b.k,ico[b.ic],n)}<div><div class="no">THEME ${n}</div><h3>${b.t}</h3><p class="cp">${b.cp}</p>
  
- <ul>${b.li.map(x=>`<li>${x}</li>`).join('')}</ul>${b.h?'<span class="go">ひらく</span>':'<span class="soonb">COMING SOON</span>'}</div></div></${tg}>`}).join('');
+ <ul>${b.li.map(x=>`<li>${x}</li>`).join('')}</ul>${b.h?'<span class="go">ひらく</span>':'<span class="soonb">COMING SOON</span>'}</div></div></${tg}>`}).join('').replace(/<img src=/g,'<img data-src=');
 /* 見えたら順に浮かび上がる */
-{const T=document.getElementById('themes');new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){T.classList.add('ld');o.disconnect()}},{rootMargin:'900px'}).observe(T)}
-document.querySelectorAll('video[data-src]').forEach(v=>new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){v.src=v.dataset.src;v.play().catch(()=>{});o.disconnect()}},{rootMargin:'300px'}).observe(v));
+/* 読み込みの順番：1画面目（巨木・看板）を先に。テーマの画像・動画は、近づいた時か、1画面目が読み終わって手が空いた時に */
+{const T=document.getElementById('themes');let on=false;
+ const start=()=>{if(on)return;on=true;T.classList.add('ld');
+  el.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src')});
+  el.querySelectorAll('[data-b]').forEach(s=>s.style.setProperty('--b',s.dataset.b));
+  el.querySelectorAll('video[data-src]').forEach(v=>new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){v.src=v.dataset.src;v.play().catch(()=>{});o.disconnect()}},{threshold:.15}).observe(v));};
+ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){start();o.disconnect()}},{rootMargin:'0px 0px -40px 0px'}).observe(T);
+ const idle=()=>(window.requestIdleCallback||(f=>setTimeout(f,300)))(start,{timeout:2500});
+ if(document.readyState==='complete')setTimeout(idle,1200);else addEventListener('load',()=>setTimeout(idle,1200),{once:true});}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 el.querySelectorAll('.bnr').forEach(b=>io.observe(b));
 }

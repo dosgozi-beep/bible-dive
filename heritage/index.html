@@ -6,7 +6,7 @@
 <title>世界遺産で見る聖書 | バイブルドライブ</title>
 <meta name="description" content="聖書の物語と教会の歴史が刻まれた36の世界遺産を、図鑑のページと世界地図でめぐる。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kaisei+Opti:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Kaisei+Opti:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Opti:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap"></noscript>
 <style>
 /* VOICE: 静かで上質。革装の図鑑を一枚ずつめくる手ざわり
    IDEA: 紺の革表紙に金の箔押し、その中に綴じられた図版ページ。ページの下には、同じ紺の海に描いた世界地図
@@ -425,7 +425,8 @@ $('idxB').onclick=()=>openIdx(true);$('idxX').onclick=()=>openIdx(false);
 $('idxG').onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();openIdx(false);go(+a.dataset.i)}};
 
 /* 写真（なければ章の色の版画風の図版） */
-const photo=s=>s.ph?`<img src="${esc(s.ph.src)}" alt="${esc(s.ja)}の写真" decoding="async" style="object-position:50% ${+s.ph.pos||50}%">`:
+const PS=s=>innerWidth<=900?s.ph.src.replace('img/','img/m/'):s.ph.src;
+const photo=s=>s.ph?`<img src="${esc(PS(s))}" alt="${esc(s.ja)}の写真" decoding="async" style="object-position:50% ${+s.ph.pos||50}%">`:
  `<div class="ph0"><svg viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="hx" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 0v6" stroke="#fff" stroke-opacity=".09" stroke-width="1.2"/></pattern></defs><rect width="400" height="200" fill="url(#hx)"/><path d="M0 150 C80 120 140 160 220 135 S340 110 400 128 V200 H0Z" fill="#000" fill-opacity=".14"/><path d="M0 172 C90 150 170 182 260 160 S360 150 400 158 V200 H0Z" fill="#000" fill-opacity=".14"/></svg><span class="nm">${esc(s.en)}</span><span class="wait">写真は準備中です</span></div>`;
 const orn=`<svg class="orn" viewBox="0 0 110 12" aria-hidden="true"><path d="M0 6h40M70 6h40" stroke="currentColor" stroke-width="1"/><path d="M55 1l5 5-5 5-5-5z" fill="currentColor"/><circle cx="45" cy="6" r="1.6" fill="currentColor"/><circle cx="65" cy="6" r="1.6" fill="currentColor"/></svg>`;
 
@@ -459,7 +460,7 @@ function dtRender(){
  const s=S[cur],c=CH[s.era],p=S[(cur+35)%36],n=S[(cur+1)%36],is=s.issue||{lv:'calm',t:'',src:[]};
  $('dtT').textContent=`No.${pad(s.no)} ${s.ja}`;
  $('dt').style.setProperty('--k',c.k);
- $('dtS').innerHTML=`<figure class="hero" style="margin:0">${s.ph?`<img src="${esc(s.ph.src)}" alt="${esc(s.ja)}の写真" style="object-position:50% ${+s.ph.pos||50}%">`:''}
+ $('dtS').innerHTML=`<figure class="hero" style="margin:0">${s.ph?`<img src="${esc(PS(s))}" alt="${esc(s.ja)}の写真" decoding="async" style="object-position:50% ${+s.ph.pos||50}%">`:''}
    <div class="tt"><span class="no">No.${pad(s.no)}　${esc(c.t)}</span><h2>${esc(s.ja)}</h2><span class="en">${esc(s.en)}</span></div>
    ${s.ph?`<figcaption>写真：${esc(s.ph.by)}／<a href="${esc(s.ph.url)}" target="_blank" rel="noopener">${esc(s.ph.lic)}</a></figcaption>`:''}</figure>
   <div class="lead"><div><p class="cp">${esc(s.catch)}</p><p class="in">${esc(s.intro)}</p></div>
@@ -623,7 +624,7 @@ const GP=(()=>{const A=S.map(s=>[s.xy[0],s.xy[1]]),P=A.map(p=>[...p]),dm=CW*1.18
  return P})();
 // 写真
 const IM=S.map(s=>{if(!s.ph)return null;const im=new Image();im.src=s.ph.th;return im});
-const BIG={};const big=i=>{if(!S[i].ph)return null;if(!BIG[i]){BIG[i]=new Image();BIG[i].src=S[i].ph.src}return BIG[i].complete&&BIG[i].naturalWidth?BIG[i]:null};
+const BIG={};const big=i=>{if(!S[i].ph)return null;if(!BIG[i]){BIG[i]=new Image();BIG[i].src=PS(S[i])}return BIG[i].complete&&BIG[i].naturalWidth?BIG[i]:null};
 // カメラ
 let CAM={x:GP[0][0],y:GP[0][1],d:70,pitch:38,yaw:0},W0=0,H0=0,DPR=1,F=1;
 function lres(){DPR=Math.min(2,devicePixelRatio||1);W0=cv.clientWidth;H0=cv.clientHeight;cv.width=W0*DPR;cv.height=H0*DPR;F=H0/(2*Math.tan(22*Math.PI/180))}

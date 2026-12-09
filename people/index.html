@@ -6,7 +6,7 @@
 <title>偉人で見る聖書 | バイブルドライブ</title>
 <meta name="description" content="アブラハムからザビエルまで。聖書と教会の歴史を動かした12人が、ひとつの円卓に集う。">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Kaisei+Opti:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Kaisei+Opti:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Opti:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap"></noscript>
 <style>
 /* VOICE: ろうそくの灯る大広間。時代をこえた12人が同じテーブルにつき、ひとりずつ物語を語りだす
    IDEA: 円卓のまわりをカメラがめぐり、ひとりに寄るたび、その人の「えっ」と思う一言が大きく浮かぶ
@@ -206,7 +206,12 @@ const P=window.PP,$=id=>document.getElementById(id),esc=s=>String(s).replace(/[&
 const PART={ot:['旧約','#44843f'],nt:['新約','#0f6b73'],ec:['国教化','#c8663b'],ch:['宗教改革','#7d5ea6']};
 const AV=p=>`../map/img/a/${p.av}.webp`;
 /* 画像：上半身のイラスト（img/人物.webp）があればそれを、なければ図鑑の顔アイコンを使う */
-const IMG=P.map(p=>{const o={av:new Image(),full:null};o.av.src=AV(p);const f=new Image();f.onload=()=>{o.full=f};f.src=`img/${p.id}.webp`;return o});
+const IMG=P.map(p=>{const o={av:new Image(),full:null};o.av.src=AV(p);const f=new Image();f.onload=()=>{o.full=f};f.src=`img/t/${p.id}.webp`;return o});
+/* 高画質の絵は、いま映っている人から順に1枚ずつ読み込む（最初の表示を軽くするため） */
+const HQ=new Set();let hqBusy=false;
+function hqLoad(i){i=(i+P.length)%P.length;if(HQ.has(i))return;HQ.add(i);const f=new Image();f.decoding='async';f.onload=()=>{IMG[i].full=f;hqBusy=false;hqNext()};f.onerror=()=>{hqBusy=false;hqNext()};hqBusy=true;f.src=`img/${P[i].id}.webp`}
+function hqNext(){if(hqBusy)return;const c=typeof cur==='number'?cur:0;for(const d of [0,1,-1,2,-2,3,-3,4,-4,5,-5,6]){const i=(c+d+P.length*2)%P.length;if(!HQ.has(i)){hqLoad(i);return}}}
+addEventListener('load',()=>setTimeout(hqNext,150),{once:true});
 let BG=null;{const b=new Image();b.onload=()=>{BG=b};b.src='img/hall.webp'}
 
 /* ── 声の紹介：人物ごとのナレーション */
@@ -302,7 +307,7 @@ function focusT(i){const a=ANG[i],[x,z]=SEAT[i];const yaw=a+Math.PI;
  return {tx:x+rx*side,ty:MOB?.32:.36,tz:z+rz*side,yaw,d:3.1,pit:MOB?20:16,fov:MOB?34:27}}
 const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
 function wrap(a){while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a}
-function goTo(i,instant){if(VO.id&&VO.id!==P[(i+N)%N].id){VO.au.pause();VO.id=null}cur=(i+N)%N;from={...CAM};to=focusT(cur);to.yaw=from.yaw+wrap(to.yaw-from.yaw);ph='fly';pt0=performance.now();card();parts();if(instant){CAM={...to};ph='dwell'}}
+function goTo(i,instant){if(VO.id&&VO.id!==P[(i+N)%N].id){VO.au.pause();VO.id=null}cur=(i+N)%N;if(!HQ.has(cur)){hqBusy=false;hqLoad(cur)}from={...CAM};to=focusT(cur);to.yaw=from.yaw+wrap(to.yaw-from.yaw);ph='fly';pt0=performance.now();card();parts();if(instant){CAM={...to};ph='dwell'}}
 function tick(now){const dt=now-pt0;
  if(ph=='intro'){CAM.yaw+=.0016*16;if(dt>3200){$('intro').classList.add('hide');goTo(0)}}
  else if(ph=='fly'){const dur=2600,t=Math.min(1,dt/dur),e=ease(t);for(const k of ['tx','ty','tz','yaw','pit','fov'])CAM[k]=from[k]+(to[k]-from[k])*e;
@@ -336,7 +341,7 @@ function detail(id){const i=P.findIndex(p=>p.id===id);if(i<0)return close();cons
  d.innerHTML=`<div class="dbar"><a class="pill gd" href="#"><svg class="i"><use href="#i-back"/></svg>円卓へ戻る</a><span class="t">偉人で見る聖書 ／ ${esc(p.ja)}</span><span class="sp" style="flex:1"></span>
  <a class="ib" href="#p/${pv.id}" aria-label="前の人：${esc(pv.ja)}"><svg class="i"><use href="#i-prev"/></svg></a><a class="ib" href="#p/${nx.id}" aria-label="次の人：${esc(nx.ja)}"><svg class="i"><use href="#i-next"/></svg></a></div>
  <article class="pg">
-  <div class="hero"><div class="por">${IMG[i].full?`<img class="full" src="img/${p.id}.webp" alt="${esc(p.ja)}のイラスト">`:`<img class="av" src="${AV(p)}" alt="${esc(p.ja)}のイラスト">`}<div class="nm">${esc(p.en)}</div></div>
+  <div class="hero"><div class="por">${IMG[i].full?`<img class="full" src="img/${p.id}.webp" decoding="async" style="background:url(img/t/${p.id}.webp) 50% 20%/cover" alt="${esc(p.ja)}のイラスト">`:`<img class="av" src="${AV(p)}" alt="${esc(p.ja)}のイラスト">`}<div class="nm">${esc(p.en)}</div></div>
   <div><span class="chip">${nm}</span><span class="no">No.${pad(i+1)}</span><h2>${esc(p.ja)}</h2><div class="en">${esc(p.en)}</div><div class="yr"><b>${esc(p.role)}</b>・${esc(p.yr)}</div><p class="cp">${esc(p.catch)}</p><button class="vo${VO.id===p.id&&!VO.au.paused?' on':''}" data-vo="${p.id}"><i></i>声で紹介を聞く</button></div></div>
   <p class="lead">${esc(p.ep)}</p>
   <div class="two">
