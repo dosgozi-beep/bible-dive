@@ -35,13 +35,13 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;op
 .ly{position:absolute;will-change:transform;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 #ti{left:50%;top:9vh;width:min(94vw,1500px);transform:translateX(-50%);z-index:1}
 #ti img{width:100%;height:auto;display:block;opacity:0;transform:translateY(24px);transition:opacity 1.2s,transform 1.4s cubic-bezier(.2,.7,.2,1)}
-#pp{left:50%;bottom:-1vh;height:min(70vh,54vw);aspect-ratio:1500/961;transform:translateX(-50%);z-index:5}
+#pp{left:50%;bottom:-1vh;height:min(70vh,54vw);aspect-ratio:1514/993;transform:translateX(-50%);z-index:5}
 #pp img{height:100%;width:100%;display:block;opacity:0;transform:translateY(40px);transition:opacity 1.2s .25s,transform 1.5s .25s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 18px 22px #4a3a1a22)}
 .go #ti img,.go #pp img{opacity:1;transform:none}
 
 /* 散らばるアイコン */
-.ic{position:absolute;width:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);z-index:var(--z,3);opacity:0;transform:scale(.6) rotate(var(--r));transition:opacity .8s,transform 1s cubic-bezier(.3,1.5,.5,1)}
-.ic img{width:100%;display:block;animation:fl var(--d) ease-in-out infinite alternate;animation-delay:var(--dl)}
+.ic{position:absolute;width:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);z-index:0;opacity:0;transform:scale(.6) rotate(var(--r));transition:opacity .8s,transform 1s cubic-bezier(.3,1.5,.5,1)}
+.ic img{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 10px #3a2a1030);animation:fl var(--d) ease-in-out infinite alternate;animation-delay:var(--dl)}
 .go .ic{opacity:1;transform:scale(1) rotate(var(--r))}
 @keyframes fl{from{transform:translate(0,0) rotate(-3deg)}to{transform:translate(var(--mx),var(--my)) rotate(4deg)}}
 
@@ -69,28 +69,45 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;op
 <main id="st" aria-label="ド図鑑ラボ">
  <h1 class="ly" id="ti" data-k="8"><img src="img/title.webp" alt="ド図鑑ラボ" width="1502" height="348"></h1>
  <div id="ics"></div>
- <div class="ly" id="pp" data-k="18"><img src="img/people.webp" alt="それぞれのファッションに合った図鑑を持つ5人" width="1500" height="961"></div>
+ <div class="ly" id="pp" data-k="18"><img src="img/people.webp" alt="アンティークの図鑑で顔を隠して立つ5人" width="1514" height="993"></div>
 </main>
 <p id="cp"><img src="img/catch.webp" alt="興味を、ぜんぶ図鑑に。" width="782" height="94"></p>
 <div id="lg"><img src="img/logo.webp" alt="ド図鑑ラボ ロゴ" width="535" height="494"></div>
 
 <script>
-/* アイコンの配置：[名前, 左%, 上%, 大きさvw, 角度, 前後(z), PC専用] */
-const ICS=[
- ['space',6,24,7,-10,3],['history',29.5,27,4.6,8,3,1],['art',43,24,4.8,10,3,1],['music',57.5,26,5,-6,3,1],['arch',71.5,24,5,4,3,1],['bible',92,25,7,-4,3],
- ['plant',6,60,8,6,6],['bird',29.5,64,4.2,-8,6,1],['words',43,76,4,-6,6,1],['food',57.5,72,4,-10,6,1],['science',71.5,63,4.2,6,6,1],['map',92,58,6.2,10,6]
-];
-const ICM={space:[14,23,17],history:[40,25,12],bible:[64,25,14],music:[88,22,14],plant:[9,57,15],map:[91,63,14]};
+/* アイコン：文字・人物・ロゴにかぶらない場所へ、ランダムに散らす（文字より奥） */
+const IC='space history plant bird art music arch bible map food science words sea mineral insect weather photo film math time'.split(' ');
 const mob=matchMedia('(max-aspect-ratio:4/5)').matches,box=document.getElementById('ics');
-ICS.forEach(([n,x,y,s,r,z,pc],i)=>{
- let X=x,Y=y,S=s;
- if(mob){if(!ICM[n]){if(pc)return}else{[X,Y,S]=ICM[n]}}
- const d=document.createElement('div');d.className='ic ly'+(pc?' pc':'');d.dataset.k=String(10+z*3);
- d.style.cssText=`left:${X}%;top:${Y}%;--s:${S}vw;--r:${r}deg;--z:${z};--d:${5+i%4*1.3}s;--dl:${-i*.7}s;--mx:${(i%2?1:-1)*(6+i%3*3)}px;--my:${-8-i%4*3}px;transition-delay:${.5+i*.07}s`;
- d.innerHTML=`<img src="img/ic/${n}.webp" alt="" loading="eager" decoding="async">`;
- if(mob)d.style.setProperty('--s',S+'vw');
- box.appendChild(d);
-});
+const els=IC.map((n,i)=>{const d=document.createElement('div');d.className='ic ly';d.dataset.k=String(6+i%5*3);
+ d.style.cssText=`--d:${5+i%4*1.3}s;--dl:${-i*.7}s;--mx:${(i%2?1:-1)*(5+i%3*3)}px;--my:${-6-i%4*3}px;transition-delay:${.5+i*.06}s`;
+ d.innerHTML=`<img src="img/ic2/${n}.webp" alt="" width="240" height="240" decoding="async">`;box.appendChild(d);return d});
+function mask(img,w){const c=document.createElement('canvas');c.width=w;c.height=Math.round(w*img.naturalHeight/img.naturalWidth);const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);return{w:c.width,h:c.height,d:x.getImageData(0,0,c.width,c.height).data}}
+let MT,MP;
+function hit(m,r,x,y){if(!m||x<r.left||x>r.right||y<r.top||y>r.bottom)return false;const u=Math.floor((x-r.left)/r.width*m.w),v=Math.floor((y-r.top)/r.height*m.h);return m.d[(Math.min(v,m.h-1)*m.w+Math.min(u,m.w-1))*4+3]>30}
+function layout(){
+ const W=innerWidth,H=innerHeight,ti=document.getElementById('ti').getBoundingClientRect(),pp=document.querySelector('#pp').getBoundingClientRect();
+ const ppr=mob?{left:0,right:W,top:pp.top,bottom:H,width:W,height:H-pp.top}:pp;
+ const bad=[document.getElementById('cp'),document.getElementById('lg')].map(e=>e.getBoundingClientRect());
+ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const put=[];const N=mob?12:20;
+ els.forEach((el,i)=>{el.style.display='none';if(i>=N)return;
+  for(let t=0;t<900;t++){
+   const s=(mob?.12+rnd()*.05:.042+rnd()*.026)*W*(t>450?.8:1),R=s/2,x=R+6+rnd()*(W-2*R-12),y=R+6+rnd()*(H-2*R-12);
+   if(put.some(p=>Math.hypot(p[0]-x,p[1]-y)<(p[2]+R)*1.16+(mob?4:W*.01)))continue;
+   if(bad.some(b=>x+R>b.left-10&&x-R<b.right+10&&y+R>b.top-10&&y-R<b.bottom+10))continue;
+   let tt=0,pc=0,n=0;
+   for(let a=0;a<9;a++)for(let b=0;b<9;b++){const px=x-R*1.12+a*R*.28,py=y-R*1.12+b*R*.28;n++;
+    if(hit(MT,ti,px,py))tt++;
+    if(mob?(py>ppr.top-8):hit(MP,pp,px,py))pc++}
+   if(tt>0)continue;            /* 文字には一切かぶせない */
+   if(pc>n*(mob?0:.2))continue; /* 人物にはほとんど隠れない場所 */
+   put.push([x,y,R]);el.style.display='';el.style.left=x+'px';el.style.top=y+'px';el.style.setProperty('--s',s+'px');el.style.setProperty('--r',((rnd()-.5)*24).toFixed(1)+'deg');break}
+ });
+}
+function prep(){const t=document.querySelector('#ti img'),p=document.querySelector('#pp img');
+ if(!(t.complete&&p.complete&&t.naturalWidth&&p.naturalWidth))return setTimeout(prep,80);
+ MT=mask(t,360);MP=mask(p,300);layout();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,150)})}
+prep();
 
 /* ローディング：画像の読み込み具合を％で */
 (()=>{const ims=[...document.images],ld=document.getElementById('ld'),w=ld.querySelector('.w'),n=ld.querySelector('.n');let done=0;const tot=ims.length;
