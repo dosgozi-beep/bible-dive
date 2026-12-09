@@ -34,22 +34,32 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;op
 #st{position:fixed;inset:0;overflow:hidden}
 .ly{position:absolute;will-change:transform;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 #ti{left:50%;top:9vh;width:min(94vw,1500px);transform:translateX(-50%);z-index:1}
-#ti img{width:100%;height:auto;display:block;opacity:0;transform:translateY(24px);transition:opacity 1.2s,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+#ti .tw{position:relative;display:block;opacity:0;transform:translateY(24px);transition:opacity 1.2s,transform 1.4s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(calc(var(--ex)*6) calc(var(--ey)*9) 16px rgba(70,50,20,.28))}
+#ti img{width:100%;height:auto;display:block}
+#ti .face{position:relative}
+#ti .exs img{position:absolute;left:0;top:0;transform:translate(calc(var(--ex)*var(--i)),calc(var(--ey)*var(--i)))}
+#ti .bv,#ti .sh{position:absolute;inset:0;-webkit-mask:url(img/title.webp) 0 0/100% 100% no-repeat;mask:url(img/title.webp) 0 0/100% 100% no-repeat;pointer-events:none}
+#ti .bv{background:linear-gradient(180deg,rgba(255,246,226,.16),rgba(255,246,226,0) 38%,rgba(0,0,0,0) 70%,rgba(0,0,0,.22))}
+#ti .sh{background:linear-gradient(105deg,transparent 42%,rgba(255,238,205,.34) 50%,transparent 58%) no-repeat;background-size:260% 100%;animation:shine 9s ease-in-out 2s infinite}
+@keyframes shine{0%{background-position:130% 0}45%,100%{background-position:-30% 0}}
+:root{--ex:0px;--ey:1.1px;--ix:0px;--iy:1.1px}
 #pp{left:50%;bottom:-1vh;height:min(70vh,54vw);aspect-ratio:1514/993;transform:translateX(-50%);z-index:5}
 #pp img{height:100%;width:100%;display:block;opacity:0;transform:translateY(40px);transition:opacity 1.2s .25s,transform 1.5s .25s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 18px 22px #4a3a1a22)}
-.go #ti img,.go #pp img{opacity:1;transform:none}
+.go #ti .tw,.go #pp img{opacity:1;transform:none}
 
 /* 散らばるアイコン */
 .ic{position:absolute;width:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);z-index:0;opacity:0;transform:scale(.6) rotate(var(--r));transition:opacity .8s,transform 1s cubic-bezier(.3,1.5,.5,1)}
-.ic img{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 10px #3a2a1030);animation:fl var(--d) ease-in-out infinite alternate;animation-delay:var(--dl)}
+.ic .ib{position:relative;display:block;animation:fl var(--d) ease-in-out infinite alternate;animation-delay:var(--dl)}
+.ic img{width:100%;height:auto;display:block;filter:drop-shadow(var(--ix) var(--iy) 0 #9a7a34) drop-shadow(var(--ix) var(--iy) 0 #7a5c24) drop-shadow(var(--ix) var(--iy) 0 #5e461a) drop-shadow(calc(var(--ix)*4) calc(var(--iy)*6) 9px #3a2a1040);animation:fl var(--d) ease-in-out infinite alternate;animation-delay:var(--dl)}
 .go .ic{opacity:1;transform:scale(1) rotate(var(--r))}
-@keyframes fl{from{transform:translate(0,0) rotate(-3deg)}to{transform:translate(var(--mx),var(--my)) rotate(4deg)}}
+@keyframes fl{from{transform:perspective(700px) translate(0,0) rotateY(-16deg) rotateX(6deg) rotate(-3deg)}to{transform:perspective(700px) translate(var(--mx),var(--my)) rotateY(16deg) rotateX(-4deg) rotate(4deg)}}
 
 /* 左下・右下 */
 #cp{position:fixed;left:clamp(18px,3vw,44px);bottom:clamp(18px,3.4vh,40px);width:min(19vw,330px);z-index:20;opacity:0;transition:opacity 1.2s 1s}
 #cp img{width:100%;height:auto;display:block}
-#lg{position:fixed;right:clamp(16px,2.6vw,40px);bottom:clamp(14px,2.8vh,34px);width:clamp(84px,8vw,124px);z-index:20;opacity:0;transition:opacity 1.2s 1.1s}
-#lg img{width:100%;height:auto;display:block}
+#lg{position:fixed;right:clamp(16px,2.6vw,40px);bottom:clamp(14px,2.8vh,34px);width:clamp(96px,9vw,140px);z-index:20;opacity:0;transition:opacity 1.2s 1.1s}
+#lg img{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 12px #2a201040)}
+#lg .lsh{position:absolute;inset:0;-webkit-mask:url(img/logo.webp?v=2) 0 0/100% 100% no-repeat;mask:url(img/logo.webp?v=2) 0 0/100% 100% no-repeat;background:linear-gradient(115deg,transparent 40%,rgba(255,250,225,.6) 50%,transparent 60%) no-repeat;background-size:300% 100%;animation:shine 6s ease-in-out 3s infinite;pointer-events:none}
 .go #cp,.go #lg{opacity:1}
 
 /* スマホ（縦長） */
@@ -58,7 +68,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;op
  #pp{height:50svh;bottom:13svh;animation:pan 18s ease-in-out infinite alternate}
  @keyframes pan{from{transform:translateX(-30%)}to{transform:translateX(-70%)}}
  #cp{width:64vw;bottom:calc(env(safe-area-inset-bottom) + 4.5svh)}
- #lg{width:62px;bottom:calc(env(safe-area-inset-bottom) + 3svh)}
+ #lg{width:78px;bottom:calc(env(safe-area-inset-bottom) + 3svh)}
 }
 @media (prefers-reduced-motion:reduce){.ic img,#pp{animation:none!important}.ly{transition:none}}
 </style>
@@ -67,20 +77,22 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;op
 <div id="ld" aria-hidden="true"><div class="w">ド図鑑ラボ<b>ド図鑑ラボ</b><span class="n">0%</span></div></div>
 
 <main id="st" aria-label="ド図鑑ラボ">
- <h1 class="ly" id="ti" data-k="8"><img src="img/title.webp" alt="ド図鑑ラボ" width="1502" height="348"></h1>
+ <h1 class="ly" id="ti" data-k="8"><span class="tw"><span class="exs" aria-hidden="true"></span><img class="face" src="img/title.webp" alt="ド図鑑ラボ" width="1502" height="348"><span class="bv" aria-hidden="true"></span><span class="sh" aria-hidden="true"></span></span></h1>
  <div id="ics"></div>
  <div class="ly" id="pp" data-k="18"><img src="img/people.webp?v=2" alt="アンティークの図鑑で顔を隠して立つ5人" width="1514" height="993"></div>
 </main>
 <p id="cp"><img src="img/catch.webp" alt="興味を、ぜんぶ図鑑に。" width="782" height="94"></p>
-<div id="lg"><img src="img/logo.webp" alt="ド図鑑ラボ ロゴ" width="535" height="494"></div>
+<div id="lg"><img src="img/logo.webp?v=2" alt="ド図鑑ラボ ロゴ" width="1251" height="1041"><span class="lsh" aria-hidden="true"></span></div>
 
 <script>
+/* 背景文字の厚み（同じ形を少しずつずらして重ねる） */
+(()=>{const ex=document.querySelector('#ti .exs');let h='';for(let i=12;i>=1;i--)h+=`<img src="img/${i>7?'title_deep':'title_side'}.webp" alt="" style="--i:${i}">`;ex.innerHTML=h})();
 /* アイコン：文字・人物・ロゴにかぶらない場所へ、ランダムに散らす（文字より奥） */
 const IC='space history plant bird art music arch bible map food science words sea mineral insect weather photo film math time'.split(' ');
 const mob=matchMedia('(max-aspect-ratio:4/5)').matches,box=document.getElementById('ics');
 const els=IC.map((n,i)=>{const d=document.createElement('div');d.className='ic ly';d.dataset.k=String(6+i%5*3);
  d.style.cssText=`--d:${5+i%4*1.3}s;--dl:${-i*.7}s;--mx:${(i%2?1:-1)*(5+i%3*3)}px;--my:${-6-i%4*3}px;transition-delay:${.5+i*.06}s`;
- d.innerHTML=`<img src="img/ic2/${n}.webp" alt="" width="240" height="240" decoding="async">`;box.appendChild(d);return d});
+ d.innerHTML=`<span class="ib"><img src="img/ic2/${n}.webp" alt="" width="240" height="240" decoding="async"><span class="gl" style="--m:url(img/ic2/${n}.webp);--sd:${8+i%5}s;--sdl:${1+i*.45}s"></span></span>`;box.appendChild(d);return d});
 function mask(img,w){const c=document.createElement('canvas');c.width=w;c.height=Math.round(w*img.naturalHeight/img.naturalWidth);const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);return{w:c.width,h:c.height,d:x.getImageData(0,0,c.width,c.height).data}}
 let MT,MP;
 function hit(m,r,x,y){if(!m||x<r.left||x>r.right||y<r.top||y>r.bottom)return false;const u=Math.floor((x-r.left)/r.width*m.w),v=Math.floor((y-r.top)/r.height*m.h);return m.d[(Math.min(v,m.h-1)*m.w+Math.min(u,m.w-1))*4+3]>30}
@@ -97,14 +109,14 @@ function layout(){
    if(bad.some(b=>x+R>b.left-10&&x-R<b.right+10&&y+R>b.top-10&&y-R<b.bottom+10))continue;
    let tt=0,pc=0,n=0;
    for(let a=0;a<9;a++)for(let b=0;b<9;b++){const px=x-R*1.12+a*R*.28,py=y-R*1.12+b*R*.28;n++;
-    if(hit(MT,ti,px,py))tt++;
+    const Q=R*1.12+16,qx=x-Q+a*Q/4,qy=y-Q+b*Q/4;if(hit(MT,ti,qx,qy)||hit(MT,ti,qx,qy+18))tt++;
     if(mob?(py>ppr.top-8):hit(MP,pp,px,py))pc++}
    if(tt>0)continue;            /* 文字には一切かぶせない */
    if(pc>n*(mob?0:.2))continue; /* 人物にはほとんど隠れない場所 */
    put.push([x,y,R]);el.style.display='';el.style.left=x+'px';el.style.top=y+'px';el.style.setProperty('--s',s+'px');el.style.setProperty('--r',((rnd()-.5)*24).toFixed(1)+'deg');break}
  });
 }
-function prep(){const t=document.querySelector('#ti img'),p=document.querySelector('#pp img');
+function prep(){const t=document.querySelector('#ti .face'),p=document.querySelector('#pp img');
  if(!(t.complete&&p.complete&&t.naturalWidth&&p.naturalWidth))return setTimeout(prep,80);
  MT=mask(t,360);MP=mask(p,300);layout();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,150)})}
 prep();
@@ -116,11 +128,22 @@ prep();
  ims.forEach(i=>{if(i.complete)done++;else{i.addEventListener('load',()=>{done++;up()},{once:true});i.addEventListener('error',()=>{done++;up()},{once:true})}});
  up();setTimeout(fin,6000);})();
 
-/* マウスに合わせて、奥行きのある小さな揺れ（パソコン） */
-if(!mob&&matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
- const L=[...document.querySelectorAll('.ly')];let raf=0,mx=0,my=0;
- addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(!raf)raf=requestAnimationFrame(()=>{raf=0;
-  L.forEach(el=>{const k=+el.dataset.k||10;const base=(el.id==='ti'||el.id==='pp')?'translateX(-50%) ':'';el.style.transform=base+`translate(${-mx*k}px,${-my*k*.6}px)`+(el.classList.contains('ic')?' rotate(var(--r))':'')})})});
+/* 3D：マウス（パソコン）や時間（スマホ）に合わせて、文字とアイコンが立体的に傾く */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const R=document.documentElement,L=[...document.querySelectorAll('.ly')],fine=!mob&&matchMedia('(pointer:fine)').matches;
+ let tx=0,ty=0,cx=0,cy=0,on=false,f=1;const fz=()=>{f=Math.min(1.2,document.getElementById('ti').offsetWidth/1350)};fz();addEventListener('resize',fz);
+ if(fine)addEventListener('mousemove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+ setTimeout(()=>{on=true;L.forEach(el=>el.style.transition='none')},2600);
+ const loop=t=>{
+  if(!fine){tx=Math.sin(t/3200)*.38;ty=Math.sin(t/4100)*.22}
+  cx+=(tx-cx)*.07;cy+=(ty-cy)*.07;
+  R.style.setProperty('--ex',(-cx*2.2*f).toFixed(2)+'px');R.style.setProperty('--ey',((1.1-cy*1.6)*f).toFixed(2)+'px');R.style.setProperty('--ix',(-cx*2.2).toFixed(2)+'px');R.style.setProperty('--iy',(1.1-cy*1.6).toFixed(2)+'px');
+  if(on)L.forEach(el=>{const k=+el.dataset.k||10;
+   if(el.id==='ti')el.style.transform=`translateX(-50%) perspective(1600px) translate(${-cx*k}px,${-cy*k*.6}px) rotateY(${cx*7}deg) rotateX(${-cy*5}deg)`;
+   else if(el.id==='pp'){if(fine)el.style.transform=`translateX(-50%) translate(${-cx*k}px,${-cy*k*.6}px)`}
+   else el.style.transform=`perspective(800px) translate(${-cx*k}px,${-cy*k*.6}px) rotateY(${cx*28}deg) rotateX(${-cy*20}deg) rotate(var(--r))`});
+  requestAnimationFrame(loop)};
+ requestAnimationFrame(loop);
 }
 </script>
 </body>
