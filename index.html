@@ -153,7 +153,7 @@ a.bnr:hover .vis>img{transform:scale(1.05)}
 @keyframes kb{from{object-position:30% 40%;scale:1}to{object-position:70% 60%;scale:1.08}}
 /* 偉人：円卓をドローンで見下ろし、一人ずつ近づくカメラワーク */
 .bnr .vis>.rtcam{position:absolute;inset:0 0 0 auto;width:66%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#0000,#000 20%);mask-image:linear-gradient(90deg,#0000,#000 20%)}
-.rtcam{background:#070d30}.rtcam img{-webkit-mask-image:linear-gradient(90deg,#0000,#000 4%,#000 96%,#0000);mask-image:linear-gradient(90deg,#0000,#000 4%,#000 96%,#0000);position:absolute;left:0;top:0;width:100px;height:100px;max-width:none;transform-origin:0 0;image-rendering:auto;backface-visibility:hidden;transition:transform 2.6s cubic-bezier(.45,.05,.25,1);will-change:transform;animation:none!important}
+.rtcam{background:#070d30}.rtcam img{-webkit-mask-image:linear-gradient(90deg,#0000,#000 4%,#000 96%,#0000),linear-gradient(#0000,#000 4%,#000 96%,#0000);mask-image:linear-gradient(90deg,#0000,#000 4%,#000 96%,#0000),linear-gradient(#0000,#000 4%,#000 96%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect;position:absolute;left:0;top:0;width:100px;height:100px;max-width:none;transform-origin:0 0;image-rendering:auto;backface-visibility:hidden;transition:transform 2.6s cubic-bezier(.45,.05,.25,1);will-change:transform;animation:none!important}
 .rtnm{position:absolute;right:18px;top:12%;display:flex;flex-direction:column;align-items:flex-end;gap:2px;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s;pointer-events:none}
 .rtnm.on{opacity:1;transform:none}
 .rtnm b{font:700 clamp(15px,1.6vw,19px)/1.2 "Shippori Mincho B1",serif;color:#fff;letter-spacing:.08em;padding:5px 12px;border-radius:6px;background:#0a1230cc;border:1px solid #c8a96b;box-shadow:0 4px 14px #0008}
@@ -445,11 +445,11 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&g.classList.contains('on'))e
 /* ---- 偉人の円卓：カメラワーク ---- */
 (()=>{
  const P=[["アブラハム","信仰の父",.493,.109],["モーセ","律法を受けた預言者",.669,.134],["ダビデ","イスラエルの王",.83,.191],["イエス・キリスト","救い主",.907,.304],["ペテロ","十二弟子の筆頭",.888,.49],["パウロ","異邦人への使徒",.76,.598],["コンスタンティヌス","キリスト教を公認した皇帝",.081,.46],["アタナシオス","正統信仰の守り手",.559,.69],["アウグスティヌス","西方教会の父",.31,.677],["ルター","宗教改革",.096,.334],["カルヴァン","改革派の神学者",.18,.22],["ザビエル","日本に福音を伝えた宣教師",.306,.141]];
- const ZM=()=>innerWidth<=900?3.6:3.3;
+ const ZM=()=>innerWidth<=900?2.5:2.3;
  let cam,img,nm,i=-1,t=null,vis=false,started=false,hd=0;
  const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
  function place(fx,fy,z){const W=cam.clientWidth,H=cam.clientHeight,B=Math.max(W,H);img.style.width=img.style.height=B+"px";
-  const mb=innerWidth<=900,ax=z>1?(mb?.66:.64):.5,ay=z>1?(mb?.56:.44):.46;let tx=W*ax-fx*B*z,ty=H*ay-fy*B*z;const ox=z>1?W*.45:0;tx=Math.min(ox,Math.max(W-B*z-ox*.3,tx));ty=Math.min(0,Math.max(H-B*z,ty));img.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;}
+  const mb=innerWidth<=900,ax=z>1?(mb?.66:.64):.5,ay=z>1?(mb?.56:.44):.46;let tx=W*ax-fx*B*z,ty=H*ay-fy*B*z;const ox=z>1?W*.45:0;const oy=z>1?H*.3:0;tx=Math.min(ox,Math.max(W-B*z-ox*.3,tx));ty=Math.min(oy,Math.max(H-B*z,ty));img.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;}
  function step(){if(!vis){t=null;return}
   i=(i+1)%(P.length+1);nm.classList.remove("on");
   if(i===P.length){place(.5,.45,1);t=setTimeout(step,3800);return}
