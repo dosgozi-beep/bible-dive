@@ -68,11 +68,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;op
 
 /* スマホ（縦長） */
 @media (max-aspect-ratio:4/5){
- #ti{top:calc(env(safe-area-inset-top) + 6svh);width:92vw}
- #pp{height:50svh;bottom:13svh;animation:pan 18s ease-in-out infinite alternate}
- @keyframes pan{from{transform:translateX(-30%)}to{transform:translateX(-70%)}}
- #cp{width:64vw;bottom:calc(env(safe-area-inset-bottom) + 4.5svh)}
- #lg{width:78px;bottom:calc(env(safe-area-inset-bottom) + 3svh)}
+ /* スマホ：パソコンと同じく、5人全員が背景の文字の手前に並ぶ構図 */
+ #pp{height:auto;width:min(104vw,64svh);bottom:calc(env(safe-area-inset-bottom) + 19svh)}
+ #ti{top:auto;width:94vw;bottom:calc(env(safe-area-inset-bottom) + 19svh + min(104vw,64svh)*.656 - 7.5vw)}
+ #cp{width:62vw;bottom:calc(env(safe-area-inset-bottom) + 4.5svh)}
+ #lg{width:84px;bottom:calc(env(safe-area-inset-bottom) + 3svh)}
 }
 @media (prefers-reduced-motion:reduce){.ic img,#pp{animation:none!important}.ly{transition:none}}
 </style>
@@ -105,18 +105,18 @@ function layout(){
  const ppr=mob?{left:0,right:W,top:pp.top,bottom:H,width:W,height:H-pp.top}:pp;
  const bad=[document.getElementById('cp'),document.getElementById('lg')].map(e=>e.getBoundingClientRect());
  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
- const put=[];const N=mob?12:20;
+ const put=[];const N=mob?15:20;
  els.forEach((el,i)=>{el.style.display='none';if(i>=N)return;
   for(let t=0;t<900;t++){
-   const s=(mob?.12+rnd()*.05:.042+rnd()*.026)*W*(t>450?.8:1),R=s/2,x=R+6+rnd()*(W-2*R-12),y=R+6+rnd()*(H-2*R-12);
+   const s=(mob?.105+rnd()*.05:.042+rnd()*.026)*W*(t>450?.8:1),R=s/2,x=R+6+rnd()*(W-2*R-12),y=R+6+rnd()*(H-2*R-12);
    if(put.some(p=>Math.hypot(p[0]-x,p[1]-y)<(p[2]+R)*1.16+(mob?4:W*.01)))continue;
    if(bad.some(b=>x+R>b.left-10&&x-R<b.right+10&&y+R>b.top-10&&y-R<b.bottom+10))continue;
    let tt=0,pc=0,n=0;
    for(let a=0;a<9;a++)for(let b=0;b<9;b++){const px=x-R*1.12+a*R*.28,py=y-R*1.12+b*R*.28;n++;
     const Q=R*1.12+16,qx=x-Q+a*Q/4,qy=y-Q+b*Q/4;if(hit(MT,ti,qx,qy)||hit(MT,ti,qx,qy+18))tt++;
-    if(mob?(py>ppr.top-8):hit(MP,pp,px,py))pc++}
+    if(hit(MP,pp,px,py))pc++}
    if(tt>0)continue;            /* 文字には一切かぶせない */
-   if(pc>n*(mob?0:.2))continue; /* 人物にはほとんど隠れない場所 */
+   if(pc>n*.2)continue; /* 人物にはほとんど隠れない場所 */
    put.push([x,y,R]);el.style.display='';el.style.left=x+'px';el.style.top=y+'px';el.style.setProperty('--s',s+'px');el.style.setProperty('--r',((rnd()-.5)*24).toFixed(1)+'deg');break}
  });
 }
