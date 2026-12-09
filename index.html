@@ -492,5 +492,26 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&g.classList.contains('on'))e
  if(!init()){const mo=new MutationObserver(()=>{if(init())mo.disconnect()});mo.observe(document.body,{childList:true,subtree:true})}
 })();
 </script>
+<footer class="org">
+<style>
+.org{position:relative;z-index:60;padding:56px 20px calc(48px + env(safe-area-inset-bottom));background:linear-gradient(#0b1240,#070c2c);border-top:1px solid rgba(241,212,138,.18)}
+.org .in{max-width:880px;margin:0 auto;display:flex;gap:28px;align-items:center;background:#f4eedf;color:#2b2a22;border-radius:22px;padding:26px 30px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.org .lg{flex:0 0 132px}.org .lg img{width:100%;height:auto;display:block}
+.org small{display:block;font-size:12px;letter-spacing:.18em;color:#6b6a4a;margin-bottom:4px}
+.org h2{margin:0 0 8px;font:700 22px/1.4 "Zen Maru Gothic",sans-serif}
+.org p{margin:0 0 14px;font-size:14.5px;line-height:1.85;color:#45433a}
+.org a.mo{display:inline-flex;align-items:center;gap:8px;background:#4e5a2e;color:#f4eedf;text-decoration:none;font-weight:700;font-size:14px;padding:10px 20px;border-radius:99px;transition:transform .2s,background .2s}
+.org a.mo:hover{background:#3c4622;transform:translateY(-2px)}
+.org .cr{text-align:center;margin:26px 0 0;font-size:12px;color:rgba(251,243,220,.5)}
+@media (max-width:640px){.org .in{flex-direction:column;text-align:center;padding:24px 20px;gap:14px}.org .lg{flex-basis:auto;width:118px}.org p{text-align:left}}
+</style>
+<div class="in">
+<div class="lg"><img src="img/lab_logo.webp" width="267" height="247" alt="ド図鑑ラボ" loading="lazy" decoding="async"></div>
+<div class="tx"><small>運営団体</small><h2>ド図鑑ラボ</h2>
+<p>「興味を持ったもの何でも図鑑に」をテーマに、これまで難しくて手が出なかった世界を、図鑑のようにわかりやすく可視化する団体です。早稲田大学のOB・OGが集まって立ち上げました。</p>
+<a class="mo" href="https://dosgozi-beep.github.io/bible-drive/lab/" target="_blank" rel="noopener">詳しく見る <span aria-hidden="true">→</span></a></div>
+</div>
+<p class="cr">© ド図鑑ラボ ／ BIBLE DRIVE</p>
+</footer>
 </body>
 </html>
