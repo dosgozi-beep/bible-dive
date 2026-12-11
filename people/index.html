@@ -27,6 +27,23 @@ svg.i.f{fill:currentColor;stroke:none}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .en{font-family:"Cormorant Garamond","Times New Roman",serif;font-style:italic;font-weight:500}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 動画（YouTube） */
+.yt{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:99px;border:1px solid #f1d48a99;background:#c0392bdd;color:#fff;font-weight:700;font-size:13.5px;cursor:pointer;box-shadow:0 4px 14px #0006}
+.yt:hover{background:#d84332}.yt svg{width:14px;height:14px;fill:currentColor}
+.vid .yf{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:10px;overflow:hidden;cursor:pointer;background:#0b1230 center/cover;box-shadow:0 10px 30px #0004}
+.vid .yf img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.vid .yf:hover img{transform:scale(1.03)}
+.vid .yf .pb{position:absolute;left:50%;top:50%;width:78px;height:54px;margin:-27px 0 0 -39px;border-radius:14px;background:#c0392b;display:grid;place-items:center;box-shadow:0 6px 20px #0008;transition:transform .2s}
+.vid .yf:hover .pb{transform:scale(1.08)}.vid .yf .pb svg{width:24px;height:24px;fill:#fff;margin-left:3px}
+.vid .yf .ttl{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;color:#fff;font-weight:700;font-size:15px;text-align:left;background:linear-gradient(transparent,#000c)}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;display:block}
+.vid p.vn{margin:8px 2px 0;font-size:13px;opacity:.75}
+#ytm{position:fixed;inset:0;z-index:90;background:#000d;display:none;place-items:center;padding:18px}
+#ytm.on{display:grid}#ytm .bx{width:min(960px,100%)}
+#ytm iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;display:block;background:#000}
+#ytm .tp{display:flex;justify-content:space-between;align-items:center;color:#fff6dd;margin-bottom:10px;font-weight:700}
+#ytm button{background:none;border:1px solid #fff6;color:#fff;border-radius:99px;padding:6px 14px;cursor:pointer;font-size:13px}
 </style>
 </head>
 <body>
@@ -319,7 +336,7 @@ function card(){const p=P[cur],[nm,col]=PART[p.part],el=$('fc');el.style.setProp
  el.innerHTML=`<div class="meta"><b>No.${pad(cur+1)}</b><span class="ch">${nm}</span><span>${esc(p.yr)}</span></div>
  <h2>${esc(p.ja)}<span class="ro">${esc(p.role)}</span></h2><div class="en">${esc(p.en)}</div>
  <p class="cp">${esc(p.catch)}</p><p class="ep">${esc(p.ep)}</p>
- <div class="act"><a class="pill gd go" href="#p/${p.id}">この人を詳しく見る<svg class="i"><use href="#i-next"/></svg></a><button class="vo${VO.id===p.id&&!VO.au.paused?' on':''}" data-vo="${p.id}"><i></i>声で聞く</button>
+ <div class="act"><a class="pill gd go" href="#p/${p.id}">この人を詳しく見る<svg class="i"><use href="#i-next"/></svg></a><button class="vo${VO.id===p.id&&!VO.au.paused?' on':''}" data-vo="${p.id}"><i></i>声で聞く</button>${YT[p.id]?`<button class="yt" data-ytm="${p.id}"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>動画で見る</button>`:''}
  <div class="ctl"><button id="cPv" aria-label="前の人"><svg class="i"><use href="#i-prev"/></svg></button><button id="cPl" aria-label="${paused?'再生':'一時停止'}"><svg class="i f"><use href="#i-${paused?'play':'pause'}"/></svg></button><button id="cNx" aria-label="次の人"><svg class="i"><use href="#i-next"/></svg></button></div></div>`;
  el.classList.add('hide');requestAnimationFrame(()=>setTimeout(()=>el.classList.remove('hide'),ph=='fly'?900:50));
  $('cPv').onclick=()=>goTo(cur-1);$('cNx').onclick=()=>goTo(cur+1);$('cPl').onclick=()=>{paused=!paused;pt0=performance.now();card()}}
@@ -335,6 +352,17 @@ addEventListener('resize',()=>{res();if(cur>=0&&ph=='dwell')CAM={...focusT(cur),
 $('ixG').innerHTML=Object.entries(PART).map(([k,[n,c]])=>`<div class="ixc" style="--k:${c}"><h3>${n}</h3>${P.filter(p=>p.part==k).map(p=>`<a href="#p/${p.id}"><img src="${AV(p)}" alt=""><span><b>${esc(p.ja)}</b><small>${esc(p.yr)}</small></span></a>`).join('')}</div>`).join('');
 const ix=o=>$('ix').classList.toggle('on',o);$('ixB').onclick=()=>ix(true);$('ixX').onclick=()=>ix(false);$('ixG').addEventListener('click',e=>{if(e.target.closest('a'))ix(false)});
 
+
+/* ── 動画（YouTube） */
+const YT={david:{id:'nTdL6V_3Zjg',t:'ダビデ ― 羊飼いから王へ',d:'羊飼いの少年が、巨人ゴリアテに立ち向かい、イスラエルの王になるまでを映像でたどります。'}};
+const ytSrc=id=>`https://www.youtube-nocookie.com/embed/${YT[id].id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+document.addEventListener('click',e=>{
+ const f=e.target.closest('[data-yt]');if(f){const id=f.dataset.yt;try{VO.au.pause()}catch(_){};f.outerHTML=`<iframe src="${ytSrc(id)}" title="${YT[id].t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;return}
+ const m=e.target.closest('[data-ytm]');if(m){const id=m.dataset.ytm,b=$('ytm');try{VO.au.pause()}catch(_){};paused=true;
+  b.querySelector('.tp span').textContent=YT[id].t;b.querySelector('.fr').innerHTML=`<iframe src="${ytSrc(id)}" title="${YT[id].t}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;b.classList.add('on');card();return}
+ if(e.target.closest('#ytm .x')||e.target.id==='ytm'){const b=$('ytm');b.classList.remove('on');b.querySelector('.fr').innerHTML=''}
+});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('ytm').classList.contains('on')){$('ytm').classList.remove('on');$('ytm').querySelector('.fr').innerHTML=''}});
 /* ── 詳細ページ */
 function detail(id){const i=P.findIndex(p=>p.id===id);if(i<0)return close();const p=P[i],[nm,col]=PART[p.part],d=$('dt'),pv=P[(i+N-1)%N],nx=P[(i+1)%N];
  d.style.setProperty('--k',col);
@@ -344,6 +372,7 @@ function detail(id){const i=P.findIndex(p=>p.id===id);if(i<0)return close();cons
   <div class="hero"><div class="por">${IMG[i].full?`<img class="full" src="img/${p.id}.webp" decoding="async" style="background:url(img/t/${p.id}.webp) 50% 20%/cover" alt="${esc(p.ja)}のイラスト">`:`<img class="av" src="${AV(p)}" alt="${esc(p.ja)}のイラスト">`}<div class="nm">${esc(p.en)}</div></div>
   <div><span class="chip">${nm}</span><span class="no">No.${pad(i+1)}</span><h2>${esc(p.ja)}</h2><div class="en">${esc(p.en)}</div><div class="yr"><b>${esc(p.role)}</b>・${esc(p.yr)}</div><p class="cp">${esc(p.catch)}</p><button class="vo${VO.id===p.id&&!VO.au.paused?' on':''}" data-vo="${p.id}"><i></i>声で紹介を聞く</button></div></div>
   <p class="lead">${esc(p.ep)}</p>
+  ${YT[p.id]?`<section class="sec vid" id="video"><h3>動画で見る</h3><button class="yf" style="background-image:url(img/${p.id}.webp);background-position:50% 25%" data-yt="${p.id}" aria-label="動画「${esc(YT[p.id].t)}」を再生"><img src="https://i.ytimg.com/vi/${YT[p.id].id}/maxresdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pb"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="ttl">${esc(YT[p.id].t)}</span></button><p class="vn">${esc(YT[p.id].d)}</p></section>`:''}
   <div class="two">
    <section class="sec"><h3>生涯をたどる</h3><ol class="tl">${p.life.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ol></section>
    <section class="sec"><h3>${p.vt?'聖書のことば':'この人のことば'}</h3>
@@ -366,5 +395,6 @@ if(matchMedia('(prefers-reduced-motion:reduce)').matches){paused=true;DW=1e12}
 route();
 }
 </script>
+<div id="ytm" role="dialog" aria-modal="true" aria-label="動画"><div class="bx"><div class="tp"><span></span><button class="x">閉じる ✕</button></div><div class="fr"></div></div></div>
 </body>
 </html>

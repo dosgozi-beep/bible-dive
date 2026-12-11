@@ -17,7 +17,7 @@
 <style>
 :root{--paper:#efe8d6;--ink:#1d1b16;--olive:#3f4a24}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--paper);color:var(--ink);overflow:hidden}
+html,body{background:var(--paper);color:var(--ink);overflow-x:hidden}
 body{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;-webkit-font-smoothing:antialiased}
 /* 紙の質感 */
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.22;mix-blend-mode:multiply;
@@ -75,6 +75,49 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;op
  #lg{width:84px;bottom:calc(env(safe-area-inset-bottom) + 3svh)}
 }
 @media (prefers-reduced-motion:reduce){.ic img,#pp{animation:none!important}.ly{transition:none}}
+
+/* ───── 次の図鑑：投票 ───── */
+.hs{height:100vh;height:100svh;position:relative;pointer-events:none}
+.scr{position:fixed;left:50%;bottom:clamp(14px,3vh,30px);transform:translateX(-50%);z-index:21;font:600 10px/1 "Cormorant Garamond",serif;letter-spacing:.42em;color:#3b3527;text-align:center;opacity:0;transition:opacity .8s 2.2s;pointer-events:none}
+.go .scr{opacity:.85}.scr i{display:block;width:1px;height:34px;margin:8px auto 0;background:linear-gradient(#3b3527,transparent);animation:sd 2.2s ease-in-out infinite}
+@keyframes sd{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+body.dn .scr,body.dn #cp,body.dn #lg{opacity:0!important;pointer-events:none;transition:opacity .4s}
+#nx{position:relative;z-index:30;color:#efe4c8;background:radial-gradient(120% 70% at 50% 0%,#1d1a14 0%,#0a0908 60%,#050504 100%);padding:clamp(70px,12vh,130px) clamp(18px,5vw,72px) 70px;box-shadow:0 -30px 60px #0007;overflow:hidden}
+#nx::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");pointer-events:none}
+#nx .hd{position:relative;text-align:center;max-width:860px;margin:0 auto clamp(40px,7vh,70px)}
+#nx .lb{font:600 12px/1 "Cormorant Garamond",serif;letter-spacing:.5em;color:#c8a85a;display:inline-flex;align-items:center;gap:14px}
+#nx .lb::before,#nx .lb::after{content:"";width:44px;height:1px;background:linear-gradient(90deg,transparent,#c8a85a)}#nx .lb::after{transform:scaleX(-1)}
+#nx h2 span{display:inline-block}
+#nx h2{margin:18px 0 16px;font-weight:700;font-size:clamp(30px,5.2vw,64px);line-height:1.25;letter-spacing:.06em;background:linear-gradient(180deg,#f7e7b4 0%,#d4b05c 45%,#8a6a2a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #2a2010)}
+#nx .hd p{margin:0;font-size:clamp(13.5px,1.5vw,16px);line-height:2;color:#cbbf9f}
+#nx .hd .tt{margin-top:14px;font-size:12.5px;letter-spacing:.12em;color:#9b8c66}
+.cds{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(14px,2vw,28px);max-width:1320px;margin:0 auto}
+.cd{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 16px 20px;border-radius:14px;background:linear-gradient(180deg,#ffffff08,#ffffff02);border:1px solid #c8a85a33;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s,background .4s;opacity:0;transform:translateY(40px)}
+.cd.in{opacity:1;transform:none;transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1),border-color .4s,background .4s}
+.cd:hover{border-color:#c8a85a99;background:linear-gradient(180deg,#c8a85a14,#ffffff03)}
+.cd .no{font:600 13px/1 "Cormorant Garamond",serif;letter-spacing:.3em;color:#c8a85a;margin-bottom:12px}
+.cd .bk{perspective:900px;width:min(100%,190px);margin-bottom:16px}
+.cd .bk img{display:block;width:100%;height:auto;transform:rotateY(-14deg) rotateX(4deg);transition:transform .6s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(10px 16px 18px #000c)}
+.cd:hover .bk img{transform:rotateY(0) rotateX(0) translateY(-6px) scale(1.04)}
+.cd h3{margin:0 0 8px;font-size:clamp(18px,1.7vw,22px);letter-spacing:.08em;color:#f3e6c2}
+.cd p{margin:0 0 16px;font-size:13px;line-height:1.8;color:#b9ad8e;flex:1}
+.vb{position:relative;width:100%;padding:12px 10px;border-radius:99px;border:1px solid #d4b05c;background:linear-gradient(180deg,#e6c879,#b08a3a);color:#1a140a;font:700 14px/1 "Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.12em;cursor:pointer;box-shadow:0 6px 18px #0008,inset 0 1px 0 #fff6;transition:transform .2s,filter .2s}
+.vb:hover{transform:translateY(-2px);filter:brightness(1.08)}.vb:disabled{cursor:default;transform:none}
+.voted .vb{background:transparent;color:#c8a85a;box-shadow:none;border-color:#c8a85a55}
+.cd.mine .vb{background:#c8a85a22;color:#f3e6c2;border-color:#d4b05c}
+.rs{width:100%;margin-top:14px;display:none}.voted .rs{display:block}
+.rs .bar{height:6px;border-radius:9px;background:#ffffff14;overflow:hidden}
+.rs .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6a2a,#e6c879);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.rs .nm{display:flex;justify-content:space-between;margin-top:7px;font-size:12.5px;color:#cbbf9f}.rs .nm b{color:#f3e6c2;font-size:15px}
+.cd .top{position:absolute;top:-13px;left:50%;transform:translateX(-50%);padding:5px 12px;border-radius:99px;background:linear-gradient(180deg,#f3d98a,#b08a3a);color:#1a140a;font-size:11.5px;font-weight:700;letter-spacing:.14em;white-space:nowrap;display:none;box-shadow:0 4px 12px #0008}
+.voted .cd.lead .top{display:block}.voted .cd.lead{border-color:#d4b05c}
+.ms{position:relative;text-align:center;margin:34px auto 0;min-height:1.6em;font-size:14px;color:#e6c879;letter-spacing:.06em}
+.nf{position:relative;max-width:1320px;margin:clamp(60px,10vh,100px) auto 0;padding-top:26px;border-top:1px solid #c8a85a33;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#9b8c66}
+.nf a{color:#e6c879;text-decoration:none;border-bottom:1px solid #e6c87955}.nf img{height:44px;width:auto;vertical-align:middle;margin-right:10px}
+@media (max-width:980px){.cds{grid-template-columns:repeat(2,1fr)}.cd:last-child{grid-column:1/-1;max-width:calc(50% - 10px);justify-self:center;width:100%}}
+@media (max-width:560px){.cds{grid-template-columns:1fr;gap:16px}.cd:last-child{max-width:none}
+ .cd{display:grid;grid-template-columns:96px 1fr;grid-template-areas:"bk no" "bk h" "bk p" "vb vb" "rs rs";column-gap:16px;text-align:left;align-items:start;padding:18px 16px}
+ .cd .no{grid-area:no;margin:0 0 6px}.cd .bk{grid-area:bk;margin:0}.cd h3{grid-area:h;margin-bottom:4px}.cd p{grid-area:p;margin-bottom:14px}.cd .vb{grid-area:vb}.cd .rs{grid-area:rs}}
 </style>
 </head>
 <body>
@@ -86,6 +129,15 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;op
  <div class="ly" id="pp" data-k="18"><img src="img/people.webp?v=2" alt="アンティークの図鑑で顔を隠して立つ5人" width="1514" height="993"></div>
 </main>
 <p id="cp"><img src="img/catch.webp" alt="興味を、ぜんぶ図鑑に。" width="782" height="94"></p>
+<div class="hs" aria-hidden="true"></div>
+<div class="scr" aria-hidden="true">SCROLL<i></i></div>
+<section id="nx" aria-labelledby="nxh">
+ <div class="hd"><div class="lb">NEXT ZUKAN</div><h2 id="nxh"><span>次に図鑑になるのは、</span><span>どれだ。</span></h2>
+  <p>あなたの一票で、ド図鑑ラボが次につくる図鑑が決まります。<br>いちばん多く票を集めた候補を、次の図鑑にします。</p><p class="tt" id="tt"></p></div>
+ <div class="cds" id="cds"></div>
+ <p class="ms" id="ms" role="status" aria-live="polite"></p>
+ <div class="nf"><span><img src="img/logo_s.webp" alt="" width="320" height="266">© ド図鑑ラボ</span><span>いま公開中の図鑑：<a href="../">バイブルドライブ →</a></span></div>
+</section>
 <div id="lg"><img src="img/logo.webp?v=2" alt="ド図鑑ラボ ロゴ" width="1251" height="1041"><span class="lsh" aria-hidden="true"></span></div>
 
 <script>
@@ -122,7 +174,7 @@ function layout(){
 }
 function prep(){const t=document.querySelector('#ti .face'),p=document.querySelector('#pp img');
  if(!(t.complete&&p.complete&&t.naturalWidth&&p.naturalWidth))return setTimeout(prep,80);
- MT=mask(t,360);MP=mask(p,300);layout();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(layout,150)})}
+ MT=mask(t,360);MP=mask(p,300);layout();let rt,lw=innerWidth,lh=innerHeight;addEventListener('resize',()=>{if(innerWidth===lw&&Math.abs(innerHeight-lh)<140)return;lw=innerWidth;lh=innerHeight;clearTimeout(rt);rt=setTimeout(layout,150)})}
 prep();
 
 /* ローディング：画像の読み込み具合を％で */
@@ -168,6 +220,42 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   requestAnimationFrame(loop)};
  requestAnimationFrame(loop);
 }
+
+/* ───── 次の図鑑：投票（集計は Supabase） ───── */
+(()=>{
+ const SB_URL='https://odzweyyxqhzfebmkvixu.supabase.co';
+ const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9kendleXl4cWh6ZmVibWt2aXh1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQxODA3NjAsImV4cCI6MjA4OTc1Njc2MH0._erQEii-l0tLMKvPPCaTBkCfCZpObT_oV76ISxL950Q';
+ const C=[
+  ['myth','神話の図鑑','ゼウスもオーディンもアマテラスも。世界の神さまを、ひとつの地図に。'],
+  ['money','お金の図鑑','貝がらからビットコインまで。お金のしくみを、まるごと見える化。'],
+  ['cosmos','宇宙の図鑑','ブラックホールの中はどうなってる？ 138億年を、ひと目で。'],
+  ['philo','哲学の図鑑','ソクラテスから現代まで。答えのない問いを、図でたどる。'],
+  ['ai','AIの図鑑','AIはどうやって考えている？ その中身を、やさしく解剖する。']];
+ const KEY='dzl-vote-v1',H={'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'};
+ const box=document.getElementById('cds'),ms=document.getElementById('ms'),tt=document.getElementById('tt'),sec=document.getElementById('nx');
+ let mine=null;try{mine=localStorage.getItem(KEY)}catch(_){}
+ box.innerHTML=C.map(([id,n,d],i)=>`<article class="cd" data-id="${id}" style="transition-delay:${i*.09}s"><span class="top">いま1位</span><div class="no">No.0${i+1}</div><div class="bk"><img src="img/nx/${id}.webp" alt="${n}の表紙" width="400" height="600" loading="lazy" decoding="async"></div><h3>${n}</h3><p>${d}</p><button class="vb" type="button">この図鑑に一票</button><div class="rs"><div class="bar"><i></i></div><div class="nm"><span class="pc">0%</span><b class="ct">0票</b></div></div></article>`).join('');
+ const cards=[...box.children];
+ const show=v=>{const tot=C.reduce((a,[id])=>a+(v[id]||0),0),mx=Math.max(...C.map(([id])=>v[id]||0));
+  tt.textContent=tot?`現在の投票数　${tot.toLocaleString()}票`:'';
+  cards.forEach(c=>{const n=v[c.dataset.id]||0,p=tot?Math.round(n/tot*100):0;c.querySelector('.pc').textContent=p+'%';c.querySelector('.ct').textContent=n.toLocaleString()+'票';
+   c.querySelector('.bar i').style.width=p+'%';c.classList.toggle('lead',mx>0&&n===mx);c.classList.toggle('mine',c.dataset.id===mine)})};
+ const local=()=>{const v={};if(mine)v[mine]=1;return v};
+ let V=null;
+ const load=()=>fetch(SB_URL+'/rest/v1/zukan_votes?select=id,votes',{headers:H}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(a=>{V={};a.forEach(r=>V[r.id]=r.votes);return V});
+ const done=()=>{sec.classList.add('voted');cards.forEach(c=>{const b=c.querySelector('.vb');b.disabled=true;b.textContent=c.dataset.id===mine?'あなたが投票した図鑑':'投票済み'})};
+ if(mine){done();load().then(show).catch(()=>show(local()))}else load().then(v=>{tt.textContent=Object.values(v).reduce((a,b)=>a+b,0)?`現在の投票数　${Object.values(v).reduce((a,b)=>a+b,0).toLocaleString()}票`:''}).catch(()=>{});
+ box.addEventListener('click',e=>{const b=e.target.closest('.vb');if(!b||mine)return;const c=b.closest('.cd'),id=c.dataset.id;
+  mine=id;try{localStorage.setItem(KEY,id)}catch(_){};done();ms.textContent='投票を受け付けました。ありがとうございます！';
+  fetch(SB_URL+'/rest/v1/rpc/zukan_vote',{method:'POST',headers:H,body:JSON.stringify({cid:id})}).then(r=>r.ok?r.json():Promise.reject(r.status))
+   .then(a=>{const v={};a.forEach(r=>v[r.id]=r.votes);show(v)})
+   .catch(()=>{show(local());ms.textContent='投票を受け付けました。集計の表示は準備中です。'})});
+ /* 表示アニメーション */
+ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ cards.forEach(c=>io.observe(c));
+ /* スクロールしたら左下・右下・SCROLL を隠す */
+ const dn=()=>document.body.classList.toggle('dn',scrollY>innerHeight*.25);addEventListener('scroll',dn,{passive:true});dn();
+})();
 </script>
 </body>
 </html>
