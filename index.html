@@ -66,6 +66,8 @@ h2{font-family:var(--round);font-size:clamp(24px,3.2vw,34px);text-align:center;l
 .player .pl::after{content:"";border-left:26px solid var(--gold2);border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:7px}
 .player .dur{position:absolute;right:12px;top:10px;background:rgba(0,0,0,.7);padding:2px 10px;border-radius:6px;font-size:13px}
 .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player .soon{position:absolute;left:50%;top:10px;transform:translateX(-50%);white-space:nowrap;background:#e8364a;color:#fff;font-weight:800;font-size:13px;letter-spacing:.04em;border-radius:6px;padding:4px 10px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.soonbtn{display:inline-flex;margin:28px 0 0 8px;padding:13px 22px;border-radius:999px;border:1.5px dashed rgba(245,198,74,.7);color:var(--gold2);font:800 14px var(--round);opacity:.85}
 .info .no{font-family:var(--round);color:var(--gold);letter-spacing:.2em;font-weight:800}
 .info h3{font-family:var(--round);font-size:clamp(22px,2.4vw,30px);line-height:1.4;margin:4px 0 12px;word-break:keep-all;overflow-wrap:anywhere}
 .info p{color:var(--muted);font-size:15px}
@@ -134,7 +136,7 @@ footer img{width:90px;margin:0 auto 12px}
       <img class="emb" src="bd_logo.webp" alt="BIBLE DIVE バイブルダイブ" width="640" height="640">
       <h1>聖書の世界に、ダイブしよう。</h1>
       <p>ゲームや会話で、聖書の物語をたのしく深掘りする番組です。</p>
-      <a class="btn" href="#ep">▶ 第1回を見る</a>
+      <a class="btn" href="#ep">▶ 第1回の予告を見る</a>
     </div>
   </div>
   <div class="scroll">SCROLL</div>
@@ -154,8 +156,8 @@ footer img{width:90px;margin:0 auto 12px}
         <h3>ダビデの世界を歩いてみた</h3>
         <p>ゲーム「ダビデの世界」を作ったYamaと、いっしょに歩くラック。3000年前のベツレヘムで羊を集め、兄さんたちにパンを届け、いよいよ巨人ゴリアテと決戦！…のはずが、まさかの結末に!?</p>
         <div class="tags"><span>サムエル記上 16〜17章</span><span>ダビデとゴリアテ</span><span>ゲーム実況</span></div>
-        <button class="btn" id="main">▶ 予告を見る</button>
-        <p class="note" id="note">本編（15分）はYouTubeで公開予定です。いまは予告を見られます。</p>
+        <button class="btn" id="main">▶ 予告を見る（1:33）</button><span class="soonbtn" id="soonb">本編はYouTubeで近日公開</span>
+        <p class="note" id="note">本編（15分）は、YouTubeで公開したらこのページで見られるようになります。いまは予告をどうぞ。</p>
       </div>
     </div>
     <div class="ch off reveal" id="ch">
@@ -244,11 +246,12 @@ $('#x').onclick=closePV;modal.onclick=e=>{if(e.target===modal)closePV()};
 addEventListener('keydown',e=>{if(e.key==='Escape')closePV()});
 function playYT(t=0){$('#play').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${YT}?autoplay=1&rel=0&playsinline=1&start=${t|0}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="バイブルダイブ #01"></iframe>`}
 if(YT){
-  $('#dur').textContent='15:14';$('#main').textContent='▶ 本編を見る';$('#note').textContent='チャプターを押すと、その場面から再生します。';
+  $('#dur').textContent='15:14';$('#main').textContent='▶ 本編を見る';$('#soonb').remove();$('#note').textContent='チャプターを押すと、その場面から再生します。';
   $('#ch').classList.remove('off');
   $('#play').onclick=()=>playYT(0);$('#main').onclick=()=>{playYT(0);$('#play').scrollIntoView({behavior:'smooth',block:'center'})};
   document.querySelectorAll('#ch button').forEach(b=>b.onclick=()=>{playYT(+b.dataset.t);$('#play').scrollIntoView({behavior:'smooth',block:'center'})});
 }else{
+  const so=document.createElement('span');so.className='soon';so.textContent='本編はYouTubeで近日公開';$('#play').appendChild(so);
   $('#play').onclick=openPV;$('#main').onclick=openPV;
   $('#play').onkeydown=e=>{if(e.key==='Enter')openPV()};
 }
