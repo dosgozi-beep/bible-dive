@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>バイブルダイブ BIBLE DIVE ｜ 聖書の世界に、ダイブしよう。</title>
+<meta name="description" content="ゲームや会話で、聖書の物語をたのしく深掘りする番組「バイブルダイブ」。第1回は、ゲーム「ダビデの世界」を作った本人と歩きました。">
+<meta property="og:title" content="バイブルダイブ BIBLE DIVE">
+<meta property="og:description" content="聖書の世界に、ダイブしよう。ゲームや会話で聖書の物語をたのしく深掘りする番組です。">
+<meta property="og:image" content="img/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071a3d;--deep:#04102a;--sea:#0d3b78;--aqua:#7fd8ff;--gold:#f5c64a;--gold2:#ffe38a;--ink:#eaf4ff;--muted:#a9c3e6;--yama:#ff8a2a;--rack:#3fa3ff;--round:"M PLUS Rounded 1c",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Zen Kaku Gothic New",sans-serif;color:var(--ink);background:var(--deep);line-height:1.8;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{width:min(1120px,92%);margin:0 auto}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:10px 4%;background:rgba(4,16,42,.72);backdrop-filter:blur(10px);border-bottom:1px solid rgba(127,216,255,.15)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--round);font-weight:800;letter-spacing:.06em}
+.brand img{width:40px;height:40px}
+.brand small{display:block;font-size:10px;color:var(--gold);letter-spacing:.3em;line-height:1}
+nav{display:flex;gap:22px;font-size:14px;font-weight:700}
+nav a{text-decoration:none;opacity:.85}
+nav a:hover{opacity:1;color:var(--gold2)}
+@media(max-width:720px){nav{gap:12px;font-size:12px}.brand span{display:none}}
+/* sea background */
+.sea{position:relative;overflow:hidden;background:
+ radial-gradient(ellipse 70% 50% at 50% 0%,rgba(127,216,255,.28),transparent 70%),
+ linear-gradient(180deg,#123f80 0%,#0a2a5e 35%,#061a40 75%,#04102a 100%)}
+.rays{position:absolute;inset:0;pointer-events:none;background:repeating-conic-gradient(from 180deg at 50% -10%,rgba(255,255,255,.06) 0 4deg,transparent 4deg 11deg);mask:linear-gradient(#000,transparent 80%);-webkit-mask:linear-gradient(#000,transparent 80%);animation:sway 9s ease-in-out infinite alternate}
+@keyframes sway{to{transform:rotate(2.5deg) scale(1.05)}}
+.bubbles{position:absolute;inset:0;pointer-events:none}
+.bubbles i{position:absolute;bottom:-30px;border:1.5px solid rgba(190,235,255,.55);border-radius:50%;animation:rise linear infinite}
+@keyframes rise{to{transform:translate(var(--dx),-115vh);opacity:0}}
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:110px 0 70px}
+.hero .emb{width:min(440px,74vw);margin:0 auto;filter:drop-shadow(0 18px 40px rgba(0,0,0,.55));animation:dive 1.2s cubic-bezier(.2,1.4,.4,1) both,float 6s ease-in-out 1.2s infinite}
+@keyframes dive{from{transform:translateY(-60vh) scale(.6);opacity:0}}
+@keyframes float{50%{transform:translateY(-10px)}}
+.hero h1{font-family:var(--round);font-size:clamp(21px,4.4vw,46px);font-weight:800;letter-spacing:.08em;margin-top:22px;text-shadow:0 4px 18px rgba(0,0,0,.5)}
+.hero p{color:var(--muted);margin-top:8px;font-size:clamp(14px,1.6vw,17px)}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:14px 30px;border-radius:999px;border:0;cursor:pointer;font:800 16px var(--round);color:#2a1700;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 8px 24px rgba(245,198,74,.35);text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid rgba(127,216,255,.6);box-shadow:none}
+.scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;color:var(--muted);animation:float 2.4s ease-in-out infinite}
+/* sections */
+section{padding:90px 0;position:relative}
+.label{font-family:var(--round);font-size:12px;letter-spacing:.35em;color:var(--gold);text-align:center}
+h2{font-family:var(--round);font-size:clamp(24px,3.2vw,34px);text-align:center;letter-spacing:.06em;margin:6px 0 40px}
+.dark{background:linear-gradient(180deg,#04102a,#061a40)}
+/* episode */
+.ep{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center}
+@media(max-width:860px){.ep{grid-template-columns:1fr}}
+.player{position:relative;border-radius:18px;overflow:hidden;border:2px solid rgba(245,198,74,.7);box-shadow:0 20px 50px rgba(0,0,0,.5);cursor:pointer;aspect-ratio:16/9;background:#000}
+.player img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.player:hover img{transform:scale(1.03)}
+.player .pl{position:absolute;left:50%;top:44%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(7,26,61,.75);border:3px solid var(--gold);display:grid;place-items:center;transition:transform .2s}
+.player:hover .pl{transform:scale(1.08)}
+.player .pl::after{content:"";border-left:26px solid var(--gold2);border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:7px}
+.player .dur{position:absolute;right:12px;top:10px;background:rgba(0,0,0,.7);padding:2px 10px;border-radius:6px;font-size:13px}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.info .no{font-family:var(--round);color:var(--gold);letter-spacing:.2em;font-weight:800}
+.info h3{font-family:var(--round);font-size:clamp(22px,2.4vw,30px);line-height:1.4;margin:4px 0 12px;word-break:keep-all;overflow-wrap:anywhere}
+.info p{color:var(--muted);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.tags span{font-size:12px;padding:2px 12px;border-radius:999px;background:rgba(127,216,255,.12);border:1px solid rgba(127,216,255,.3)}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.ch{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px}
+@media(max-width:860px){.ch{grid-template-columns:repeat(2,1fr)}}
+.ch button{all:unset;cursor:pointer;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(127,216,255,.2);font-size:13px;display:flex;gap:10px;align-items:baseline}
+.ch button b{font-family:monospace;color:var(--gold)}
+.ch.off button{cursor:default;opacity:.8}
+.ch:not(.off) button:hover{background:rgba(127,216,255,.12)}
+/* stills */
+.stills{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:860px){.stills{grid-template-columns:repeat(2,1fr)}}
+.stills figure{border-radius:12px;overflow:hidden;background:#000;border:1px solid rgba(127,216,255,.2)}
+.stills img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.stills figcaption{font-size:13px;padding:8px 12px;color:var(--muted)}
+/* cast */
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:880px;margin:0 auto}
+@media(max-width:720px){.cast{grid-template-columns:1fr}}
+.card{display:flex;gap:20px;align-items:center;padding:24px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(127,216,255,.18)}
+.card img{width:110px;flex:none}
+.card h3{font-family:var(--round);font-size:24px}
+.card .role{display:inline-block;font-size:12px;padding:1px 12px;border-radius:999px;color:#fff;margin-bottom:6px}
+.card.y .role{background:var(--yama)}.card.r .role{background:var(--rack)}
+.card p{font-size:14px;color:var(--muted)}
+/* about */
+.about{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:860px){.about{grid-template-columns:1fr}}
+.about div{padding:26px;border-radius:18px;background:linear-gradient(180deg,rgba(127,216,255,.1),rgba(127,216,255,.02));border:1px solid rgba(127,216,255,.18)}
+.about .n{font-family:var(--round);font-size:38px;font-weight:800;color:var(--gold);line-height:1}
+.about h3{font-family:var(--round);font-size:19px;margin:10px 0 6px}
+.about p{font-size:14px;color:var(--muted)}
+/* next */
+.next{text-align:center;padding:50px 20px;border-radius:22px;border:2px dashed rgba(245,198,74,.5);max-width:760px;margin:0 auto;background:rgba(245,198,74,.04)}
+.next .q{font-family:var(--round);font-size:64px;font-weight:800;color:var(--gold);line-height:1}
+.next p{color:var(--muted);margin-top:10px}
+/* game link */
+.game{display:flex;gap:28px;align-items:center;max-width:880px;margin:0 auto;padding:26px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(245,198,74,.3)}
+.game img{width:44%;border-radius:12px}
+@media(max-width:720px){.game{flex-direction:column}.game img{width:100%}}
+.game h3{font-family:var(--round);font-size:22px}
+.game p{color:var(--muted);font-size:14px;margin-top:6px}
+footer{text-align:center;padding:50px 0 40px;font-size:12px;color:var(--muted);background:#030b1e}
+footer img{width:90px;margin:0 auto 12px}
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:4%}
+.modal.on{display:flex}
+.modal video{width:min(1100px,100%);max-height:86vh;border-radius:12px;background:#000}
+.modal .x{position:absolute;top:16px;right:22px;font-size:32px;background:none;border:0;color:#fff;cursor:pointer}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#top"><img src="img/favicon.png" alt=""><span>バイブルダイブ<small>BIBLE DIVE</small></span></a>
+  <nav><a href="#ep">エピソード</a><a href="#cast">出演</a><a href="#about">番組について</a><a href="#game">ゲーム</a></nav>
+</header>
+
+<div class="sea" id="top">
+  <div class="rays"></div><div class="bubbles" data-n="34"></div>
+  <div class="hero wrap">
+    <div>
+      <img class="emb" src="img/bd_logo.webp" alt="BIBLE DIVE バイブルダイブ" width="640" height="640">
+      <h1>聖書の世界に、ダイブしよう。</h1>
+      <p>ゲームや会話で、聖書の物語をたのしく深掘りする番組です。</p>
+      <a class="btn" href="#ep">▶ 第1回を見る</a>
+    </div>
+  </div>
+  <div class="scroll">SCROLL</div>
+</div>
+
+<section id="ep" class="dark">
+  <div class="wrap">
+    <div class="label reveal">EPISODE</div>
+    <h2 class="reveal">エピソード</h2>
+    <div class="ep reveal">
+      <div class="player" id="play" role="button" tabindex="0" aria-label="再生">
+        <img src="img/bd_ep01.jpg" alt="#01 ダビデの世界を歩いてみた" width="1280" height="720">
+        <span class="pl"></span><span class="dur" id="dur">予告 1:33</span>
+      </div>
+      <div class="info">
+        <div class="no">#01</div>
+        <h3>ダビデの世界を歩いてみた</h3>
+        <p>ゲーム「ダビデの世界」を作ったYamaと、いっしょに歩くラック。3000年前のベツレヘムで羊を集め、兄さんたちにパンを届け、いよいよ巨人ゴリアテと決戦！…のはずが、まさかの結末に!?</p>
+        <div class="tags"><span>サムエル記上 16〜17章</span><span>ダビデとゴリアテ</span><span>ゲーム実況</span></div>
+        <button class="btn" id="main">▶ 予告を見る</button>
+        <p class="note" id="note">本編（15分）はYouTubeで公開予定です。いまは予告を見られます。</p>
+      </div>
+    </div>
+    <div class="ch off reveal" id="ch">
+      <button data-t="0"><b>0:00</b>オープニング</button>
+      <button data-t="36"><b>0:36</b>① はじまりはベツレヘム</button>
+      <button data-t="156"><b>2:36</b>② にげた羊をつれもどせ</button>
+      <button data-t="282"><b>4:42</b>③ イスラエルの陣営へ</button>
+      <button data-t="392"><b>6:32</b>④ なめらかな石を5つ</button>
+      <button data-t="463"><b>7:43</b>⑤ 決戦！VS ゴリアテ</button>
+      <button data-t="704"><b>11:44</b>⑥ まさかの結末</button>
+      <button data-t="773"><b>12:53</b>⑦ アフタートーク</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="label reveal">HIGHLIGHTS</div>
+    <h2 class="reveal">#01 の見どころ</h2>
+    <div class="stills reveal">
+      <figure><img src="img/s1.jpg" alt="" loading="lazy"><figcaption>にげた羊を追いかけて</figcaption></figure>
+      <figure><img src="img/s2.jpg" alt="" loading="lazy"><figcaption>夜のイスラエル陣営へ</figcaption></figure>
+      <figure><img src="img/s3.jpg" alt="" loading="lazy"><figcaption>サウル王の前で</figcaption></figure>
+      <figure><img src="img/s4.jpg" alt="" loading="lazy"><figcaption>ゴリアテとの決戦</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="cast" class="dark">
+  <div class="wrap">
+    <div class="label reveal">CAST</div>
+    <h2 class="reveal">出演</h2>
+    <div class="cast">
+      <div class="card y reveal"><img src="img/bd_yama.webp" alt="Yama" width="220" height="250"><div><span class="role">ゲームを作った人</span><h3>Yama</h3><p>「ダビデの世界」の制作者。作った本人だからこそ知っている、聖書の場面へのこだわりと裏話をたっぷり話します。</p></div></div>
+      <div class="card r reveal"><img src="img/bd_rack.webp" alt="ラック" width="220" height="250"><div><span class="role">いっしょに歩く人</span><h3>ラック</h3><p>はじめて遊ぶ目線で、素朴なギモンをどんどん投げかける聞き手。思わぬアイデアで番組を広げます。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="label reveal">ABOUT</div>
+    <h2 class="reveal">番組について</h2>
+    <div class="about">
+      <div class="reveal"><span class="n">01</span><h3>歩いて、見て、話す</h3><p>聖書の場面をゲームの中で実際に歩きながら、気づいたことをそのまま話します。散歩のような気軽さが合言葉です。</p></div>
+      <div class="reveal"><span class="n">02</span><h3>聖書をはじめての人にも</h3><p>難しい言葉はかみくだいて。物語のおもしろさと、そこに込められた思いを、たのしく深掘りします。</p></div>
+      <div class="reveal"><span class="n">03</span><h3>作り手の目線</h3><p>「なぜこの場面をこう作ったのか」。作った本人が語ることで、聖書の読み方が少し変わるかもしれません。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="next reveal"><div class="q">#02</div><p>次回のダイブ先は……ただいま準備中。おたのしみに！</p></div>
+  </div>
+</section>
+
+<section id="game">
+  <div class="wrap">
+    <div class="label reveal">GAME</div>
+    <h2 class="reveal">#01で歩いたゲーム</h2>
+    <div class="game reveal">
+      <img src="img/s1.jpg" alt="ダビデの世界" loading="lazy">
+      <div><h3>ダビデの世界</h3><p>羊飼いの少年ダビデになって、3000年前のベツレヘムを歩くゲーム。ブラウザですぐに遊べます。</p>
+      <a class="btn ghost" href="https://galyea2.github.io/david-world/" target="_blank" rel="noopener">公式サイトへ ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="img/favicon.png" alt="">
+  <p>バイブルダイブ BIBLE DIVE</p>
+  <p>© 2026 BIBLE DIVE</p>
+</footer>
+
+<div class="modal" id="modal"><button class="x" id="x" aria-label="閉じる">×</button><video id="vid" controls playsinline preload="none"></video></div>
+
+<script>
+const YT=''; // YouTubeの動画IDを入れると本編を埋め込みます
+const PV='v/bd01_pv.mp4';
+const $=s=>document.querySelector(s);
+const modal=$('#modal'),vid=$('#vid');
+function openPV(){vid.src=PV;modal.classList.add('on');vid.play().catch(()=>{})}
+function closePV(){vid.pause();vid.removeAttribute('src');vid.load();modal.classList.remove('on')}
+$('#x').onclick=closePV;modal.onclick=e=>{if(e.target===modal)closePV()};
+addEventListener('keydown',e=>{if(e.key==='Escape')closePV()});
+function playYT(t=0){$('#play').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${YT}?autoplay=1&rel=0&playsinline=1&start=${t|0}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="バイブルダイブ #01"></iframe>`}
+if(YT){
+  $('#dur').textContent='15:14';$('#main').textContent='▶ 本編を見る';$('#note').textContent='チャプターを押すと、その場面から再生します。';
+  $('#ch').classList.remove('off');
+  $('#play').onclick=()=>playYT(0);$('#main').onclick=()=>{playYT(0);$('#play').scrollIntoView({behavior:'smooth',block:'center'})};
+  document.querySelectorAll('#ch button').forEach(b=>b.onclick=()=>{playYT(+b.dataset.t);$('#play').scrollIntoView({behavior:'smooth',block:'center'})});
+}else{
+  $('#play').onclick=openPV;$('#main').onclick=openPV;
+  $('#play').onkeydown=e=>{if(e.key==='Enter')openPV()};
+}
+document.querySelectorAll('.bubbles').forEach(box=>{const n=+box.dataset.n;for(let i=0;i<n;i++){const b=document.createElement('i');const s=4+Math.random()*16;b.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;--dx:${(Math.random()-.5)*80}px;animation-duration:${9+Math.random()*12}s;animation-delay:${-Math.random()*20}s`;box.appendChild(b)}});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
